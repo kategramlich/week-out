@@ -21,10 +21,16 @@
   const params = new URLSearchParams(location.search);
   // The hand-checked event list covers this area. Personal links stay on it unless they name another.
   const HOME = { name: 'Bethesda', label: 'Bethesda, MD', lat: 38.9807, lon: -77.1003 },
+    TRY = [
+      HOME,
+      { name: 'Ann Arbor', label: 'Ann Arbor, MI', lat: 42.2776, lon: -83.7409 },
+      { name: 'Chicago', label: 'Chicago, IL', lat: 41.85, lon: -87.65 },
+    ],
     AREA = 'weekout:area',
     FOUND = 'weekout:places',
     eventsOnly = params.has('for') && !params.has('area');
   let here = HOME,
+    first = false,
     checked = '';
   // Only offer kinds of outing that this area has.
   const kinds = () =>
@@ -688,7 +694,7 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
   let loadedOnce = false;
   const TABS = ['home', 'picks', 'my-list', 'browse', 'tastes'];
   function route() {
-    const h = location.hash.slice(1),
+    const h = first ? '' : location.hash.slice(1),
       to = TABS.includes(h) ? h : 'home';
     if (to !== tab && !moving && loadedOnce) mark();
     moving = false;
@@ -858,8 +864,33 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     $('picks-list').innerHTML = $('nextup').innerHTML = $('all').innerHTML = empty(title, text);
   }
 
+  // The first visit asks for a town, so nobody lands on a place they don't care about.
+  function askFirst(on) {
+    first = on;
+    document.documentElement.toggleAttribute('data-first', on);
+    $('where-title').textContent = on ? 'Where do you want to go out?' : 'Where to?';
+    $('where-text').hidden = on;
+    // While asking, stay on Home whatever tab the link names. Afterwards, go to that tab.
+    loadedOnce = false;
+    route();
+    if (!on) return;
+    $('greet').textContent = 'Five things to do near you, every week.';
+    $('mq1').textContent = 'Where to?';
+    $('mq2').textContent = 'Pick a town';
+    $('tries').lastElementChild.innerHTML = TRY.map(
+      (t, i) => `<button data-try="${i}">${esc(t.label)}</button>`,
+    ).join('');
+  }
+  $('tries').onclick = (ev) => {
+    const b = ev.target.closest('button');
+    if (b) goTo(TRY[b.dataset.try]);
+  };
+
   async function goTo(town) {
     here = town;
+    if (first) {
+      askFirst(false);
+    }
     try {
       localStorage.setItem(AREA, JSON.stringify(town));
     } catch {}
@@ -925,20 +956,25 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       { timeout: 10000, maximumAge: 6e5 },
     );
   };
+  let known = eventsOnly;
   if (!eventsOnly) {
     try {
       const a = JSON.parse(localStorage.getItem(AREA));
-      if (a && isFinite(a.lat) && isFinite(a.lon) && a.name && a.label) here = a;
+      if (a && isFinite(a.lat) && isFinite(a.lon) && a.name && a.label) {
+        here = a;
+        known = true;
+      }
     } catch {}
   }
   starter();
   tiles();
   route();
   const asked = (params.get('area') || '').trim().slice(0, 60);
+  const usual = () => (known ? load() : askFirst(true));
   if (asked)
     Places.findTown(asked).then(
-      (t) => (t.length ? goTo(t[0]) : load()),
-      () => load(),
+      (t) => (t.length ? goTo(t[0]) : usual()),
+      () => usual(),
     );
-  else load();
+  else usual();
 }

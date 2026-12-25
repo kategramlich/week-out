@@ -62,7 +62,7 @@
       href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Figtree:wght@400;600;700&display=swap"
     />
     <!-- Raise v when a file changes, so phones do not mix old and new files. -->
-    <link rel="stylesheet" href="styles.css?v=6" />
+    <link rel="stylesheet" href="styles.css?v=7" />
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -314,8 +314,8 @@
       </header>
       <div class="w">
         <section id="where">
-          <h2>Where to?</h2>
-          <p class="soft">
+          <h2 id="where-title">Where to?</h2>
+          <p class="soft" id="where-text">
             Now showing <b id="where-now">Bethesda, MD</b>. Search any town to see what's there.
           </p>
           <form id="whereform">
@@ -330,6 +330,10 @@
           </form>
           <button id="locate">Use my location</button>
           <div id="towns" aria-live="polite"></div>
+          <div id="tries">
+            <p class="soft">Or try one of these:</p>
+            <div class="row"></div>
+          </div>
         </section>
         <section id="hello" hidden>
           <h2>First, what do you enjoy?</h2>
@@ -547,8 +551,8 @@
       <p class="checked"></p>
     </footer>
     <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
-    <script src="engine.js?v=6"></script>
-    <script src="places.js?v=6"></script>
-    <script src="app.js?v=6"></script>
+    <script src="engine.js?v=7"></script>
+    <script src="places.js?v=7"></script>
+    <script src="app.js?v=7"></script>
   </body>
 </html>

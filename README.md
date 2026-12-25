@@ -5,14 +5,14 @@ A web app that picks five things to do near you each week and learns from what y
 **Live site:** https://kategramlich.github.io/week-out/
 
 <p>
-  <img src="docs/home.png" width="250" alt="Home page with an illustrated movie theater and this week's dates on the marquee">
+  <img src="docs/start.png" width="250" alt="First screen, asking where you want to go out">
   <img src="docs/picks.png" width="250" alt="Picks grouped by day, with one event open">
   <img src="docs/search.png" width="250" alt="Browse tab showing Maryland basketball games for the search umd">
 </p>
 
 ## What it does
 
-- **Any town:** search by city or zip code, or use your location
+- **Any town:** it asks where you want to go out first. Search by city or zip code, or use your location.
 - **Picks:** five ideas a week, grouped by day, with links to tickets and directions
 - **My list:** everything you said yes to, with a calendar link for events that have a set time
 - **Browse:** search and filters. Nicknames like "umd" and "les mis" work, and so do some small typos.

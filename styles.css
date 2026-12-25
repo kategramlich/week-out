@@ -707,3 +707,25 @@ footer.w {
   border: 2px solid #fff;
   background: var(--dot);
 }
+
+/* First visit: ask for a town before showing anything else. */
+#tries {
+  display: none;
+}
+[data-first] #tries {
+  display: block;
+  margin-top: 20px;
+}
+#tries .row {
+  margin-top: 9px;
+}
+[data-first] nav,
+[data-first] #bar,
+[data-first] footer,
+[data-first] .cta,
+[data-first] [data-tab='home'] section:not(#where) {
+  display: none;
+}
+[data-first] #where {
+  padding-bottom: 40px;
+}
