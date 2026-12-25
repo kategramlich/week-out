@@ -28,7 +28,7 @@ A web app that picks five things to do near you each week and learns from what y
 | [Open-Meteo](https://open-meteo.com/en/docs/geocoding-api) | Turning a town name or zip code into a location |
 | `events.json` | Dated events around Bethesda and Washington, DC |
 
-Wikipedia lists everything with a location, including schools, train stations and towns. `places.js` reads each short description to keep only places you would visit, sort them by kind and drop ones that have closed. For example, "Art museum in Ohio" is kept and "Former movie theater" is not.
+Wikipedia lists everything with a location, including schools, train stations and towns. `places.js` reads each short description to keep only places you would visit, sort them by kind and drop ones that have closed. For example, "Art museum in Ohio" is kept and "Former movie theater" is not. It also reads the first sentence of each article, since "was an arena" usually means it is gone.
 
 Places are open every week, so they are shuffled by week to keep the picks fresh. Better-known places, judged by article length, come up more often. This sorting isn't perfect, so check hours before you go.
 

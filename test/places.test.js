@@ -36,6 +36,14 @@ test('sorts real descriptions into the right kind', () => {
   assert.equal(kind('Nichols Arboretum', 'Arboretum at the University of Michigan campus'), 'outdoors');
   assert.equal(kind('Detroit Observatory', 'United States historic place'), 'landmarks');
 });
+test('a baseball park is sports, not outdoors', () => {
+  assert.equal(kind('Rate Field', 'Baseball park in Chicago, Illinois, US'), 'sports');
+});
+test('spots places that are gone from the first sentence', () => {
+  assert.equal(Places.isGone('Chicago Coliseum was the name of three large indoor arenas.'), true);
+  assert.equal(Places.isGone('Rate Field is a baseball stadium that was built in 1991.'), false);
+  assert.equal(Places.isGone(''), false);
+});
 test('leaves out things you cannot visit', () => {
   for (const [t, d] of [
     ['University of Michigan', 'Public university in Ann Arbor, Michigan, US'],

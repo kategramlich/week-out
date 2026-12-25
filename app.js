@@ -808,11 +808,11 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     const key = `${here.lat.toFixed(2)},${here.lon.toFixed(2)}`;
     try {
       const c = JSON.parse(localStorage.getItem(FOUND));
-      if (!fresh && c?.v === 1 && c.key === key && Date.now() - c.t < 14 * 864e5) return c.list;
+      if (!fresh && c?.v === 2 && c.key === key && Date.now() - c.t < 14 * 864e5) return c.list;
     } catch {}
     const list = await Places.near(here);
     try {
-      localStorage.setItem(FOUND, JSON.stringify({ v: 1, key, t: Date.now(), list }));
+      localStorage.setItem(FOUND, JSON.stringify({ v: 2, key, t: Date.now(), list }));
     } catch {}
     return list;
   }

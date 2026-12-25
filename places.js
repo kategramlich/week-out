@@ -57,7 +57,7 @@ const Places = (() => {
     ['theater', /\b(theat(er|re)|playhouse)\b/, ['performing arts']],
     [
       'sports',
-      /\b(stadium|arena|ballpark|sports venue|ice rink|racetrack|speedway|race course)\b/,
+      /\b(stadium|arena|ballpark|(baseball|football|soccer|cricket|rugby) (park|field|ground)|sports venue|ice rink|racetrack|speedway|race course)\b/,
       ['sports'],
     ],
     ['outdoors', /\b(garden|gardens|arboretum|conservatory)\b/, ['gardens', 'outdoors']],
@@ -130,7 +130,7 @@ const Places = (() => {
       buyLabel: /theater|movies|music|sports/.test(kind[0]) ? "See what's on" : 'Hours and tickets',
     };
   }
-  // Up to 40 of the best known of each kind, without repeats.
+  // Up to 25 of the best known of each kind, without repeats.
   function choose(pages, here) {
     const ids = new Set(),
       count = {};
@@ -138,7 +138,27 @@ const Places = (() => {
       .map((p) => toPlace(p, here))
       .filter((p) => p && !ids.has(p.id) && ids.add(p.id))
       .sort((a, b) => b.fame - a.fame)
-      .filter((p) => (count[p.cat] = (count[p.cat] || 0) + 1) <= 40);
+      .filter((p) => (count[p.cat] = (count[p.cat] || 0) + 1) <= 25);
+  }
+
+  // "Chicago Coliseum was..." means it is gone. "Rate Field is..." means it is still there.
+  const isGone = (sentence) => /\b(is|are|was|were)\b/.exec(sentence || '')?.[1].startsWith('w') || false;
+
+  // Reads the first sentence of each article, 20 at a time, and drops places that are gone.
+  async function stillThere(list) {
+    const groups = [];
+    for (let i = 0; i < list.length; i += 20) groups.push(list.slice(i, i + 20));
+    const got = await Promise.allSettled(
+      groups.map((g) =>
+        json(
+          `${WIKI}?action=query&prop=extracts&exintro=1&explaintext=1&exsentences=1&exlimit=20&pageids=${g.map((p) => p.id.slice(1)).join('%7C')}&format=json&formatversion=2&origin=*`,
+        ),
+      ),
+    );
+    const gone = new Set();
+    for (const g of got)
+      for (const p of g.value?.query?.pages || []) if (isGone(p.extract)) gone.add('w' + p.pageid);
+    return list.filter((p) => !gone.has(p.id));
   }
 
   async function json(url) {
@@ -172,9 +192,11 @@ const Places = (() => {
     );
     const good = got.filter((g) => g.status === 'fulfilled');
     if (!good.length) throw new Error('No answer from Wikipedia');
-    return choose(
-      good.flatMap((g) => g.value.query?.pages || []),
-      here,
+    return stillThere(
+      choose(
+        good.flatMap((g) => g.value.query?.pages || []),
+        here,
+      ),
     );
   }
 
@@ -209,6 +231,6 @@ const Places = (() => {
       .filter((t) => !seen.has(t.label) && seen.add(t.label))
       .slice(0, 5);
   }
-  return { BANDS, miles, toPlace, choose, narrow, near, findTown };
+  return { BANDS, miles, toPlace, choose, isGone, narrow, near, findTown };
 })();
 if (typeof module !== 'undefined') module.exports = Places;
