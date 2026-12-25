@@ -1,0 +1,753 @@
+{
+  const $ = (i) => document.getElementById(i),
+    E = Engine,
+    LS = 'weekout:v1';
+  const esc = (s) =>
+    String(s ?? '').replace(
+      /[&<>"']/g,
+      (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+    );
+  const CATS = {
+    theater: 'Theater',
+    movies: 'Movies',
+    sports: 'Sports',
+    music: 'Live music',
+    local: 'Local fun',
+  };
+  const cc = (c) => (CATS[c] ? c : 'local');
+  const AREAS = [
+    'Downtown Bethesda',
+    'Montgomery Mall',
+    'North Bethesda',
+    'Pike & Rose',
+    'Rockville',
+    'Olney',
+    'College Park',
+    'Wolf Trap',
+  ];
+  let S = { fb: {}, prefs: {}, pt: 0, reset: 0 },
+    evs = [],
+    wk = 0,
+    filter = '',
+    shown = 12,
+    tab = 'home',
+    asking = null,
+    undo = null,
+    tt,
+    loaded = false;
+  try {
+    S = E.merge(S, JSON.parse(localStorage.getItem(LS)) || {});
+  } catch {}
+  const ic = (n) => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+  const today = () => new Date(),
+    tk = () => E.key(today());
+  const fmt = (d, o) => d.toLocaleDateString('en-US', o);
+  const md = (s) => fmt(E.day(s), { month: 'short', day: 'numeric' });
+  const time = (w) => {
+    if (!w || w.length < 11) return '';
+    let h = +w.slice(11, 13),
+      m = w.slice(14, 16);
+    return `${h % 12 || 12}${m === '00' ? '' : ':' + m} ${h < 12 ? 'am' : 'pm'}`;
+  };
+  const long = (w) =>
+    w
+      ? fmt(E.day(w), { weekday: 'long', month: 'long', day: 'numeric' }) +
+        (time(w) ? `, ${time(w)}` : ', see site for time')
+      : '';
+  const week = () => {
+    const m = E.add(E.monday(today()), wk * 7),
+      a = E.key(m),
+      b = E.key(E.add(m, 6));
+    return [a < tk() ? tk() : a, b];
+  };
+  function persist() {
+    try {
+      localStorage.setItem(LS, JSON.stringify(S));
+    } catch {}
+  }
+  function rate(id, v, why, when) {
+    const e = evs.find((x) => x.id === id),
+      old = S.fb[id];
+    mark();
+    S.fb[id] = { v, why: why || null, t: Date.now(), s: old?.s || (e && E.snap(e, when || null)) };
+    asking = null;
+    persist();
+    draw();
+    toast(
+      {
+        yes: 'Added to your list',
+        no: 'Got it. Your picks are updated.',
+        loved: 'Glad you loved it',
+        ok: 'Thanks, noted',
+        bad: 'Thanks, noted',
+      }[v] || 'Removed',
+      () => {
+        S.fb[id] = old ? { ...old, t: Date.now() } : { v: null, t: Date.now() };
+        persist();
+        draw();
+      },
+    );
+  }
+  function toast(m, u) {
+    undo =
+      u &&
+      (() => {
+        mark();
+        u();
+      });
+    $('toast').lastChild.hidden = !u;
+    $('toast').firstChild.textContent = m;
+    $('toast').hidden = false;
+    clearTimeout(tt);
+    tt = setTimeout(() => ($('toast').hidden = true), 7000);
+  }
+  $('toast').lastChild.onclick = () => {
+    $('toast').hidden = true;
+    undo?.();
+  };
+  const link = (u) => (/^https:\/\//.test(u || '') ? esc(u) : '#');
+  const price = (e) => (e.price != null ? `From $${esc(e.price)}` : '');
+  function cal(s, id, url) {
+    const w = s.when;
+    if (!w || w.length < 11) return '';
+    const d = new Date(w),
+      z = (x) =>
+        E.key(x).replace(/-/g, '') +
+        'T' +
+        String(x.getHours()).padStart(2, '0') +
+        String(x.getMinutes()).padStart(2, '0') +
+        '00';
+    const e = evs.find((x) => x.id === id);
+    return `<a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(s.title)}&dates=${z(d)}/${z(new Date(+d + 9e6))}&ctz=America/New_York&location=${encodeURIComponent(e ? e.venue + ', ' + e.area : s.area)}">Add to Google Calendar</a>`;
+  }
+  const PLACE = {
+    'AMC Montgomery 16': 'AMC Montgomery 16, 7101 Democracy Blvd, Bethesda, MD 20817',
+    iPic: 'IPIC Theaters, 11830 Grand Park Ave, North Bethesda, MD 20852',
+    'Bethesda Row Cinema': 'Landmark Bethesda Row Cinema, 7235 Woodmont Ave, Bethesda, MD 20814',
+    'Cinema Art Bethesda': 'Landmark Bethesda Row Cinema, 7235 Woodmont Ave, Bethesda, MD 20814',
+    'Bethesda Theater': 'Bethesda Theater, 7719 Wisconsin Ave, Bethesda, MD 20814',
+    'Round House Theatre': 'Round House Theatre, 4545 East-West Hwy, Bethesda, MD',
+    'F. Scott Fitzgerald Theatre': 'F. Scott Fitzgerald Theatre, 603 Edmonston Dr, Rockville, MD 20851',
+    'The Barns at Wolf Trap': 'The Barns at Wolf Trap, 1635 Trap Rd, Vienna, VA 22182',
+    'Pike & Rose': 'Pike & Rose, 11580 Old Georgetown Rd, North Bethesda, MD 20852',
+  };
+  const TOWN = {
+    'Downtown Bethesda': 'Bethesda, MD',
+    'Pike & Rose': 'North Bethesda, MD',
+    'Wolf Trap': 'Vienna, VA',
+  };
+  const dir = (e) =>
+    /see listing|tba/i.test(e.venue)
+      ? ''
+      : `<a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(PLACE[e.venue] || e.venue + ', ' + (TOWN[e.area] || e.area + ', MD'))}">Directions</a>`;
+  const buy = (e) =>
+    e.buy ? `<a class="btn" href="${link(e.buy)}">${esc(e.buyLabel || 'Buy tickets')}</a>` : '';
+  const WHY = [
+    ['kind', 'Not my kind of thing'],
+    ['time', 'Bad time'],
+    ['far', 'Too far'],
+    ['cost', 'Too expensive'],
+    ['busy', 'Just busy'],
+  ];
+
+  // Back and Forward cover every action: ratings, settings, weeks and tabs.
+  let past = [],
+    ahead = [],
+    moving = false;
+  const now = () => ({ S: { ...S, fb: { ...S.fb } }, tab, wk, filter });
+  const bar = () => {
+    $('back').disabled = !past.length;
+    $('fwd').disabled = !ahead.length;
+  };
+  function mark() {
+    past.push(now());
+    if (past.length > 60) past.shift();
+    ahead = [];
+    bar();
+  }
+  function step(from, to) {
+    const v = from.pop();
+    if (!v) return;
+    const cur = now(),
+      t = Date.now(),
+      fb = {};
+    to.push(cur);
+    // Changed answers get a fresh time, so merging always keeps the newest.
+    for (const id of new Set([...Object.keys(S.fb), ...Object.keys(v.S.fb)])) {
+      const x = S.fb[id],
+        y = v.S.fb[id];
+      fb[id] = x && y && x.v === y.v && x.why === y.why ? x : { ...(y || { v: null }), t };
+    }
+    const answers = Object.keys(fb).some((id) => (fb[id].v || null) !== (S.fb[id]?.v || null)),
+      prefs = JSON.stringify(v.S.prefs) !== JSON.stringify(S.prefs);
+    S = { fb, prefs: v.S.prefs, pt: prefs ? (v.S.pt ? t : 0) : S.pt, reset: S.reset };
+    wk = v.wk;
+    filter = v.filter;
+    asking = null;
+    if (answers || prefs) persist();
+    bar();
+    $('toast').hidden = true;
+    if (v.tab !== tab) {
+      moving = true;
+      location.hash = v.tab;
+      route();
+    } else draw();
+    if (answers || prefs) toast(from === past ? 'Undone' : 'Put back', null);
+  }
+
+  const open = new Set();
+  // One line per event. The name opens tickets and directions in place; thumbs answer without opening.
+  function line(o) {
+    const { id, cat, e, when, sc } = o,
+      k = sc + id,
+      on = open.has(k),
+      yes = S.fb[id]?.v === 'yes',
+      a = esc(id),
+      w = esc(when || '');
+    return `<div class="ev ${cc(cat)}"><div class="ln1"><button class="nm" data-open="${esc(k)}" aria-expanded="${on}">${ic(cc(cat))}<span><b>${esc(o.title)}${ic('chev')}</b><small>${o.meta}</small>${o.why ? `<small class="y">${esc(o.why)}</small>` : ''}</span></button><div class="th">${yes ? `<button class="on" data-r="" data-id="${a}" aria-label="On your list. Remove ${esc(o.title)}">${ic('check')}</button>` : `<button data-yes="${a}" data-when="${w}" aria-label="I'd go to ${esc(o.title)}">${ic('up')}</button><button data-ask="${asking === k ? '' : esc(k)}" aria-label="Not for me: ${esc(o.title)}">${ic('down')}</button>`}</div></div>
+${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WHY.map(([y, t]) => `<button data-no="${a}" data-why="${y}" data-when="${w}">${t}</button>`).join('')}<button data-ask="">Go back</button></div></div>` : ''}<div class="more" ${on ? '' : 'hidden'}>${o.body}</div></div>`;
+  }
+  const at = (e) => esc(e.venue.includes(e.area) ? e.venue : `${e.venue}, ${e.area}`);
+  function item(p, sc, date) {
+    const e = p.e,
+      t = p.when
+        ? (date ? md(p.when) + (time(p.when) ? ', ' : '') : '') +
+          (time(p.when) || (date ? '' : 'See site for time'))
+        : e.run[0] > tk()
+          ? 'Opens ' + md(e.run[0])
+          : cc(e.cat) === 'movies'
+            ? 'Now showing'
+            : 'Through ' + md(e.run[1]);
+    return line({
+      id: e.id,
+      cat: e.cat,
+      e,
+      when: p.when,
+      sc,
+      title: e.title,
+      why: p.why,
+      meta: `${t} · ${at(e)}`,
+      body: `<p>${esc(e.blurb)}</p>${e.price != null || p.others > 0 ? `<p class="soft">${[price(e), p.others > 0 && `${p.others} more date${p.others > 1 ? 's' : ''} ${sc === 'a' ? 'coming up' : 'this week'}`].filter(Boolean).join(' · ')}</p>` : ''}<div class="lk">${buy(e)}${dir(e)}${e.url && e.url !== e.buy ? `<a href="${link(e.url)}">Details</a>` : ''}</div>`,
+    });
+  }
+  const dayName = (s) =>
+    s === tk() ? 'Today' : fmt(E.day(s), { weekday: 'long', month: 'long', day: 'numeric' });
+  // Rows under shared day headings, so a week reads like one calendar page.
+  function days(rows, anyday) {
+    let last = null;
+    return rows
+      .map(([d, html]) => {
+        const head = d === last ? '' : `<h3 class="day">${d ? dayName(d) : anyday}</h3>`;
+        last = d;
+        return head + html;
+      })
+      .join('');
+  }
+  const empty = (h, p, to, b) =>
+    `<div class="sm empty"><h3>${h}</h3><p class="soft">${p}</p>${to ? `<a class="btn" href="#${to}">${b}</a>` : ''}</div>`;
+  const range = (a, b) =>
+    a === b
+      ? md(a)
+      : `${md(a)} to ${E.day(a).getMonth() === E.day(b).getMonth() ? E.day(b).getDate() : md(b)}`;
+  const planned = (id, f, sc = 'l') => {
+    const e = evs.find((x) => x.id === id),
+      s = f.s,
+      t = s.when
+        ? sc === 'n'
+          ? long(s.when)
+          : time(s.when) || 'See site for time'
+        : cc(s.cat) === 'movies'
+          ? 'Pick a showtime'
+          : 'Until ' + md(s.last);
+    return line({
+      id,
+      cat: s.cat,
+      e,
+      when: s.when,
+      sc,
+      title: s.title,
+      meta: `${esc(t)}${e ? ' · ' + at(e) : ''}`,
+      body: `<div class="lk" style="margin:0">${e ? `${buy(e) || `<a href="${link(e.url)}">Details</a>`}${dir(e)}` : ''}${cal(s, id)}</div><div class="row">${s.when ? '' : `<button data-r="loved" data-id="${esc(id)}">Went, loved it</button><button data-r="bad" data-id="${esc(id)}">Went, didn't like it</button>`}<button data-r="" data-id="${esc(id)}">Remove</button></div>`,
+    });
+  };
+  function draw() {
+    const n = today();
+    E.now =
+      tk() + 'T' + String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0');
+    const [a, b] = week(),
+      h = n.getHours();
+    $('greet').textContent =
+      `Good ${h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening'}! Here's what's on around Bethesda.`;
+    $('wkname').textContent = wk === 0 ? 'This week' : wk === 1 ? 'Next week' : 'Week of';
+    $('wkdates').textContent = range(a, b);
+    $('prev').disabled = wk === 0;
+    $('next').disabled = wk >= 8;
+    const isNew = !S.pt && !Object.values(S.fb).some((f) => f.v);
+    $('hello').hidden = !isNew;
+    const rated = Object.entries(S.fb).filter(([, f]) => f.v === 'yes' && f.s);
+    const past = rated.filter(([, f]) => (f.s.when || f.s.last).slice(0, 10) < tk());
+    const plan = rated
+      .filter((x) => !past.includes(x))
+      .sort((x, y) => ((x[1].s.when || x[1].s.last) < (y[1].s.when || y[1].s.last) ? -1 : 1));
+    $('badge').hidden = !plan.length;
+    $('badge').textContent = plan.length;
+    $('been').hidden = !past.length;
+    $('beenlist').innerHTML = past
+      .map(
+        ([id, f]) =>
+          `<div class="sm"><h3>${esc(f.s.title)}</h3><div class="row"><button class="go" data-r="loved" data-id="${esc(id)}">Loved it</button><button data-r="ok" data-id="${esc(id)}">It was OK</button><button data-r="bad" data-id="${esc(id)}">Didn't like it</button><button data-r="" data-id="${esc(id)}">Didn't go</button></div></div>`,
+      )
+      .join('');
+    $('goinglist').innerHTML =
+      days(
+        [...plan.filter((x) => x[1].s.when), ...plan.filter((x) => !x[1].s.when)].map((x) => [
+          x[1].s.when?.slice(0, 10) || '',
+          planned(...x),
+        ]),
+        'Any day you like',
+      ) ||
+      empty(
+        'Nothing here yet',
+        "When you tap I'd go on an event, it lands here with its tickets and directions.",
+        'picks',
+        'See my picks',
+      );
+    tastes();
+    if (!loaded) return;
+    const P = E.picks(evs, S, a, b),
+      m = E.monday(n),
+      W = wk === 0 ? P : E.picks(evs, S, tk(), E.key(E.add(m, 6))),
+      end = E.key(E.add(m, 6));
+    $('mq1').textContent = range(tk(), end);
+    $('mq2').textContent = W.length
+      ? `${W.length} pick${W.length > 1 ? 's' : ''} for you`
+      : 'Look at next week';
+    $('wkcount').textContent = P.length
+      ? `${P.length} pick${P.length > 1 ? 's' : ''} for you`
+      : 'No picks left this week';
+    $('picks-list').innerHTML =
+      days(
+        P.map((p) => [p.when?.slice(0, 10) || (p.e.run[0] > a ? p.e.run[0] : ''), item(p, 'p')]).sort(
+          (x, y) => ((x[0] || '9') < (y[0] || '9') ? -1 : (x[0] || '9') > (y[0] || '9') ? 1 : 0),
+        ),
+        'Any day this week',
+      ) ||
+      empty(
+        'Nothing left that fits',
+        'Try the next week with the arrow above, or allow more in your tastes.',
+        'tastes',
+        'Open my tastes',
+      );
+    const dated = plan.filter(([, f]) => f.s.when),
+      up = dated[0] || plan[0];
+    $('nexth').textContent = up ? 'Next on your list' : 'Top pick this week';
+    const top = W.slice().sort((x, y) => y.s - x.s)[0];
+    $('nextup').innerHTML = up
+      ? planned(...up, 'n')
+      : top
+        ? item(top, 'h', true)
+        : empty('This week is wrapped up', 'There is more waiting next week.', 'picks', 'See my picks');
+    $('filters').innerHTML = [['', 'All'], ...Object.entries(CATS)]
+      .map(([k, t]) => `<button data-f="${k}" aria-pressed="${filter === k}">${t}</button>`)
+      .join('');
+    browse();
+  }
+  // Search: other names people use for the same place or kind of event.
+  const plain = (s) =>
+    String(s ?? '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/&/g, ' and ')
+      .replace(/['\u2019.]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+  const ALSO = {
+    'College Park': 'umd um university of maryland terps terrapins terp bball big ten',
+    'Montgomery Mall': 'westfield amc',
+    'Downtown Bethesda': 'bethesda row',
+    'North Bethesda': 'strathmore rockville pike',
+    'Pike & Rose': 'north bethesda',
+    'Wolf Trap': 'wolftrap vienna virginia va barns',
+    Rockville: 'rockville town center',
+    Olney: 'olney theater theatre',
+    theater: 'theatre play plays show shows stage broadway',
+    movies: 'movie film films cinema theater theatre',
+    sports: 'sport game games ball',
+    music: 'concert concerts band show shows live',
+    local: 'activity activities things to do',
+  };
+  const hay = (e) =>
+    ' ' +
+    plain(
+      [
+        e.title,
+        e.venue,
+        e.area,
+        e.blurb,
+        CATS[cc(e.cat)],
+        ...e.tags,
+        ALSO[e.area],
+        ALSO[cc(e.cat)],
+        e.dates
+          ? e.dates.map((d) => fmt(E.day(d), { weekday: 'long', month: 'long', day: 'numeric' })).join(' ')
+          : '',
+      ].join(' '),
+    ) +
+    ' ';
+  const near = (a, b) => {
+    if (Math.abs(a.length - b.length) > 1) return false;
+    let i = 0;
+    while (i < a.length && a[i] === b[i]) i++;
+    return (
+      a.slice(i + 1) === b.slice(i + 1) ||
+      a.slice(i) === b.slice(i + 1) ||
+      a.slice(i + 1) === b.slice(i) ||
+      (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2))
+    );
+  };
+  const SKIP = ['the', 'a', 'an', 'at', 'in', 'of', 'and', 'vs', 'to', 'for'];
+  function match(list, q) {
+    const all = plain(q).split(' ').filter(Boolean),
+      w = all.filter((x) => !SKIP.includes(x)),
+      ws = w.length ? w : all;
+    if (!ws.length) return list;
+    const H = list.map((e) => [e, hay(e)]),
+      hit = H.filter(([, s]) => ws.every((x) => s.includes(' ' + x)));
+    if (hit.length) return hit.map((x) => x[0]);
+    // Nothing exact: allow one wrong letter in longer words.
+    return H.filter(([, s]) => {
+      const t = s.split(' ');
+      return ws.every((x) => s.includes(' ' + x) || (x.length > 3 && t.some((y) => near(x, y))));
+    }).map((x) => x[0]);
+  }
+  function browse() {
+    if (!loaded) return;
+    const q = $('q').value.trim(),
+      w = $('when').value,
+      n = today(),
+      m = E.monday(n);
+    let from = tk(),
+      to = '9999';
+    if (w === 'wkend') {
+      const f = E.key(E.add(m, 4));
+      from = f > from ? f : from;
+      to = E.key(E.add(m, 6));
+    } else if (w) to = E.key(E.add(n, +w));
+    const A = match(
+      evs.filter(
+        (e) =>
+          (!filter || cc(e.cat) === filter) && (q || (S.fb[e.id]?.v !== 'no' && S.fb[e.id]?.v !== 'bad')),
+      ),
+      q,
+    )
+      .map((e) => {
+        const o = E.occurs(e, from, to);
+        return (
+          o.length && { e, when: o[0], others: o.length - 1, k: o[0] || (e.run[0] > from ? e.run[0] : from) }
+        );
+      })
+      .filter(Boolean)
+      .sort((x, y) => {
+        const f = (p) => (p.e.run && p.e.run[0] <= from ? '' : p.k);
+        return f(x) < f(y) ? -1 : f(x) > f(y) ? 1 : 0;
+      });
+    $('found').textContent = `${A.length} event${A.length === 1 ? '' : 's'}`;
+    $('all').innerHTML =
+      days(
+        A.slice(0, shown).map((p) => [
+          p.when?.slice(0, 10) || (p.e.run[0] > from ? p.e.run[0] : ''),
+          item(p, 'a'),
+        ]),
+        'On now, pick your day',
+      ) || empty('No matches', 'Try a different word or a longer stretch of time.');
+    $('more').hidden = A.length <= shown;
+  }
+  function tastes() {
+    const w = E.learn(S),
+      t = Object.entries(w.tag),
+      pr = S.prefs,
+      name = (l) => l.map((x) => esc(x[0])).join(', ');
+    const up = t
+        .filter((x) => x[1] > 0.3)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 5),
+      dn = t
+        .filter((x) => x[1] < -0.3)
+        .sort((a, b) => a[1] - b[1])
+        .slice(0, 5);
+    const far = Object.entries(w.area).filter((x) => x[1] < -0.5),
+      bad = Object.entries(w.slot)
+        .filter((x) => x[1] < -0.5)
+        .map((x) => [x[0] === 'late' ? 'shows at 8 pm or later' : x[0]]);
+    $('learned').innerHTML = w.n
+      ? Object.keys(CATS)
+          .map(
+            (c) =>
+              `<div class="ln ${c}"><span>${CATS[c]}</span><div class="tr" role="img" aria-label="Interest ${Math.round(50 + 45 * Math.tanh((w.cat[c] || 0) / 2))} out of 100"><i style="width:${50 + 45 * Math.tanh((w.cat[c] || 0) / 2)}%"></i></div></div>`,
+          )
+          .join('') +
+        (up.length ? `<p style="margin-top:12px"><b>More of:</b> ${name(up)}</p>` : '') +
+        (dn.length ? `<p><b>Less of:</b> ${name(dn)}</p>` : '') +
+        (far.length ? `<p><b>Fewer trips to:</b> ${name(far)}</p>` : '') +
+        (bad.length ? `<p><b>Fewer:</b> ${name(bad)}</p>` : '') +
+        (w.cost ? '<p><b>Fewer:</b> tickets of $40 and up</p>' : '')
+      : '<p class="soft" style="margin-top:8px">Nothing yet. Rate a few picks and this fills in.</p>';
+    $('cats').innerHTML = Object.entries(CATS)
+      .map(
+        ([c, n]) =>
+          `<div class="cr"><span>${n}</span><div class="row">${[
+            ['love', 'Love'],
+            ['', 'Fine'],
+            ['skip', 'Skip'],
+          ]
+            .map(
+              ([v, l]) =>
+                `<button data-c="${c}" data-v="${v}" aria-label="${n}: ${l}" aria-pressed="${((pr.cats || {})[c] || '') === v}">${l}</button>`,
+            )
+            .join('')}</div></div>`,
+      )
+      .join('');
+    $('max').value = pr.max || '';
+    $('early').setAttribute('aria-pressed', !!pr.early);
+    $('areas').innerHTML = AREAS.map(
+      (x) => `<button data-area="${esc(x)}" aria-pressed="${!(pr.off || []).includes(x)}">${esc(x)}</button>`,
+    ).join('');
+    const no = Object.entries(S.fb)
+      .filter(([id, f]) => f.v === 'no' && evs.some((e) => e.id === id && E.lastDay(e) >= tk()))
+      .sort((x, y) => y[1].t - x[1].t);
+    $('passed').hidden = !no.length;
+    $('passlist').innerHTML = no
+      .map(
+        ([id, f]) =>
+          `<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span>${esc(f.s?.title)}</span><button style="flex:none" data-r="" data-id="${esc(id)}">Bring back</button></div>`,
+      )
+      .join('');
+  }
+  function pref(f) {
+    mark();
+    S.prefs = JSON.parse(JSON.stringify(S.prefs || {}));
+    f(S.prefs);
+    S.pt = Date.now();
+    persist();
+    draw();
+  }
+  const start = new Set();
+  const starter = () =>
+    ($('starter').innerHTML = Object.entries(CATS)
+      .map(([c, n]) => `<button data-s="${c}" aria-pressed="${start.has(c)}">${n}</button>`)
+      .join(''));
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    const d = b.dataset;
+    if ('open' in d) {
+      const on = !open.has(d.open);
+      on ? open.add(d.open) : open.delete(d.open);
+      b.setAttribute('aria-expanded', on);
+      b.closest('.ev').querySelector('.more').hidden = !on;
+    } else if ('yes' in d) rate(d.yes, 'yes', null, d.when);
+    else if ('no' in d) rate(d.no, 'no', d.why, d.when);
+    else if ('ask' in d) {
+      asking = d.ask || null;
+      draw();
+    } else if ('r' in d) rate(d.id, d.r || null);
+    else if ('f' in d) {
+      if (d.f !== filter) mark();
+      filter = d.f;
+      shown = 12;
+      draw();
+    } else if ('go' in d) {
+      mark();
+      moving = true;
+      filter = d.go;
+      shown = 12;
+      $('q').value = '';
+      $('when').value = '';
+      draw();
+      location.hash = 'browse';
+      route();
+    } else if ('s' in d) {
+      start.has(d.s) ? start.delete(d.s) : start.add(d.s);
+      starter();
+    } else if ('c' in d)
+      pref((p) => {
+        p.cats = { ...p.cats, [d.c]: d.v || null };
+      });
+    else if ('area' in d)
+      pref((p) => {
+        const o = new Set(p.off || []);
+        o.has(d.area) ? o.delete(d.area) : o.add(d.area);
+        p.off = [...o];
+      });
+  });
+  $('starterdone').onclick = () => {
+    pref((p) => {
+      p.cats = {};
+      start.forEach((c) => (p.cats[c] = 'love'));
+    });
+    location.hash = 'picks';
+  };
+  $('max').onchange = (e) =>
+    pref((p) => {
+      p.max = +e.target.value || null;
+    });
+  $('early').onclick = () =>
+    pref((p) => {
+      p.early = !p.early;
+    });
+  $('reset').onclick = () => {
+    mark();
+    const old = S;
+    S = { fb: {}, prefs: {}, pt: Date.now(), reset: Date.now() };
+    start.clear();
+    starter();
+    persist();
+    draw();
+    toast('Ratings and settings cleared', () => {
+      const t = Date.now() + 1;
+      S = {
+        ...old,
+        reset: S.reset,
+        pt: t,
+        fb: Object.fromEntries(Object.entries(old.fb).map(([k, f]) => [k, { ...f, t }])),
+      };
+      persist();
+      draw();
+    });
+  };
+  $('prev').onclick = () => {
+    mark();
+    wk--;
+    asking = null;
+    draw();
+  };
+  $('next').onclick = () => {
+    mark();
+    wk++;
+    asking = null;
+    draw();
+  };
+  $('more').onclick = () => {
+    shown += 12;
+    browse();
+  };
+  $('tiles').innerHTML = Object.entries(CATS)
+    .map(([c, n]) => `<button class="${c}" data-go="${c}">${ic(c)}${n}</button>`)
+    .join('');
+  $('q').oninput = () => {
+    shown = 12;
+    if (filter && $('q').value.trim()) {
+      filter = '';
+      draw();
+    } else browse();
+  };
+  $('when').onchange = () => {
+    shown = 12;
+    browse();
+  };
+  let loadedOnce = false;
+  const TABS = ['home', 'picks', 'my-list', 'browse', 'tastes'];
+  function route() {
+    const h = location.hash.slice(1),
+      to = TABS.includes(h) ? h : 'home';
+    if (to !== tab && !moving && loadedOnce) mark();
+    moving = false;
+    if (loadedOnce && to === tab) return;
+    loadedOnce = true;
+    tab = to;
+    asking = null;
+    document.querySelectorAll('[data-tab]').forEach((x) => (x.hidden = x.dataset.tab !== tab));
+    document
+      .querySelectorAll('nav a')
+      .forEach((x) =>
+        x.dataset.t === tab ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'),
+      );
+    draw();
+    scrollTo(0, 0);
+  }
+  // Tabs switch here rather than by the browser, so they work inside any frame.
+  document.addEventListener('click', (ev) => {
+    const l = ev.target.closest('a[href^="#"]');
+    if (!l) return;
+    ev.preventDefault();
+    const t = l.getAttribute('href').slice(1);
+    if (location.hash.slice(1) === t) scrollTo(0, 0);
+    else {
+      location.hash = t;
+      route();
+    }
+  });
+  addEventListener('hashchange', route);
+  $('back').onclick = () => step(past, ahead);
+  $('fwd').onclick = () => step(ahead, past);
+  $('load').onclick = async () => {
+    const b = $('load');
+    if (b.getAttribute('aria-busy') === 'true') return;
+    b.setAttribute('aria-busy', 'true');
+    const ok = await load();
+    b.removeAttribute('aria-busy');
+    toast(ok ? 'Events are up to date' : 'Could not reload. Check your connection.', null);
+  };
+
+  // A personal link such as ?for=Sam&from=Alex adds a short note to the home page.
+  const params = new URLSearchParams(location.search),
+    person = (k) =>
+      (params.get(k) || '')
+        .replace(/[^\p{L} .'-]/gu, '')
+        .trim()
+        .slice(0, 16);
+  function personalize() {
+    const to = person('for'),
+      from = person('from');
+    if (to) {
+      $('name').textContent = `${to}'s week out`;
+      document.title = `${to}'s week out`;
+      $('note').hidden = !from;
+      $('note-to').textContent = `I love you ${to}!`;
+      $('note-from').textContent = from;
+    }
+    const word = [...(to && to.length < 4 ? `${to}'S` : 'LOCAL').toUpperCase()],
+      gap = 128 / word.length;
+    $('blade').innerHTML = word
+      .map(
+        (c, i) =>
+          `<text x="400" y="${Math.round(52 + gap * (i + 0.55))}" font-size="${word.length > 4 ? 27 : 31}">${esc(c)}</text>`,
+      )
+      .join('');
+  }
+  personalize();
+  starter();
+  route();
+  const load = () =>
+    fetch('events.json', { cache: 'no-cache' })
+      .then((r) => {
+        if (!r.ok) throw 0;
+        return r.json();
+      })
+      .then((j) => {
+        evs = (j.events || []).filter(
+          (e) => e && e.id && Array.isArray(e.tags) && (e.run || e.dates?.length),
+        );
+        loaded = true;
+        document
+          .querySelectorAll('.checked')
+          .forEach(
+            (x) =>
+              (x.textContent = `Listings last checked ${fmt(E.day(j.checked), { month: 'long', day: 'numeric', year: 'numeric' })}.`),
+          );
+        draw();
+        return true;
+      })
+      .catch(() => {
+        if (loaded) return false;
+        $('wkcount').textContent = 'Listings did not load';
+        $('mq2').textContent = 'Please reopen';
+        $('picks-list').innerHTML =
+          $('nextup').innerHTML =
+          $('all').innerHTML =
+            empty('The listings did not load', 'Close the page and open it again.');
+        return false;
+      });
+  load();
+}
