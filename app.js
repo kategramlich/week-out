@@ -50,6 +50,7 @@
     evs = [],
     wk = 0,
     filter = '',
+    only = '', // the kind chosen on Picks, or '' for a mix
     shown = 12,
     tab = 'home',
     asking = null,
@@ -246,7 +247,7 @@
   let past = [],
     ahead = [],
     moving = false;
-  const now = () => ({ S: { ...S, fb: { ...S.fb } }, tab, wk, filter });
+  const now = () => ({ S: { ...S, fb: { ...S.fb } }, tab, wk, filter, only });
   const bar = () => {
     $('back').disabled = !past.length;
     $('fwd').disabled = !ahead.length;
@@ -275,6 +276,7 @@
     S = { fb, prefs: v.S.prefs, pt: prefs ? (v.S.pt ? t : 0) : S.pt, reset: S.reset };
     wk = v.wk;
     filter = v.filter;
+    only = v.only;
     asking = null;
     if (answers || prefs) persist();
     bar();
@@ -415,25 +417,32 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       );
     tastes();
     if (!loaded) return;
-    const P = E.picks(evs, S, a, b),
+    if (only && !kinds().some(([c]) => c === only)) only = '';
+    const P = only ? E.list(evs, S, a, b, only) : E.picks(evs, S, a, b),
       m = E.monday(n),
-      W = wk === 0 ? P : E.picks(evs, S, tk(), E.key(E.add(m, 6))),
+      W = wk === 0 && !only ? P : E.picks(evs, S, tk(), E.key(E.add(m, 6))),
       end = E.key(E.add(m, 6));
     $('mq1').textContent = range(tk(), end);
     $('mq2').textContent = W.length
       ? `${W.length} pick${W.length > 1 ? 's' : ''} for you`
       : 'Look at next week';
-    $('wkcount').textContent = P.length
-      ? `${P.length} pick${P.length > 1 ? 's' : ''} for you`
-      : 'No picks left this week';
-    // If a favorite kind runs short, say so rather than quietly filling in with other things.
-    const loved = kinds().filter(([c]) => (S.prefs?.cats || {})[c] === 'love'),
-      hits = P.filter((p) => loved.some(([c]) => c === cc(p.e.cat))).length;
-    $('few').hidden = !loved.length || !P.length || hits >= Math.min(4, P.length);
-    const favs = loved.map(([, n]) => n.toLowerCase()).join(' or ');
-    $('few').textContent = hits
-      ? `There ${hits === 1 ? 'is only 1 pick' : `are only ${hits} picks`} for ${favs} this week, so the rest are other ideas.`
-      : `Nothing is listed for ${favs} this week, so these are other ideas.`;
+    $('wkcount').textContent = only
+      ? `${CATS[only]}: ${P.length}`
+      : P.length
+        ? `${P.length} pick${P.length > 1 ? 's' : ''} for you`
+        : 'No picks left this week';
+    // Say so when nothing fits a favorite, rather than quietly filling in with other things.
+    const loved = kinds().filter(([c]) => (S.prefs?.cats || {})[c] === 'love');
+    $('few').hidden =
+      only || !loved.length || !P.length || P.some((p) => loved.some(([c]) => c === cc(p.e.cat)));
+    $('few').textContent =
+      `Nothing is listed for ${loved.map(([, n]) => n.toLowerCase()).join(' or ')} this week, so these are other ideas.`;
+    $('kind').innerHTML = [['', 'Mix'], ...kinds()]
+      .map(([k, t]) => `<button data-k="${k}" aria-pressed="${only === k}">${t}</button>`)
+      .join('');
+    $('picks-tip').textContent = only
+      ? 'Everything of this kind for the week. Tap Mix for a variety.'
+      : 'A mix for the week. Tap a kind above to see everything there is.';
     $('picks-list').innerHTML =
       days(
         P.map((p) => [p.when?.slice(0, 10) || (p.e.run[0] > a ? p.e.run[0] : ''), item(p, 'p')]).sort(
@@ -442,8 +451,10 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
         'Any day this week',
       ) ||
       empty(
-        'Nothing left that fits',
-        'Try the next week with the arrow above, or allow more in your tastes.',
+        only ? `No ${CATS[only].toLowerCase()} listed` : 'Nothing left that fits',
+        only
+          ? 'Try the next week with the arrow above, or tap Mix.'
+          : 'Try the next week with the arrow above, or allow more in your tastes.',
         'tastes',
         'Open my tastes',
       );
@@ -677,6 +688,11 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       filter = d.f;
       shown = 12;
       draw();
+    } else if ('k' in d) {
+      if (d.k !== only) mark();
+      only = d.k;
+      asking = null;
+      draw();
     } else if ('go' in d) {
       mark();
       moving = true;
@@ -705,6 +721,9 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     pref((p) => {
       p.cats = {};
       start.forEach((c) => (p.cats[c] = 'love'));
+      // One choice means looking for that, so open its full list.
+      only = start.size === 1 ? [...start][0] : '';
+      if (only && !E.list(evs, S, ...week(), only).length) only = '';
     });
     location.hash = 'picks';
   };
@@ -972,7 +991,7 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     } catch {}
     $('towns').innerHTML = '';
     $('town').value = '';
-    filter = '';
+    filter = only = '';
     wk = 0;
     past = [];
     ahead = [];

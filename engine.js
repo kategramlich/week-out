@@ -147,17 +147,23 @@ const Engine = (() => {
         why: wild ? 'Something different, to see what you think' : reason(x.e, x.when, state, w, [from, to]),
       });
     };
-    const adj = (x) => x.s - 0.8 * (cats[x.e.cat] || 0) - 0.3 * (areas[x.e.area] || 0);
+    const adj = (x) => x.s - 1.1 * (cats[x.e.cat] || 0) - 0.3 * (areas[x.e.area] || 0);
     const top = (from = left) => from.reduce((a, b) => (adj(b) > adj(a) + 1e-9 ? b : a));
-    // Kinds marked "Love" fill every spot but one, as long as there are enough of them.
-    const isLoved = (x) => ((state.prefs || {}).cats || {})[x.e.cat] === 'love';
-    while (out.length < n - 1) {
+    // Kinds marked "Love" always get a share: two spots for one kind, three for two, and so on.
+    // The rest go to other kinds, so the week stays varied.
+    const likes = (state.prefs || {}).cats || {},
+      isLoved = (x) => likes[x.e.cat] === 'love',
+      share = Math.min(n - 1, 1 + new Set(left.filter(isLoved).map((x) => x.e.cat)).size);
+    while (out.length < share) {
       const loved = left.filter((x) => isLoved(x) && x.s > 0);
       if (!loved.length) break;
       take(top(loved));
     }
     const some = out.length > 0;
-    while (left.length && out.length < (some || w.n >= 3 ? n - 1 : n)) take(top());
+    while (left.length && out.length < (some || w.n >= 3 ? n - 1 : n)) {
+      const others = left.filter((x) => !isLoved(x) && x.s > 0);
+      take(top(some && others.length ? others : left));
+    }
     // Once there is some history, keep one slot for the kind rated least so tastes can still change.
     if (left.length && out.length < n) {
       const pool = left.filter((x) => !cats[x.e.cat] && x.s > 0);
@@ -166,6 +172,19 @@ const Engine = (() => {
       else take(top());
     }
     return out.sort((a, b) => ((a.when || '9') < (b.when || '9') ? -1 : 1));
+  }
+  // Everything of one kind in the chosen days, soonest first. Saved events stay in, turned-down ones don't.
+  // Asking for a kind by name beats having it set to "Skip".
+  function list(events, state, from, to, cat) {
+    const ask = { ...state, prefs: { ...state.prefs, cats: {} } };
+    return events
+      .filter((e) => e.cat === cat && [undefined, null, 'yes'].includes((state.fb || {})[e.id]?.v))
+      .map((e) => {
+        const o = occurs(e, from, to).filter((x) => allowed(e, x, ask));
+        return { e, when: o[0] || null, others: o.length - 1 };
+      })
+      .filter((x) => x.others >= 0)
+      .sort((a, b) => (a.when || '9').localeCompare(b.when || '9'));
   }
   // Same person on two devices: newest answer per event wins.
   function merge(a, b) {
@@ -177,7 +196,22 @@ const Engine = (() => {
     const newer = (b.pt || 0) > (a.pt || 0) ? b : a;
     return { fb, reset, prefs: newer.prefs || {}, pt: newer.pt || 0 };
   }
-  const api = { key, day, add, monday, slot, occurs, lastDay, snap, learn, picks, merge, allowed, now: '' };
+  const api = {
+    key,
+    day,
+    add,
+    monday,
+    slot,
+    occurs,
+    lastDay,
+    snap,
+    learn,
+    picks,
+    list,
+    merge,
+    allowed,
+    now: '',
+  };
   return api;
 })();
 if (typeof module !== 'undefined') module.exports = Engine;
