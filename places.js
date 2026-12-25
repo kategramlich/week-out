@@ -200,6 +200,81 @@ const Places = (() => {
     );
   }
 
+  // Turns map-style hours, "Mo-Fr 09:00-17:00; Su off", into plain words. Returns '' if it is too complicated.
+  function sayHours(text) {
+    if (!text || text.length > 160 || /["[\]|#]|week|easter|\+/i.test(text)) return '';
+    if (/^24\/7$/.test(text.trim())) return 'Open 24 hours';
+    const DAY = {
+      Mo: 'Mon',
+      Tu: 'Tue',
+      We: 'Wed',
+      Th: 'Thu',
+      Fr: 'Fri',
+      Sa: 'Sat',
+      Su: 'Sun',
+      PH: 'holidays',
+      SH: 'school breaks',
+    };
+    const clock = (h, m) =>
+      h % 24 === 0 && m === '00'
+        ? 'midnight'
+        : `${h % 12 || 12}${m === '00' ? '' : ':' + m} ${h % 24 < 12 ? 'am' : 'pm'}`;
+    const out = text
+      .split(';')
+      .map((part) =>
+        part
+          .trim()
+          .replace(/\s*-\s*/g, ' to ')
+          .replace(/\b(\d{1,2}):(\d{2})\b/g, (_, h, m) => clock(+h, m))
+          .replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH|SH)\b/g, (d) => DAY[d])
+          .replace(/\b(off|closed)\b/g, 'closed')
+          .replace(/\s*,\s*/g, ', '),
+      )
+      .filter(Boolean)
+      .join('; ');
+    return out.charAt(0).toUpperCase() + out.slice(1);
+  }
+  const web = (u) => (/^https?:\/\//.test(u || '') ? u.replace(/^http:/, 'https:') : '');
+
+  // Everything shown under a place when it is opened: a photo and summary from Wikipedia, the official
+  // site from Wikidata, and hours from OpenStreetMap. Each part is optional.
+  async function details(place) {
+    const page = (
+      await json(
+        `${WIKI}?action=query&pageids=${place.id.slice(1)}&prop=extracts%7Cpageprops%7Cpageimages&exintro=1&explaintext=1&exsentences=3&ppprop=wikibase_item&piprop=thumbnail&pithumbsize=640&pilicense=free&format=json&formatversion=2&origin=*`,
+      )
+    ).query.pages[0];
+    const item = page.pageprops?.wikibase_item || '',
+      d = 0.02;
+    const [data, map] = await Promise.allSettled([
+      item
+        ? json(
+            `https://www.wikidata.org/w/api.php?action=wbgetclaims&entity=${item}&property=P856&format=json&origin=*`,
+          )
+        : null,
+      json(
+        `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(place.title)}&format=jsonv2&extratags=1&limit=5&bounded=1&viewbox=${place.lon - d},${place.lat + d},${place.lon + d},${place.lat - d}`,
+      ),
+    ]);
+    const sites = (data.value?.claims?.P856 || []).filter((c) => c.rank !== 'deprecated'),
+      site = sites.find((c) => c.rank === 'preferred') || sites[0],
+      found = Array.isArray(map.value) ? map.value : [],
+      // Trust a map entry only if it names the same Wikidata item, or has the same name.
+      same = (a, b) => a && b && a.toLowerCase().replace(/\W/g, '') === b.toLowerCase().replace(/\W/g, ''),
+      spot =
+        found.find((r) => item && r.extratags?.wikidata === item) ||
+        found.find((r) => !r.extratags?.wikidata && same(r.name, place.title)),
+      tags = spot?.extratags || {};
+    return {
+      about: (page.extract || '').replace(/\s+/g, ' ').trim(),
+      photo: web(page.thumbnail?.source),
+      site: web(site?.mainsnak?.datavalue?.value) || web(tags.website || tags['contact:website']),
+      hours: sayHours(tags.opening_hours),
+      cost: tags.fee === 'no' ? 'Free' : '',
+      phone: tags.phone || tags['contact:phone'] || '',
+    };
+  }
+
   // "Portland, ME" searches for Portland, then keeps the ones in Maine.
   function narrow(results, rest) {
     const towns = (results || []).filter((r) => /^PPL/.test(r.feature_code || ''));
@@ -231,6 +306,6 @@ const Places = (() => {
       .filter((t) => !seen.has(t.label) && seen.add(t.label))
       .slice(0, 5);
   }
-  return { BANDS, miles, toPlace, choose, isGone, narrow, near, findTown };
+  return { BANDS, miles, toPlace, choose, isGone, sayHours, details, narrow, near, findTown };
 })();
 if (typeof module !== 'undefined') module.exports = Places;

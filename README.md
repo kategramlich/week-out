@@ -26,6 +26,8 @@ A web app that picks five things to do near you each week and learns from what y
 | --- | --- |
 | [Wikipedia](https://www.mediawiki.org/wiki/API:Geosearch) | Places within about 12 miles, with a short description of each |
 | [Open-Meteo](https://open-meteo.com/en/docs/geocoding-api) | Turning a town name or zip code into a location |
+| [Wikidata](https://www.wikidata.org/wiki/Wikidata:Data_access) | A place's official website, looked up when you open it |
+| [OpenStreetMap](https://nominatim.org/release-docs/latest/api/Search/) | A place's hours and phone, looked up when you open it |
 | `events.json` | Dated events around Bethesda and Washington, DC |
 
 Wikipedia lists everything with a location, including schools, train stations and towns. `places.js` reads each short description to keep only places you would visit, sort them by kind and drop ones that have closed. For example, "Art museum in Ohio" is kept and "Former movie theater" is not. It also reads the first sentence of each article, since "was an arena" usually means it is gone.
@@ -98,6 +100,10 @@ Add an entry to `events.json`, then run `npm run check`.
   "price": 40,
   "tags": ["jazz", "intimate venue"],
   "blurb": "One plain sentence about it.",
+  "about": "Two or three plain sentences shown when the event is opened.",
+  "hours": "Doors open at 6:30 pm.",
+  "cost": "$40 to $75, fees included",
+  "tips": "Free parking.",
   "url": "https://example.com/show",
   "buy": "https://example.com/tickets"
 }
@@ -105,7 +111,7 @@ Add an entry to `events.json`, then run `npm run check`.
 
 - `cat` is `theater`, `movies`, `sports`, `music` or `local`.
 - Use `"run": ["2027-01-10", "2027-02-01"]` in place of `dates` for something open many days.
-- `price` can be `null`. `buy` can be left out.
+- `price` can be `null`. `buy`, `hours`, `cost` and `tips` can be left out. `about` is required.
 
 ## Personal links
 
@@ -119,12 +125,12 @@ The app remembers a personal link, so an icon added to a home screen keeps the n
 
 ## Privacy
 
-There are no accounts and no tracking code. Ratings are saved only in your browser. Searching a town sends its name to Open-Meteo and its location to Wikipedia. If you use your own location, it is rounded to about half a mile first. Fonts load from Google Fonts.
+There are no accounts and no tracking code. Ratings are saved only in your browser. Searching a town sends its name to Open-Meteo and its location to Wikipedia. If you use your own location, it is rounded to about half a mile first. Opening a place sends its name to Wikidata and OpenStreetMap to find its website and hours. Fonts load from Google Fonts.
 
 Event times and prices can change, so check the venue's site before going.
 
 ## License
 
-The code is under the [MIT License](LICENSE). Place descriptions come from Wikipedia and are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Town search uses Open-Meteo, with data from GeoNames.
+The code is under the [MIT License](LICENSE). Place descriptions come from Wikipedia and are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Town search uses Open-Meteo, with data from GeoNames. Hours come from OpenStreetMap, © OpenStreetMap contributors, under the [ODbL](https://www.openstreetmap.org/copyright).
 
 Built with help from [Claude](https://claude.com).

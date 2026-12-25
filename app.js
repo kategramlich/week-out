@@ -152,6 +152,12 @@
     'Round House Theatre': 'Round House Theatre, 4545 East-West Hwy, Bethesda, MD',
     'F. Scott Fitzgerald Theatre': 'F. Scott Fitzgerald Theatre, 603 Edmonston Dr, Rockville, MD 20851',
     'The Barns at Wolf Trap': 'The Barns at Wolf Trap, 1635 Trap Rd, Vienna, VA 22182',
+    'Olney Theatre Center': 'Olney Theatre Center, 2001 Olney Sandy Spring Rd, Olney, MD 20832',
+    'Music Center at Strathmore': 'Music Center at Strathmore, 5301 Tuckerman Ln, North Bethesda, MD 20852',
+    'The Mansion at Strathmore': 'The Mansion at Strathmore, 10701 Rockville Pike, North Bethesda, MD 20852',
+    'Glenview Mansion': 'Glenview Mansion, 603 Edmonston Dr, Rockville, MD 20851',
+    'Rockville Town Square': 'Rockville Town Square, 131 Gibbs St, Rockville, MD 20850',
+    'Xfinity Center': 'Xfinity Center, 8500 Paint Branch Dr, College Park, MD 20742',
     'Pike & Rose': 'Pike & Rose, 11580 Old Georgetown Rd, North Bethesda, MD 20852',
   };
   const TOWN = {
@@ -165,8 +171,69 @@
       : /see listing|tba/i.test(e.venue)
         ? ''
         : `<a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(PLACE[e.venue] || e.venue + ', ' + (TOWN[e.area] || e.area + ', MD'))}">Directions</a>`;
-  const buy = (e) =>
-    e.buy ? `<a class="btn" href="${link(e.buy)}">${esc(e.buyLabel || 'Buy tickets')}</a>` : '';
+  const buy = (e) => {
+    const site = e.place && DETAILS[e.id]?.site;
+    if (site) return `<a class="btn" href="${link(site)}">Official site</a>`;
+    return e.buy ? `<a class="btn" href="${link(e.buy)}">${esc(e.buyLabel || 'Buy tickets')}</a>` : '';
+  };
+
+  // What shows under a name when it is opened, so there is no need to visit a site for the basics.
+  const DKEY = 'weekout:details';
+  let DETAILS = {};
+  try {
+    DETAILS = JSON.parse(localStorage.getItem(DKEY)) || {};
+  } catch {}
+  function info(e) {
+    const d = (e.place && DETAILS[e.id]) || {},
+      waiting = e.place && !d.t,
+      fact = (k, v) => (v ? `<dt>${k}</dt><dd>${v}</dd>` : ''),
+      coming = (e.dates || []).filter((x) => x.slice(0, 10) >= tk()),
+      when = coming.length
+        ? coming
+            .slice(0, 6)
+            .map((x) => esc(short(x)))
+            .join('<br>') + (coming.length > 6 ? '<br>and more' : '')
+        : '',
+      hours = esc(e.hours || d.hours || ''),
+      where = e.place ? '' : esc(PLACE[e.venue] || e.venue || '');
+    return `${d.photo ? `<img src="${link(d.photo)}" alt="${esc(e.title)}" loading="lazy">` : ''}<p>${esc(d.about || e.about || e.blurb)}</p><dl>${
+      e.place
+        ? fact('Hours', waiting ? 'Looking them up' : hours || 'Not listed. Check the site or call first.')
+        : fact('When', [when, hours].filter(Boolean).join('<br>') || 'See the ticket page for times.')
+    }${fact('Cost', esc(e.cost || d.cost || (e.price != null ? `From $${e.price}` : '')) || (e.place ? '' : e.buy ? 'Not listed. See the ticket page.' : ''))}${fact('Where', where)}${fact('Phone', esc(d.phone || ''))}${fact('Tips', esc(e.tips || ''))}</dl>${
+      e.place && !waiting
+        ? `<p class="src">${d.photo ? 'Text and photo' : 'Text'}: <a href="${link(e.url)}">Wikipedia</a>.${d.hours || d.phone ? ' Hours and phone: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, and may be out of date.' : ''}</p>`
+        : ''
+    }`;
+  }
+  const short = (x) => long(x).replace(/^(\w{3})\w*, (\w{3})\w*/, (_, day, month) => `${day}, ${month}`);
+  const links = (e) =>
+    `<div class="lk">${buy(e)}${dir(e)}${!e.place && e.url && e.url !== e.buy ? `<a href="${link(e.url)}">Website</a>` : ''}</div>`;
+  const looking = new Set();
+  async function lookUp(id) {
+    const e = evs.find((x) => x.id === id) || S.fb[id]?.s?.e;
+    if (!e?.place || looking.has(id) || Date.now() - (DETAILS[id]?.t || 0) < 14 * 864e5) return;
+    looking.add(id);
+    let d;
+    try {
+      d = { ...(await Places.details(e)), t: Date.now() };
+    } catch {
+      // Shown for now, but not saved, so the next visit tries again.
+      d = { t: 1 };
+    }
+    looking.delete(id);
+    DETAILS[id] = d;
+    try {
+      const keep = Object.entries(DETAILS)
+        .filter(([, x]) => x.t > 1)
+        .sort((a, b) => b[1].t - a[1].t)
+        .slice(0, 60);
+      localStorage.setItem(DKEY, JSON.stringify(Object.fromEntries(keep)));
+    } catch {}
+    document.querySelectorAll('[data-info]').forEach((x) => {
+      if (x.dataset.info === id) x.innerHTML = info(e) + links(e);
+    });
+  }
   const WHY = [
     ['kind', 'Not my kind of thing'],
     ['time', 'Bad time'],
@@ -229,7 +296,7 @@
       yes = S.fb[id]?.v === 'yes',
       a = esc(id),
       w = esc(when || '');
-    return `<div class="ev ${cc(cat)}"><div class="ln1"><button class="nm" data-open="${esc(k)}" aria-expanded="${on}">${ic(cc(cat))}<span><b>${esc(o.title)}${ic('chev')}</b><small>${o.meta}</small>${o.why ? `<small class="y">${esc(o.why)}</small>` : ''}</span></button><div class="th">${yes ? `<button class="on" data-r="" data-id="${a}" aria-label="On your list. Remove ${esc(o.title)}">${ic('check')}</button>` : `<button data-yes="${a}" data-when="${w}" aria-label="I'd go to ${esc(o.title)}">${ic('up')}</button><button data-ask="${asking === k ? '' : esc(k)}" aria-label="Not for me: ${esc(o.title)}">${ic('down')}</button>`}</div></div>
+    return `<div class="ev ${cc(cat)}" data-id="${a}"><div class="ln1"><button class="nm" data-open="${esc(k)}" aria-expanded="${on}">${ic(cc(cat))}<span><b>${esc(o.title)}${ic('chev')}</b><small>${o.meta}</small>${o.why ? `<small class="y">${esc(o.why)}</small>` : ''}</span></button><div class="th">${yes ? `<button class="on" data-r="" data-id="${a}" aria-label="On your list. Remove ${esc(o.title)}">${ic('check')}</button>` : `<button data-yes="${a}" data-when="${w}" aria-label="I'd go to ${esc(o.title)}">${ic('up')}</button><button data-ask="${asking === k ? '' : esc(k)}" aria-label="Not for me: ${esc(o.title)}">${ic('down')}</button>`}</div></div>
 ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WHY.map(([y, t]) => `<button data-no="${a}" data-why="${y}" data-when="${w}">${t}</button>`).join('')}<button data-ask="">Go back</button></div></div>` : ''}<div class="more" ${on ? '' : 'hidden'}>${o.body}</div></div>`;
   }
   const at = (e) =>
@@ -255,7 +322,7 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       title: e.title,
       why: p.why,
       meta: `${t} · ${at(e)}`,
-      body: `<p>${esc(e.blurb)}</p>${e.price != null || p.others > 0 ? `<p class="soft">${[price(e), p.others > 0 && `${p.others} more date${p.others > 1 ? 's' : ''} ${sc === 'a' ? 'coming up' : 'this week'}`].filter(Boolean).join(' · ')}</p>` : ''}<div class="lk">${buy(e)}${dir(e)}${e.url && e.url !== e.buy ? `<a href="${link(e.url)}">${e.place ? 'About it' : 'Details'}</a>` : ''}</div>`,
+      body: `<div data-info="${esc(e.id)}">${info(e)}${links(e)}</div>`,
     });
   }
   const dayName = (s) =>
@@ -300,7 +367,7 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       sc,
       title: s.title,
       meta: `${esc(t)}${e ? ' · ' + (e.place && e.near ? 'Near ' + esc(e.near) : at(e)) : ''}`,
-      body: `<div class="lk" style="margin:0">${e ? `${buy(e) || `<a href="${link(e.url)}">Details</a>`}${dir(e)}` : ''}${cal(s, id)}</div><div class="row">${s.when ? '' : `<button data-r="loved" data-id="${esc(id)}">Went, loved it</button><button data-r="bad" data-id="${esc(id)}">Went, didn't like it</button>`}<button data-r="" data-id="${esc(id)}">Remove</button></div>`,
+      body: `${e ? `<div data-info="${esc(id)}">${info(e)}${links(e)}</div>` : ''}<div class="lk">${cal(s, id)}</div><div class="row">${s.when ? '' : `<button data-r="loved" data-id="${esc(id)}">Went, loved it</button><button data-r="bad" data-id="${esc(id)}">Went, didn't like it</button>`}<button data-r="" data-id="${esc(id)}">Remove</button></div>`,
     });
   };
   function draw() {
@@ -590,6 +657,7 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       on ? open.add(d.open) : open.delete(d.open);
       b.setAttribute('aria-expanded', on);
       b.closest('.ev').querySelector('.more').hidden = !on;
+      if (on) lookUp(b.closest('.ev').dataset.id);
     } else if ('yes' in d) rate(d.yes, 'yes', null, d.when);
     else if ('no' in d) rate(d.no, 'no', d.why, d.when);
     else if ('ask' in d) {

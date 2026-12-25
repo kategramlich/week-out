@@ -98,3 +98,15 @@ test('places change from week to week but not within one', () => {
   assert.equal(week('2027-01-04', '2027-01-10'), week('2027-01-07', '2027-01-10'));
   assert.notEqual(week('2027-01-04', '2027-01-10'), week('2027-01-11', '2027-01-17'));
 });
+
+test('puts map-style hours into plain words', () => {
+  assert.equal(
+    Places.sayHours('Mo-Fr 09:00-17:30; Sa 10:00-16:00; Su off'),
+    'Mon to Fri 9 am to 5:30 pm; Sat 10 am to 4 pm; Sun closed',
+  );
+  assert.equal(Places.sayHours('24/7'), 'Open 24 hours');
+  assert.equal(Places.sayHours('Tu-Su 11:00-24:00'), 'Tue to Sun 11 am to midnight');
+  assert.equal(Places.sayHours('sunrise-sunset'), 'Sunrise to sunset');
+  assert.equal(Places.sayHours('Mo[1] 10:00-12:00 "by appointment"'), '');
+  assert.equal(Places.sayHours(undefined), '');
+});

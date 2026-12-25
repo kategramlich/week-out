@@ -37,6 +37,9 @@ function check(data) {
     for (const k of ['url', 'buy'])
       if (e[k] && !e[k].startsWith('https://')) bad(`${k} must start with https://`);
     if (!e.url) bad('missing url');
+    if (!e.about) bad('missing about');
+    for (const k of ['about', 'hours', 'cost', 'tips'])
+      if (k in e && (typeof e[k] !== 'string' || !e[k])) bad(`${k} must be text`);
     if (e.run) {
       if (e.run.length !== 2 || !e.run.every(realDate) || e.run[0] > e.run[1]) bad('run needs [start, end]');
     } else if (!e.dates?.length || !e.dates.every(realDate)) bad('needs valid dates or a run');

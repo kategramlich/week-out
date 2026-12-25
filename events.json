@@ -19,7 +19,11 @@
 "2026-10-30",
 "2027-01-31"
 ],
-"buy": "https://tickets.olneytheatre.org/overview/lesmiz"
+"buy": "https://tickets.olneytheatre.org/overview/lesmiz",
+"about": "Jean Valjean, a freed convict, builds a new life and raises the orphan Cosette while Inspector Javert hunts him. It ends with the 1832 uprising in Paris. Based on Victor Hugo's novel.",
+"hours": "From Jan 6: Wed to Sat at 7:30 pm, plus 1:30 pm on Wed, Sat and Sun. Before then: 1 pm and 7 pm on show days.",
+"cost": "$55 to $140, fees included",
+"tips": "Shows through Jan 3 are nearly sold out. The theater suggests it as PG-13, with violence and simulated gunfire."
 },
 {
 "id": "carol26",
@@ -39,7 +43,9 @@
 "2026-12-02",
 "2027-01-02"
 ],
-"buy": "https://tickets.olneytheatre.org/overview/a-christmas-carol-2026"
+"buy": "https://tickets.olneytheatre.org/overview/a-christmas-carol-2026",
+"about": "One actor, Kimberly Gilbert, plays Scrooge, the ghosts and everyone else in this new take on Dickens. It's staged in the small Theatre Lab.",
+"tips": "If you leave during the show, you can't go back in."
 },
 {
 "id": "cultoflove",
@@ -54,12 +60,16 @@
 "new work"
 ],
 "blurb": "Leslye Headland's play about a family coming home for Christmas. The theater lists very few seats left.",
-"price": null,
+"price": 50,
 "run": [
 "2026-11-18",
 "2026-12-27"
 ],
-"buy": "https://www.roundhousetheatre.org/on-stage/explore/"
+"buy": "https://www.roundhousetheatre.org/on-stage/explore/",
+"about": "The Dahls, a devout Christian family, gather for Christmas with their four grown children. Old fights come back, faith is questioned, and there's live music throughout.",
+"hours": "Last shows: Sat, Dec 26 at 2 pm and 8 pm, and Sun, Dec 27 at 2 pm.",
+"cost": "From $50",
+"tips": "About 1 hour 45 minutes with no intermission. Very few tickets are left."
 },
 {
 "id": "crowns",
@@ -78,7 +88,10 @@
 "2027-01-28",
 "2027-03-07"
 ],
-"buy": "https://tickets.olneytheatre.org/overview/crowns"
+"buy": "https://tickets.olneytheatre.org/overview/crowns",
+"about": "Yolanda moves from Brooklyn to the South to live with family. The women there share the stories behind their church hats, told through gospel music and dance.",
+"hours": "Saturday matinees at 1 pm on Feb 6, 13, 20 and 27 include a free talk after. See the ticket page for other times.",
+"cost": "From $35"
 },
 {
 "id": "churchill",
@@ -97,7 +110,10 @@
 "2027-02-04",
 "2027-03-21"
 ],
-"buy": "https://tickets.olneytheatre.org/overview/churchill"
+"buy": "https://tickets.olneytheatre.org/overview/churchill",
+"about": "A one-man show set in 1963, just after President Kennedy made Churchill an honorary American. He looks back on war, his wife Clementine and Queen Elizabeth II.",
+"hours": "Saturday matinees at 1:30 pm on Feb 13, 20, 27 and Mar 6 include a free talk after. See the ticket page for other times.",
+"tips": "If you leave during the show, you may not be let back in."
 },
 {
 "id": "kimberly",
@@ -117,7 +133,9 @@
 "2027-03-18",
 "2027-04-25"
 ],
-"buy": "https://tickets.olneytheatre.org/overview/kimberly-akimbo"
+"buy": "https://tickets.olneytheatre.org/overview/kimberly-akimbo",
+"about": "Kimberly is 16, but a rare disease makes her age about four times too fast. Her aunt shows up with a risky plan that could get her the life she wants.",
+"hours": "Saturday matinees at 1:30 pm on Mar 27, Apr 3 and Apr 10 include a free talk after. See the ticket page for other times."
 },
 {
 "id": "chinese-rep",
@@ -130,13 +148,17 @@
 "play",
 "new work"
 ],
-"blurb": "Alex Lin's new play. The Jan 27 show and Jan 30 matinee are pay-what-you-can; those tickets go on sale Jan 6 at noon.",
-"price": null,
+"blurb": "Alex Lin's dark comedy about Chinese-American women climbing the corporate ladder.",
+"price": 53,
 "run": [
 "2027-01-27",
 "2027-02-21"
 ],
-"buy": "https://www.roundhousetheatre.org/on-stage/explore/"
+"buy": "https://www.roundhousetheatre.org/on-stage/explore/",
+"about": "Four Chinese-American businesswomen meet for lunch each month to talk about getting ahead in finance. When the youngest hits a wall, she starts to question what success costs. A dark comedy.",
+"hours": "Most weeknights at 7:30 pm, with 2 pm matinees on weekends.",
+"cost": "About $53 to $100, fees included",
+"tips": "About 95 minutes with no intermission. The Jan 27 show and Jan 30 matinee are pay-what-you-can, on sale Jan 6 at noon."
 },
 {
 "id": "lettice",
@@ -161,7 +183,10 @@
 "2027-02-06T20:00",
 "2027-02-07T14:00"
 ],
-"buy": "https://www.rockvillemd.gov/calendar/events/rockville-little-theatre-presents-lettice-lovage/2027-01-30/"
+"buy": "https://www.rockvillemd.gov/calendar/events/rockville-little-theatre-presents-lettice-lovage/2027-01-30/",
+"about": "Lettice, a tour guide at a dull old house, makes up wild stories to keep visitors awake. Her strict boss fires her, and the two become unlikely friends.",
+"cost": "From $22",
+"tips": "Performed by a community theater group."
 },
 {
 "id": "swanlake",
@@ -180,7 +205,8 @@
 "2027-01-19T19:00"
 ],
 "buy": "https://www.strathmore.org/events-tickets/",
-"buyLabel": "Find tickets"
+"buyLabel": "Find tickets",
+"about": "A prince falls in love with Odette, a princess turned into a swan by a sorcerer. Tchaikovsky's music makes it one of the most famous ballets there is."
 },
 {
 "id": "alice",
@@ -199,7 +225,8 @@
 "2027-02-14T16:00"
 ],
 "buy": "https://www.strathmore.org/events-tickets/",
-"buyLabel": "Find tickets"
+"buyLabel": "Find tickets",
+"about": "Alice follows the White Rabbit into Wonderland in this family ballet, with designs by the pop artist Romero Britto."
 },
 {
 "id": "secondcity",
@@ -221,7 +248,8 @@
 "2027-02-20T18:00",
 "2027-02-20T21:00"
 ],
-"buy": "https://www.wolftrap.org/show/2627barns/021727/"
+"buy": "https://www.wolftrap.org/show/2627barns/021727/",
+"about": "The Chicago company that launched many Saturday Night Live stars brings its touring show, Laughing For All The Wrong Reasons."
 },
 {
 "id": "condor",
@@ -239,7 +267,11 @@
 "price": 15,
 "dates": [
 "2027-01-10T10:00"
-]
+],
+"about": "Clara, a young Quechua midwife in the Andes, soothes mothers with her singing. She is torn between her family's traditions and her dream of being a singer in the city.",
+"hours": "Film at 10 am. Light breakfast from 9:15 am.",
+"cost": "$15, cash or check only",
+"tips": "1 hour 49 minutes, in Spanish and Quechua with English subtitles. A discussion follows."
 },
 {
 "id": "case137",
@@ -256,7 +288,9 @@
 "price": null,
 "dates": [
 "2027-02-07"
-]
+],
+"about": "A French film directed by Dominik Moll, chosen by the Cinema Art Bethesda film club.",
+"tips": "The time isn't posted here yet, so check the site closer to the date."
 },
 {
 "id": "row-films",
@@ -276,7 +310,9 @@
 "2027-02-28"
 ],
 "buy": "https://www.fandango.com/landmark-bethesda-row-cinema-aaqjm/theater-page",
-"buyLabel": "Showtimes and tickets"
+"buyLabel": "Showtimes and tickets",
+"about": "An art-house theater in downtown Bethesda that shows independent, foreign and award-season films.",
+"hours": "Showtimes change daily."
 },
 {
 "id": "ipic-films",
@@ -296,7 +332,9 @@
 "2027-02-28"
 ],
 "buy": "https://www.ipic.com/north-bethesda-md-pike-and-rose",
-"buyLabel": "Showtimes and tickets"
+"buyLabel": "Showtimes and tickets",
+"about": "New releases in a small theater with reclining seats. You can order food and drinks from your seat.",
+"hours": "Showtimes change daily."
 },
 {
 "id": "mbb-radford",
@@ -314,7 +352,9 @@
 "dates": [
 "2026-12-29T18:30"
 ],
-"buy": "https://umterps.evenue.net/event/MB26/MB09"
+"buy": "https://umterps.evenue.net/event/MB26/MB09",
+"about": "A home game for the Maryland men's team against Radford. An easy early-evening game over the holidays.",
+"tips": "College games usually run about two hours."
 },
 {
 "id": "mbb-ucla",
@@ -332,7 +372,9 @@
 "dates": [
 "2027-01-02T18:00"
 ],
-"buy": "https://umterps.evenue.net/list/MB"
+"buy": "https://umterps.evenue.net/list/MB",
+"about": "A home game for the Maryland men's team against UCLA. Big Ten play returns to College Park.",
+"tips": "College games usually run about two hours."
 },
 {
 "id": "mbb-usc",
@@ -350,7 +392,9 @@
 "dates": [
 "2027-01-05T20:00"
 ],
-"buy": "https://umterps.evenue.net/list/MB"
+"buy": "https://umterps.evenue.net/list/MB",
+"about": "A home game for the Maryland men's team against USC. Former Terp Rodney Rice comes back with USC.",
+"tips": "College games usually run about two hours."
 },
 {
 "id": "mbb-illinois",
@@ -368,7 +412,9 @@
 "dates": [
 "2027-01-16T14:00"
 ],
-"buy": "https://umterps.evenue.net/list/MB"
+"buy": "https://umterps.evenue.net/list/MB",
+"about": "A home game for the Maryland men's team against Illinois. A Saturday afternoon game against a top Big Ten team.",
+"tips": "College games usually run about two hours."
 },
 {
 "id": "mbb-rutgers",
@@ -386,7 +432,9 @@
 "dates": [
 "2027-01-19T19:00"
 ],
-"buy": "https://umterps.evenue.net/list/MB"
+"buy": "https://umterps.evenue.net/list/MB",
+"about": "A home game for the Maryland men's team against Rutgers. A weeknight Big Ten game.",
+"tips": "College games usually run about two hours."
 },
 {
 "id": "mbb-wisconsin",
@@ -404,7 +452,9 @@
 "dates": [
 "2027-01-26T19:00"
 ],
-"buy": "https://umterps.evenue.net/list/MB"
+"buy": "https://umterps.evenue.net/list/MB",
+"about": "A home game for the Maryland men's team against Wisconsin. A weeknight Big Ten game.",
+"tips": "College games usually run about two hours."
 },
 {
 "id": "mbb-nebraska",
@@ -422,7 +472,9 @@
 "dates": [
 "2027-02-09T18:30"
 ],
-"buy": "https://umterps.evenue.net/list/MB"
+"buy": "https://umterps.evenue.net/list/MB",
+"about": "A home game for the Maryland men's team against Nebraska. An early start for a weeknight.",
+"tips": "College games usually run about two hours."
 },
 {
 "id": "mbb-indiana",
@@ -440,7 +492,9 @@
 "dates": [
 "2027-02-13T12:00"
 ],
-"buy": "https://umterps.evenue.net/list/MB"
+"buy": "https://umterps.evenue.net/list/MB",
+"about": "A home game for the Maryland men's team against Indiana. A Saturday noon game.",
+"tips": "College games usually run about two hours."
 },
 {
 "id": "mbb-minnesota",
@@ -458,7 +512,9 @@
 "dates": [
 "2027-02-24T18:30"
 ],
-"buy": "https://umterps.evenue.net/list/MB"
+"buy": "https://umterps.evenue.net/list/MB",
+"about": "A home game for the Maryland men's team against Minnesota. An early start for a weeknight.",
+"tips": "College games usually run about two hours."
 },
 {
 "id": "wbb-minnesota",
@@ -476,7 +532,9 @@
 "dates": [
 "2026-12-30T16:00"
 ],
-"buy": "https://umterps.evenue.net/list/WB"
+"buy": "https://umterps.evenue.net/list/WB",
+"about": "A home game for the Maryland women's team against Minnesota. A ranked opponent and a late-afternoon start.",
+"tips": "College games usually run about two hours."
 },
 {
 "id": "wbb-usc",
@@ -494,7 +552,9 @@
 "dates": [
 "2027-01-08T20:00"
 ],
-"buy": "https://umterps.evenue.net/list/WB"
+"buy": "https://umterps.evenue.net/list/WB",
+"about": "A home game for the Maryland women's team against USC. USC comes in ranked No. 4.",
+"tips": "College games usually run about two hours."
 },
 {
 "id": "wbb-ohio",
@@ -512,7 +572,9 @@
 "dates": [
 "2027-01-21T19:00"
 ],
-"buy": "https://umterps.evenue.net/list/WB"
+"buy": "https://umterps.evenue.net/list/WB",
+"about": "A home game for the Maryland women's team against Ohio State. A ranked Big Ten rival.",
+"tips": "College games usually run about two hours."
 },
 {
 "id": "wbb-ucla",
@@ -530,7 +592,9 @@
 "dates": [
 "2027-01-24T12:00"
 ],
-"buy": "https://umterps.evenue.net/list/WB"
+"buy": "https://umterps.evenue.net/list/WB",
+"about": "A home game for the Maryland women's team against UCLA. A ranked opponent at Sunday noon.",
+"tips": "College games usually run about two hours."
 },
 {
 "id": "wbb-msu",
@@ -548,7 +612,9 @@
 "dates": [
 "2027-02-01T19:00"
 ],
-"buy": "https://umterps.evenue.net/list/WB"
+"buy": "https://umterps.evenue.net/list/WB",
+"about": "A home game for the Maryland women's team against Michigan State. A Monday night Big Ten game.",
+"tips": "College games usually run about two hours."
 },
 {
 "id": "wbb-nebraska",
@@ -566,7 +632,9 @@
 "dates": [
 "2027-02-14T12:00"
 ],
-"buy": "https://umterps.evenue.net/list/WB"
+"buy": "https://umterps.evenue.net/list/WB",
+"about": "A home game for the Maryland women's team against Nebraska. A Sunday noon game.",
+"tips": "College games usually run about two hours."
 },
 {
 "id": "wbb-illinois",
@@ -584,7 +652,9 @@
 "dates": [
 "2027-02-17T19:00"
 ],
-"buy": "https://umterps.evenue.net/list/WB"
+"buy": "https://umterps.evenue.net/list/WB",
+"about": "A home game for the Maryland women's team against Illinois. A ranked opponent on a weeknight.",
+"tips": "College games usually run about two hours."
 },
 {
 "id": "wbb-rutgers",
@@ -602,7 +672,9 @@
 "dates": [
 "2027-02-28T12:00"
 ],
-"buy": "https://umterps.evenue.net/list/WB"
+"buy": "https://umterps.evenue.net/list/WB",
+"about": "A home game for the Maryland women's team against Rutgers. The last regular home game on the list.",
+"tips": "College games usually run about two hours."
 },
 {
 "id": "bso-ninth",
@@ -621,7 +693,8 @@
 "dates": [
 "2027-01-02T20:00"
 ],
-"buy": "https://www.axs.com/events/1468506/baltimore-symphony-orchestra-beethovens-ninth-new-years-celebration-tickets"
+"buy": "https://www.axs.com/events/1468506/baltimore-symphony-orchestra-beethovens-ninth-new-years-celebration-tickets",
+"about": "Beethoven's last symphony, which ends with a full choir singing Ode to Joy. Peter Oundjian conducts the Baltimore Symphony."
 },
 {
 "id": "vienna",
@@ -639,7 +712,8 @@
 "dates": [
 "2027-01-03T15:00"
 ],
-"buy": "https://www.axs.com/events/1503531/strauss-symphony-of-america-salute-to-vienna-new-years-concert-tickets"
+"buy": "https://www.axs.com/events/1503531/strauss-symphony-of-america-salute-to-vienna-new-years-concert-tickets",
+"about": "Waltzes, polkas and operetta songs in the style of Vienna's famous New Year's concert, with singers and dancers."
 },
 {
 "id": "bso-grieg",
@@ -656,7 +730,8 @@
 "dates": [
 "2027-01-08T20:00"
 ],
-"buy": "https://www.axs.com/events/1468516/baltimore-symphony-orchestra-grieg-mussorgsky-tickets"
+"buy": "https://www.axs.com/events/1468516/baltimore-symphony-orchestra-grieg-mussorgsky-tickets",
+"about": "An evening of music by Norway's Edvard Grieg and Russia's Modest Mussorgsky, led by music director Jonathon Heyward."
 },
 {
 "id": "nso-rach",
@@ -673,7 +748,9 @@
 "dates": [
 "2027-01-14T19:30"
 ],
-"buy": "https://www.strathmore.org/events-tickets/in-the-music-center/national-symphony-orchestra/nso-rachmaninoff-s-piano-concerto-no-2"
+"buy": "https://www.strathmore.org/events-tickets/in-the-music-center/national-symphony-orchestra/nso-rachmaninoff-s-piano-concerto-no-2",
+"about": "A sweeping, romantic piano concerto that many people know from movies and pop songs. The National Symphony Orchestra plays.",
+"cost": "From $22"
 },
 {
 "id": "womenrock",
@@ -691,7 +768,8 @@
 "dates": [
 "2027-01-15T20:00"
 ],
-"buy": "https://www.axs.com/events/1468436/baltimore-symphony-orchestra-women-rock-tickets"
+"buy": "https://www.axs.com/events/1468436/baltimore-symphony-orchestra-women-rock-tickets",
+"about": "Songs made famous by women in rock, played with a full orchestra. Jiannan Cheng conducts."
 },
 {
 "id": "titan",
@@ -709,7 +787,8 @@
 "dates": [
 "2027-01-23T20:00"
 ],
-"buy": "https://www.axs.com/events/1468515/baltimore-symphony-orchestra-mahlers-titan-with-heyward-tickets"
+"buy": "https://www.axs.com/events/1468515/baltimore-symphony-orchestra-mahlers-titan-with-heyward-tickets",
+"about": "Mahler's first symphony is big and dramatic. It starts almost silently, turns Frère Jacques into a funeral march, and ends with a blaze of brass."
 },
 {
 "id": "dakha",
@@ -728,7 +807,8 @@
 "2027-01-24T19:00"
 ],
 "buy": "https://www.strathmore.org/events-tickets/",
-"buyLabel": "Find tickets"
+"buyLabel": "Find tickets",
+"about": "A quartet from Kyiv that mixes Ukrainian folk singing with drums, cello and tall wool hats. They call their sound ethno-chaos."
 },
 {
 "id": "kronos",
@@ -746,7 +826,9 @@
 "dates": [
 "2027-01-26T20:00"
 ],
-"buy": "https://www.strathmore.org/events-tickets/in-the-music-center/kronos-quartets-a-hard-rain"
+"buy": "https://www.strathmore.org/events-tickets/in-the-music-center/kronos-quartets-a-hard-rain",
+"about": "A string quartet known for playing new music from around the world, far outside the usual classical list.",
+"cost": "From $28"
 },
 {
 "id": "bso-elgar",
@@ -764,7 +846,8 @@
 "dates": [
 "2027-01-31T15:00"
 ],
-"buy": "https://www.axs.com/events/1468425/baltimore-symphony-orchestra-elgar-tchaikovsky-strauss-tickets"
+"buy": "https://www.axs.com/events/1468425/baltimore-symphony-orchestra-elgar-tchaikovsky-strauss-tickets",
+"about": "A Sunday afternoon of music by Elgar, Tchaikovsky and Strauss. Daniele Rustioni conducts the Baltimore Symphony."
 },
 {
 "id": "lunar",
@@ -783,7 +866,8 @@
 "dates": [
 "2027-02-04T19:30"
 ],
-"buy": "https://www.axs.com/events/1468528/baltimore-symphony-orchestra-lunar-new-year-tickets"
+"buy": "https://www.axs.com/events/1468528/baltimore-symphony-orchestra-lunar-new-year-tickets",
+"about": "The Baltimore Symphony marks the Lunar New Year with a festive concert."
 },
 {
 "id": "nso-mozart",
@@ -802,7 +886,8 @@
 "2027-02-06T20:00"
 ],
 "buy": "https://www.strathmore.org/events-tickets/",
-"buyLabel": "Find tickets"
+"buyLabel": "Find tickets",
+"about": "Pianist Yefim Bronfman plays Mozart with the National Symphony Orchestra, with music by Tchaikovsky too."
 },
 {
 "id": "planets",
@@ -820,7 +905,8 @@
 "dates": [
 "2027-02-12T20:00"
 ],
-"buy": "https://www.axs.com/events/1468525/baltimore-symphony-orchestra-the-planets-an-hd-odyssey-tickets"
+"buy": "https://www.axs.com/events/1468525/baltimore-symphony-orchestra-the-planets-an-hd-odyssey-tickets",
+"about": "Holst's musical tour of the solar system, from the pounding Mars to the grand Jupiter, with space footage on a big screen."
 },
 {
 "id": "motown",
@@ -838,7 +924,8 @@
 "dates": [
 "2027-02-19T20:00"
 ],
-"buy": "https://www.axs.com/events/1468520/baltimore-symphony-orchestra-lets-groove-tonight-motown-the-philly-sou-tickets"
+"buy": "https://www.axs.com/events/1468520/baltimore-symphony-orchestra-lets-groove-tonight-motown-the-philly-sou-tickets",
+"about": "Motown and Philadelphia soul hits, played with the full Baltimore Symphony."
 },
 {
 "id": "opera-night",
@@ -857,7 +944,8 @@
 "2027-02-20T19:30"
 ],
 "buy": "https://www.strathmore.org/events-tickets/",
-"buyLabel": "Find tickets"
+"buyLabel": "Find tickets",
+"about": "The National Philharmonic and guest singers perform favorites from opera."
 },
 {
 "id": "sjo",
@@ -875,7 +963,8 @@
 "2027-02-27T20:00"
 ],
 "buy": "https://www.strathmore.org/events-tickets/",
-"buyLabel": "Find tickets"
+"buyLabel": "Find tickets",
+"about": "A big band night with two star guests: clarinet player Anat Cohen, and Camille Thurman on saxophone and vocals."
 },
 {
 "id": "yeol",
@@ -894,7 +983,8 @@
 "2027-02-28T15:00"
 ],
 "buy": "https://www.strathmore.org/events-tickets/",
-"buyLabel": "Find tickets"
+"buyLabel": "Find tickets",
+"about": "South Korean pianist Yeol Eum Son plays Beethoven concertos with the Baltimore Symphony."
 },
 {
 "id": "cello",
@@ -914,7 +1004,8 @@
 "2027-02-07T16:00"
 ],
 "buy": "https://www.strathmore.org/events-tickets/",
-"buyLabel": "Find tickets"
+"buyLabel": "Find tickets",
+"about": "A duo that pairs the cello with the gayageum, a Korean string instrument played by plucking. The concert is in a small room in a historic mansion."
 },
 {
 "id": "boom",
@@ -934,7 +1025,8 @@
 "2027-02-21T19:00"
 ],
 "buy": "https://www.strathmore.org/events-tickets/",
-"buyLabel": "Find tickets"
+"buyLabel": "Find tickets",
+"about": "Drummer Allison Miller leads a lively modern jazz band. There are two sets, at 4 pm and 7 pm."
 },
 {
 "id": "beatles",
@@ -954,7 +1046,9 @@
 "2027-01-15T20:00",
 "2027-01-16"
 ],
-"buy": "https://www.wolftrap.org/show/2627barns/011527/"
+"buy": "https://www.wolftrap.org/show/2627barns/011527/",
+"about": "Four musicians recreate a Beatles concert from the early 1960s, with matching suits, haircuts and instruments.",
+"tips": "Free parking at The Barns."
 },
 {
 "id": "mariachi",
@@ -973,7 +1067,9 @@
 "2027-01-21T20:00",
 "2027-01-22T20:00"
 ],
-"buy": "https://www.wolftrap.org/show/2627barns/012127/"
+"buy": "https://www.wolftrap.org/show/2627barns/012127/",
+"about": "A young Chicago mariachi group plays a tribute to Juan Gabriel, one of Mexico's best-loved singers.",
+"tips": "Free parking at The Barns."
 },
 {
 "id": "dixon",
@@ -991,7 +1087,9 @@
 "dates": [
 "2027-01-23T20:00"
 ],
-"buy": "https://www.wolftrap.org/show/2627barns/012327/"
+"buy": "https://www.wolftrap.org/show/2627barns/012327/",
+"about": "A Nashville singer and piano player who has also played with the Tedeschi Trucks Band.",
+"tips": "Free parking at The Barns."
 },
 {
 "id": "hope",
@@ -1010,7 +1108,9 @@
 "dates": [
 "2027-01-24T15:00"
 ],
-"buy": "https://www.wolftrap.org/show/2627barns/012427/"
+"buy": "https://www.wolftrap.org/show/2627barns/012427/",
+"about": "Violinist Daniel Hope and pianist Simon Crawford-Phillips play chamber music in a small wooden barn.",
+"tips": "Free parking at The Barns."
 },
 {
 "id": "mccoury",
@@ -1027,12 +1127,14 @@
 "price": null,
 "dates": [
 "2027-01-28T19:30",
-"2027-01-30T19:30",
 "2027-01-31T19:30",
 "2027-02-02T19:30",
 "2027-02-03T19:30"
 ],
-"buy": "https://www.wolftrap.org/show/2627barns/012827/"
+"buy": "https://www.wolftrap.org/show/2627barns/012827/",
+"about": "Bluegrass great Del McCoury plays with his sons. Each night has a theme: Bill Monroe (Jan 28), Flatt and Scruggs (Jan 31), Baltimore artists (Feb 2) and their album Del and the Boys (Feb 3).",
+"hours": "Doors open at 6 pm.",
+"tips": "Jan 28 and 31 have limited tickets. Jan 30 is sold out. Free parking at The Barns."
 },
 {
 "id": "hay",
@@ -1050,7 +1152,9 @@
 "dates": [
 "2027-02-04T20:00"
 ],
-"buy": "https://www.wolftrap.org/show/2627barns/020427/"
+"buy": "https://www.wolftrap.org/show/2627barns/020427/",
+"about": "The voice of Men at Work, who sang Down Under and Who Can It Be Now. He plays his songs and tells the stories behind them.",
+"tips": "Free parking at The Barns."
 },
 {
 "id": "villegas",
@@ -1068,7 +1172,9 @@
 "dates": [
 "2027-02-05T19:30"
 ],
-"buy": "https://www.wolftrap.org/show/2627barns/020527/"
+"buy": "https://www.wolftrap.org/show/2627barns/020527/",
+"about": "A leading Spanish classical guitarist plays in a small wooden barn.",
+"tips": "Free parking at The Barns."
 },
 {
 "id": "laffont",
@@ -1088,7 +1194,9 @@
 "dates": [
 "2027-02-07T14:00"
 ],
-"buy": "https://www.wolftrap.org/show/2627barns/020727/"
+"buy": "https://www.wolftrap.org/show/2627barns/020727/",
+"about": "Young opera singers compete to move toward the Metropolitan Opera's finals. You hear many singers in one afternoon.",
+"tips": "Free parking at The Barns."
 },
 {
 "id": "nashville",
@@ -1108,7 +1216,9 @@
 "2027-02-12",
 "2027-02-13"
 ],
-"buy": "https://www.wolftrap.org/show/2627barns/021127/"
+"buy": "https://www.wolftrap.org/show/2627barns/021127/",
+"about": "Up-and-coming songwriters take turns playing: Max Boyle, Adam Wendler, Andrea Vasquez, Brody McKinney, Chad Michael Jervis and Jenny Tolman, with Blake Evans.",
+"tips": "Free parking at The Barns."
 },
 {
 "id": "tf3",
@@ -1127,7 +1237,9 @@
 "dates": [
 "2027-02-14T15:00"
 ],
-"buy": "https://www.wolftrap.org/show/2627barns/021427/"
+"buy": "https://www.wolftrap.org/show/2627barns/021427/",
+"about": "Two violins and a double bass, played with the energy of a rock band. Their music mixes classical, folk and pop.",
+"tips": "Free parking at The Barns."
 },
 {
 "id": "lovett",
@@ -1147,7 +1259,9 @@
 "2027-02-21",
 "2027-02-22"
 ],
-"buy": "https://www.wolftrap.org/show/2627barns/022127/"
+"buy": "https://www.wolftrap.org/show/2627barns/022127/",
+"about": "Two Texas songwriters share one stage, trading songs and stories.",
+"tips": "Free parking at The Barns."
 },
 {
 "id": "buena",
@@ -1167,7 +1281,9 @@
 "2027-02-23",
 "2027-02-24"
 ],
-"buy": "https://www.wolftrap.org/show/2627barns/022327/"
+"buy": "https://www.wolftrap.org/show/2627barns/022327/",
+"about": "Musicians carrying on the sound of the Buena Vista Social Club, the group that brought classic Cuban music to the world.",
+"tips": "Free parking at The Barns."
 },
 {
 "id": "shankar",
@@ -1185,7 +1301,9 @@
 "dates": [
 "2027-02-27T20:00"
 ],
-"buy": "https://www.wolftrap.org/show/2627barns/022727/"
+"buy": "https://www.wolftrap.org/show/2627barns/022727/",
+"about": "An Indian violinist known for his double violin and for playing in the band Shakti with guitarist John McLaughlin.",
+"tips": "Free parking at The Barns."
 },
 {
 "id": "raheem-nye",
@@ -1204,7 +1322,10 @@
 "dates": [
 "2026-12-31T22:00"
 ],
-"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=AD035FA1-9767-DCC7-D3166339ABF4570C"
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=AD035FA1-9767-DCC7-D3166339ABF4570C",
+"about": "An R&B singer from the DC area rings in 2027 at the old Art Deco movie house downtown.",
+"hours": "Doors open at 8 pm.",
+"tips": "The venue serves dinner before the show."
 },
 {
 "id": "raheem-nyd",
@@ -1223,7 +1344,10 @@
 "dates": [
 "2027-01-01T20:30"
 ],
-"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=8EF1D3DE-CA56-E3E1-322ED6A8C95B0680"
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=8EF1D3DE-CA56-E3E1-322ED6A8C95B0680",
+"about": "The same R&B singer as New Year's Eve, at an earlier hour.",
+"hours": "Doors open at 6:30 pm.",
+"tips": "The venue serves dinner before the show."
 },
 {
 "id": "qda",
@@ -1241,7 +1365,10 @@
 "dates": [
 "2027-01-16T20:00"
 ],
-"buy": "https://posh.vip/e/q-da-fool-live-in-concert"
+"buy": "https://posh.vip/e/q-da-fool-live-in-concert",
+"about": "A rapper from Prince George's County plays a hometown-area show.",
+"hours": "Doors open at 6 pm.",
+"tips": "The venue serves dinner before the show."
 },
 {
 "id": "vgreen",
@@ -1259,7 +1386,10 @@
 "dates": [
 "2027-01-22T20:30"
 ],
-"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=C89395BD-F3D9-1E8F-547806F340E03818"
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=C89395BD-F3D9-1E8F-547806F340E03818",
+"about": "A Philadelphia R&B singer known for Emotional Rollercoaster, with guest Kwame.",
+"hours": "Doors open at 6:30 pm.",
+"tips": "The venue serves dinner before the show."
 },
 {
 "id": "krs",
@@ -1277,7 +1407,10 @@
 "dates": [
 "2027-01-30T20:00"
 ],
-"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=306B542C-96CB-BFFD-4A1DDEE087BA5A3F"
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=306B542C-96CB-BFFD-4A1DDEE087BA5A3F",
+"about": "The Bronx rapper who started Boogie Down Productions and is known for sharp, political lyrics.",
+"hours": "Doors open at 6 pm.",
+"tips": "The venue serves dinner before the show."
 },
 {
 "id": "jane",
@@ -1295,7 +1428,10 @@
 "dates": [
 "2027-02-05T20:30"
 ],
-"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=9FB6E9E7-B57A-68B0-4C4C7D29800FEBD3"
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=9FB6E9E7-B57A-68B0-4C4C7D29800FEBD3",
+"about": "The lead singer of Loose Ends, the British group behind Hangin' on a String.",
+"hours": "Doors open at 6:30 pm.",
+"tips": "The venue serves dinner before the show."
 },
 {
 "id": "marley",
@@ -1313,7 +1449,10 @@
 "dates": [
 "2027-02-06T20:00"
 ],
-"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=C7A5DF96-A773-D6A4-6A7DBB34EB82A348"
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=C7A5DF96-A773-D6A4-6A7DBB34EB82A348",
+"about": "A birthday tribute to Bob Marley with the reggae band I&I Riddim.",
+"hours": "Doors open at 6 pm.",
+"tips": "The venue serves dinner before the show."
 },
 {
 "id": "roberson",
@@ -1331,7 +1470,10 @@
 "dates": [
 "2027-02-13T20:00"
 ],
-"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=EAE4F535-B8CA-9725-55F8FAC3A5E82D19"
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=EAE4F535-B8CA-9725-55F8FAC3A5E82D19",
+"about": "An independent soul singer and songwriter from New Jersey, the night before Valentine's Day.",
+"hours": "Doors open at 6 pm.",
+"tips": "The venue serves dinner before the show."
 },
 {
 "id": "kindred",
@@ -1349,7 +1491,10 @@
 "dates": [
 "2027-02-19T20:30"
 ],
-"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=C5EAF6D0-931C-C259-C0171ACE38ABB249"
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=C5EAF6D0-931C-C259-C0171ACE38ABB249",
+"about": "Husband and wife Fatin Dantzler and Aja Graydon sing warm Philadelphia soul about family and love.",
+"hours": "Doors open at 6:30 pm.",
+"tips": "The venue serves dinner before the show."
 },
 {
 "id": "bah",
@@ -1367,7 +1512,10 @@
 "dates": [
 "2027-02-26T20:30"
 ],
-"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=D130019C-085D-5071-9705D425E324DE4E"
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=D130019C-085D-5071-9705D425E324DE4E",
+"about": "Two local bands in one night, one with a full horn section.",
+"hours": "Doors open at 6:30 pm.",
+"tips": "The venue serves dinner before the show."
 },
 {
 "id": "syleena",
@@ -1385,7 +1533,10 @@
 "dates": [
 "2027-02-27T20:00"
 ],
-"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=C7532916-B079-5F83-88ECFCA9726B9A33"
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=C7532916-B079-5F83-88ECFCA9726B9A33",
+"about": "A Chicago soul singer, also known for the hook on Kanye West's All Falls Down.",
+"hours": "Doors open at 6 pm.",
+"tips": "The venue serves dinner before the show."
 },
 {
 "id": "skate",
@@ -1405,7 +1556,11 @@
 "2026-10-19",
 "2027-02-28"
 ],
-"buy": "https://www.rockvilleiceskating.com/"
+"buy": "https://www.rockvilleiceskating.com/",
+"about": "An outdoor rink in the middle of Rockville's town square, with shops and restaurants around it.",
+"hours": "Mon to Thu noon to 10 pm, Fri noon to 11 pm, Sat 10 am to 11 pm, Sun 10 am to 10 pm. Holidays: 10 am to 11 pm on Dec 25 to 30 and Jan 1, and 10 am to 9 pm on Dec 31.",
+"cost": "Online: $12, or $11 for seniors and kids 12 and under. Walk-up is $1 more. Skate rental is $6.",
+"tips": "A ticket covers up to 2 hours. It often sells out, so book ahead."
 },
 {
 "id": "artshow",
@@ -1437,7 +1592,9 @@
 "2027-01-13T09:00",
 "2027-01-14T09:00",
 "2027-01-15T09:00"
-]
+],
+"about": "Work by local artists, hung in the rooms of a historic mansion with grounds you can walk.",
+"hours": "9 am to 4:30 pm on the days listed."
 },
 {
 "id": "noonyear",
@@ -1458,7 +1615,10 @@
 "2026-12-31T11:00"
 ],
 "buy": "https://pikeandrose.com/event/noon-years-eve-party/",
-"buyLabel": "RSVP"
+"buyLabel": "RSVP",
+"about": "A New Year's countdown at noon, made for kids and families, with food, music and activities.",
+"hours": "11 am to 1 pm.",
+"tips": "RSVP online first."
 },
 {
 "id": "frozenfri",
@@ -1478,7 +1638,9 @@
 "2027-01-15",
 "2027-01-22",
 "2027-01-29"
-]
+],
+"about": "Scout and Molly's, a clothing shop at Pike & Rose, has a new offer every Friday in January.",
+"hours": "Fridays during shop hours."
 },
 {
 "id": "chinese-history",
@@ -1496,7 +1658,9 @@
 "price": null,
 "dates": [
 "2027-01-14T19:00"
-]
+],
+"about": "A talk about the history of Chinese-American life in Rockville.",
+"hours": "7 pm, about an hour."
 },
 {
 "id": "circlesing",
@@ -1515,7 +1679,8 @@
 "dates": [
 "2027-01-10T15:00",
 "2027-02-14T15:00"
-]
+],
+"about": "A leader starts simple parts and everyone joins in. There's no sheet music, and you don't need experience."
 },
 {
 "id": "lightsride",
@@ -1534,7 +1699,8 @@
 "price": null,
 "dates": [
 "2026-12-29T18:30"
-]
+],
+"about": "A relaxed group bike ride past holiday lights, ending with a party at the bike shop."
 },
 {
 "id": "rocky",
@@ -1549,12 +1715,15 @@
 "drama",
 "true story"
 ],
-"blurb": "A comedy-drama about how Rocky got made, opening Christmas Day.",
+"blurb": "The true story of how Sylvester Stallone got Rocky made. At AMC from Christmas Day.",
 "price": null,
 "run": [
 "2026-12-25",
 "2027-01-03"
-]
+],
+"about": "Sylvester Stallone is broke and unknown in 1975. He writes Rocky in days, then turns down big money unless he can star in it. Directed by Peter Farrelly.",
+"hours": "Showtimes change daily.",
+"tips": "PG-13, 2 hours 8 minutes."
 },
 {
 "id": "debut",
@@ -1574,7 +1743,10 @@
 "run": [
 "2026-12-24",
 "2027-01-03"
-]
+],
+"about": "Julianne Moore and Paul Giamatti star in this comedy-drama with music.",
+"hours": "Showtimes change daily.",
+"tips": "R, 1 hour 45 minutes."
 },
 {
 "id": "irrelevant",
@@ -1589,12 +1761,15 @@
 "drama",
 "true story"
 ],
-"blurb": "A drama based on a real life story, opening Christmas Eve.",
+"blurb": "A true football story about the last pick in the NFL draft.",
 "price": null,
 "run": [
 "2026-12-24",
 "2027-01-03"
-]
+],
+"about": "The true story of John Tuggle, the last player picked in the 1983 NFL draft.",
+"hours": "Showtimes change daily.",
+"tips": "PG-13, about 2 hours."
 },
 {
 "id": "focker",
@@ -1613,7 +1788,10 @@
 "run": [
 "2026-12-18",
 "2027-01-03"
-]
+],
+"about": "Robert De Niro and Ben Stiller return in the next chapter of the Meet the Parents comedies.",
+"hours": "Showtimes change daily.",
+"tips": "PG-13, 1 hour 45 minutes."
 },
 {
 "id": "jumanji",
@@ -1634,7 +1812,10 @@
 "run": [
 "2026-12-24",
 "2027-01-03"
-]
+],
+"about": "The next Jumanji adventure, with Karen Gillan and Awkwafina in the cast.",
+"hours": "Showtimes change daily.",
+"tips": "PG-13, about 2 hours."
 },
 {
 "id": "dune3",
@@ -1654,7 +1835,10 @@
 "run": [
 "2026-12-18",
 "2027-01-03"
-]
+],
+"about": "The last film in Denis Villeneuve's Dune series, with Florence Pugh and Rebecca Ferguson.",
+"hours": "Showtimes change daily.",
+"tips": "PG-13, 2 hours 20 minutes. Also at iPic."
 },
 {
 "id": "avengers",
@@ -1674,7 +1858,10 @@
 "run": [
 "2026-12-18",
 "2027-01-03"
-]
+],
+"about": "Marvel's heroes team up again, with Robert Downey Jr. and Pedro Pascal in the cast.",
+"hours": "Showtimes change daily.",
+"tips": "PG-13, 2 hours 45 minutes. Also at iPic."
 },
 {
 "id": "hungergames",
@@ -1694,7 +1881,10 @@
 "run": [
 "2026-12-18",
 "2027-01-03"
-]
+],
+"about": "Haymitch, the mentor from the first films, is sent into the Games as a teenager. Set 24 years before Katniss.",
+"hours": "Showtimes change daily.",
+"tips": "PG-13, 2 hours 38 minutes."
 },
 {
 "id": "hexed",
@@ -1714,7 +1904,10 @@
 "run": [
 "2026-12-18",
 "2027-01-03"
-]
+],
+"about": "A Disney animated film with the voices of Hailee Steinfeld and Jodie Foster.",
+"hours": "Showtimes change daily.",
+"tips": "PG, 1 hour 49 minutes."
 },
 {
 "id": "amc-films",
@@ -1734,7 +1927,9 @@
 "run": [
 "2027-01-04",
 "2027-02-28"
-]
+],
+"about": "The 16-screen theater at Montgomery Mall. January releases include Children of Blood and Bone on Jan 15.",
+"hours": "Showtimes change daily."
 }
 ]
 }
