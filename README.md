@@ -2,7 +2,7 @@
 
 A web app that picks five local things to do each week around Bethesda, MD, and learns from what you like. It covers theater, movies, college basketball, live music and community events.
 
-**Live site:** https://kategramlich.github.io/moms-week-out/
+**Live site:** https://kategramlich.github.io/week-out/
 
 <p>
   <img src="docs/home.png" width="250" alt="Home page with an illustrated movie theater and this week's dates on the marquee">
@@ -97,7 +97,7 @@ Add an entry to `events.json`, then run `npm run check`.
 Add names to the link to give it to someone with a short note on the home page:
 
 ```
-https://kategramlich.github.io/moms-week-out/?for=Sam&from=Alex
+https://kategramlich.github.io/week-out/?for=Sam&from=Alex
 ```
 
 ## Privacy
