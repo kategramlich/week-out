@@ -1,20 +1,60 @@
+/* Three color themes on white. Pink is the default; app.js sets data-color for the others. */
 :root {
-  color-scheme: light dark;
-  --bg: light-dark(#fff, #1d0b10);
-  --ink: light-dark(#2a0d13, #ffeeee);
-  --soft: light-dark(#6d4650, #d9b7bc);
-  --card: light-dark(#fff, #1d0b10);
-  --tint: light-dark(#fdeeec, #32151c);
-  --line: light-dark(#ecc9c7, #5b2f39);
-  --red: light-dark(#a3182a, #b3263a);
-  --link: light-dark(#a3182a, #ff9da6);
-  --gold: #ffd84a;
-}
-:root[data-theme='light'] {
   color-scheme: light;
+  --bg: #fff;
+  --card: #fff;
+  --ink: #35121d;
+  --soft: #7b4a58;
+  --line: #ffd0de;
+  --tint: #fff0f5;
+  --red: #c91f3f;
+  --link: #c91f3f;
+  --deep: #8f1230;
+  --dark: #b01b36;
+  --bright: #e8506c;
+  --p1: #ffe3ec;
+  --p2: #ffd3df;
+  --p3: #f7a3bb;
+  --p4: #ee86a5;
+  --accent: #ff8fb3;
+  --gold: #ffc2d6;
+  --gold-ink: #6b0f26;
 }
-:root[data-theme='dark'] {
-  color-scheme: dark;
+:root[data-color='michigan'] {
+  --ink: #0b2340;
+  --soft: #4c6078;
+  --line: #d3deea;
+  --tint: #fff6cf;
+  --red: #00274c;
+  --link: #00427f;
+  --deep: #00172e;
+  --dark: #001d3a;
+  --bright: #2f65a7;
+  --p1: #e8eff7;
+  --p2: #d3e1f0;
+  --p3: #93b3d6;
+  --p4: #7399c4;
+  --accent: #ffcb05;
+  --gold: #ffcb05;
+  --gold-ink: #00274c;
+}
+:root[data-color='periwinkle'] {
+  --ink: #22244f;
+  --soft: #5b5e8a;
+  --line: #d9dbff;
+  --tint: #f2f2ff;
+  --red: #5a5fcf;
+  --link: #4a4fbd;
+  --deep: #35398f;
+  --dark: #4a4fbd;
+  --bright: #7c81e6;
+  --p1: #ecedff;
+  --p2: #dcdeff;
+  --p3: #b3b7f7;
+  --p4: #999ef0;
+  --accent: #b9bcff;
+  --gold: #d5d7ff;
+  --gold-ink: #2b2e78;
 }
 * {
   box-sizing: border-box;
@@ -99,7 +139,7 @@ a {
   font-weight: 700;
   text-decoration: none;
   background: var(--gold);
-  color: #2a0d13;
+  color: var(--gold-ink);
 }
 :focus-visible {
   outline: 3px solid #2f7de1;
@@ -122,19 +162,19 @@ svg.i {
   stroke-linejoin: round;
 }
 .theater {
-  --c: light-dark(#a3182a, #ff8f9b);
+  --c: var(--red);
 }
 .movies {
-  --c: light-dark(#63307f, #d3a4ee);
+  --c: var(--bright);
 }
 .sports {
-  --c: light-dark(#a8440b, #ffa36b);
+  --c: var(--dark);
 }
 .music {
-  --c: light-dark(#0b6868, #6fd0cd);
+  --c: var(--bright);
 }
 .local {
-  --c: light-dark(#22599b, #93bff2);
+  --c: var(--red);
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -176,7 +216,7 @@ nav em {
   top: 3px;
   left: calc(50% + 9px);
   background: var(--gold);
-  color: #2a0d13;
+  color: var(--gold-ink);
   border-radius: 9px;
   min-width: 18px;
   padding: 0 5px;
@@ -251,8 +291,8 @@ nav em {
   }
 }
 .hero {
-  background: #4b1023;
-  color: #fff;
+  background: #fff;
+  color: var(--ink);
   text-align: center;
   padding-top: 26px;
   overflow: hidden;
@@ -271,7 +311,7 @@ nav em {
   gap: 9px;
   margin: 0 0 16px;
   padding: 0 18px;
-  color: #ffd84a;
+  color: var(--red);
   font:
     700 25px/1.15 'Josefin Sans',
     Futura,
@@ -281,7 +321,7 @@ nav em {
 .love svg {
   width: 29px;
   height: 29px;
-  fill: #ff6b7a;
+  fill: #f0417f;
   flex: none;
 }
 .hero > svg {
@@ -291,7 +331,7 @@ nav em {
   margin-top: 4px;
 }
 .cta {
-  background: #2b0a14;
+  background: var(--p1);
   padding: 16px 18px 22px;
 }
 .cta .btn {
@@ -605,7 +645,7 @@ footer.w {
   bottom: 88px;
   max-width: 520px;
   margin: auto;
-  background: #2a0d13;
+  background: var(--deep);
   color: #fff;
   border-radius: 12px;
   padding: 10px 10px 10px 16px;
@@ -618,7 +658,7 @@ footer.w {
 }
 #toast button {
   background: #fff;
-  color: #2a0d13;
+  color: var(--gold-ink);
   border: 0;
 }
 @media (min-width: 760px) {
@@ -628,16 +668,16 @@ footer.w {
 }
 
 .museums {
-  --c: light-dark(#7a4a12, #e8b878);
+  --c: var(--dark);
 }
 .outdoors {
-  --c: light-dark(#2c6b2f, #8fd08f);
+  --c: var(--bright);
 }
 .landmarks {
-  --c: light-dark(#4a4f63, #bcc3dc);
+  --c: var(--red);
 }
 .fun {
-  --c: light-dark(#a32768, #ff9fcb);
+  --c: var(--dark);
 }
 #whereform {
   display: grid;
@@ -647,4 +687,23 @@ footer.w {
 }
 #towns p {
   margin: 12px 0 8px;
+}
+
+.hero h1 {
+  color: var(--red);
+}
+.hero .cta .btn {
+  background: var(--red);
+  color: #fff;
+}
+#colors button::before {
+  content: '';
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  margin-right: 8px;
+  vertical-align: -3px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: var(--dot);
 }

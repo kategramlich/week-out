@@ -169,7 +169,7 @@
     ['busy', 'Just busy'],
   ];
 
-  // Back and Forward cover every action: ratings, settings, weeks and tabs.
+  // Back and Redo cover every action: ratings, settings, weeks and tabs.
   let past = [],
     ahead = [],
     moving = false;
@@ -737,24 +737,59 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       .slice(0, 16);
   function personalize() {
     const to = person('for'),
-      from = person('from');
+      from = person('from'),
+      title = to.charAt(0).toUpperCase() + to.slice(1);
     if (to) {
-      $('name').textContent = `${to}'s week out`;
-      document.title = `${to}'s week out`;
+      $('name').textContent = `${title}'s week out`;
+      document.title = `${title}'s week out`;
       $('note').hidden = !from;
       $('note-to').textContent = `I love you ${to}!`;
       $('note-from').textContent = from;
     }
-    const word = [...(to && to.length < 4 ? `${to}'S` : 'LOCAL').toUpperCase()],
+    const word = [...(to && to.length < 5 ? `${to}'S` : 'LOCAL').toUpperCase()],
       gap = 128 / word.length;
     $('blade').innerHTML = word
       .map(
         (c, i) =>
-          `<text x="400" y="${Math.round(52 + gap * (i + 0.55))}" font-size="${word.length > 4 ? 27 : 31}">${esc(c)}</text>`,
+          `<text x="400" y="${Math.round(52 + gap * (i + 0.55))}" font-size="${word.length > 5 ? 23 : word.length > 4 ? 27 : 31}">${esc(c)}</text>`,
       )
       .join('');
   }
   personalize();
+
+  // Colors: a choice made here wins, then one named in the link, then pink.
+  const COLORS = {
+    pink: ['Pink and red', 'linear-gradient(90deg, #ff8fb3 50%, #c91f3f 50%)'],
+    michigan: ['Michigan', 'linear-gradient(90deg, #ffcb05 50%, #00274c 50%)'],
+    periwinkle: ['Periwinkle', '#8c90ea'],
+  };
+  let color = params.get('color');
+  try {
+    color = localStorage.getItem('weekout:color') || color;
+  } catch {}
+  function paint() {
+    if (!Object.hasOwn(COLORS, color || '')) color = 'pink';
+    document.documentElement.dataset.color = color;
+    document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement)
+      .getPropertyValue('--red')
+      .trim();
+    $('colors').innerHTML = Object.entries(COLORS)
+      .map(
+        ([k, [name, dot]]) =>
+          `<button data-color="${k}" style="--dot:${dot}" aria-pressed="${k === color}">${name}</button>`,
+      )
+      .join('');
+  }
+  $('colors').onclick = (ev) => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    color = b.dataset.color;
+    try {
+      localStorage.setItem('weekout:color', color);
+    } catch {}
+    paint();
+  };
+  paint();
 
   // Events come from this site; places come from Places. Either one can fail without losing the other.
   async function getEvents() {

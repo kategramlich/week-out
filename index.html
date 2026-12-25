@@ -13,17 +13,18 @@
       // Home screen icons made from a personal link should reopen that link, not the manifest's start page.
       if (new URLSearchParams(location.search).has('for')) document.querySelector('[rel=manifest]').remove();
     </script>
-    <link rel="icon" href="icon.png" />
-    <link rel="apple-touch-icon" href="icon.png" />
+    <link rel="icon" href="icon.png?v=2" />
+    <link rel="apple-touch-icon" href="icon.png?v=2" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Week Out" />
-    <meta name="theme-color" content="#a3182a" />
+    <meta name="theme-color" content="#c91f3f" />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Figtree:wght@400;600;700&display=swap"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <!-- Raise v when a file changes, so phones do not mix old and new files. -->
+    <link rel="stylesheet" href="styles.css?v=4" />
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -127,11 +128,11 @@
       >
     </nav>
 
-    <div id="bar" role="toolbar" aria-label="Back, forward and reload">
+    <div id="bar" role="toolbar" aria-label="Back, redo and reload">
       <button id="back" disabled>
         <svg class="i"><use href="#i-back" /></svg>Back</button
       ><button id="fwd" disabled>
-        <svg class="i"><use href="#i-fwd" /></svg>Forward</button
+        <svg class="i"><use href="#i-fwd" /></svg>Redo</button
       ><button id="load">
         <svg class="i"><use href="#i-load" /></svg>Reload
       </button>
@@ -152,23 +153,23 @@
           viewBox="-500 0 1800 440"
           preserveAspectRatio="xMidYMax slice"
           role="img"
-          aria-label="A lit-up movie palace on a city street at dusk, with this week's dates on the marquee"
+          aria-label="A lit-up movie palace on a city street with this week's dates on the marquee"
         >
           <defs>
             <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#4b1023" />
-              <stop offset=".55" stop-color="#c2452f" />
-              <stop offset="1" stop-color="#ffb27a" />
+              <stop offset="0" stop-color="#fff" />
+              <stop offset=".55" stop-color="var(--p1)" />
+              <stop offset="1" stop-color="var(--p2)" />
             </linearGradient>
             <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#fff0b8" />
-              <stop offset="1" stop-color="#ffb84d" />
+              <stop offset="0" stop-color="#fff" />
+              <stop offset="1" stop-color="var(--p2)" />
             </linearGradient>
           </defs>
           <rect x="-500" width="1800" height="440" fill="url(#sky)" />
-          <circle cx="196" cy="70" r="26" fill="#ffe9c4" />
-          <circle cx="207" cy="63" r="23" fill="#5c1626" />
-          <g fill="#fff3d6">
+          <circle cx="196" cy="70" r="26" fill="var(--accent)" />
+
+          <g fill="var(--accent)">
             <circle cx="130" cy="40" r="2" />
             <circle cx="270" cy="28" r="2" />
             <circle cx="560" cy="36" r="2" />
@@ -180,14 +181,14 @@
           <path
             id="far"
             d="M0 400V190h60v-34h70v50h50v-70h64v90h330v-80h50v-26h60v60h50v-30h66v250H0z"
-            fill="#d9684a"
+            fill="var(--p2)"
           />
           <use href="#far" x="-790" />
           <use href="#far" x="790" />
           <g id="near">
-            <path d="M0 400V226h96v-30h82v204zM622 400V206h92v34h86v160z" fill="#7a1f30" />
-            <path d="M160 196h18v204h-18zM622 206h16v194h-16z" fill="#5d1525" />
-            <g fill="#ffcf70">
+            <path d="M0 400V226h96v-30h82v204zM622 400V206h92v34h86v160z" fill="var(--p3)" />
+            <path d="M160 196h18v204h-18zM622 206h16v194h-16z" fill="var(--p4)" />
+            <g fill="#fff">
               <path
                 d="M20 250h16v22H20zM56 250h16v22H56zM112 222h14v22h-14zM138 222h14v22h-14zM20 296h16v22H20zM112 268h14v22h-14zM656 232h14v22h-14zM686 232h14v22h-14zM686 278h14v22h-14zM736 264h16v22h-16zM768 264h16v22h-16zM736 310h16v22h-16z"
               />
@@ -195,18 +196,18 @@
           </g>
           <use href="#near" x="-622" />
           <use href="#near" x="622" />
-          <path d="M232 400V130h40v-26h40V82h176v22h40v26h40v270z" fill="#b8283a" />
-          <path d="M528 104v26h40v270h-46V104zM488 82h12v22h-12z" fill="#8e1a2c" />
-          <g fill="#d9485a">
+          <path d="M232 400V130h40v-26h40V82h176v22h40v26h40v270z" fill="var(--red)" />
+          <path d="M528 104v26h40v270h-46V104zM488 82h12v22h-12z" fill="var(--dark)" />
+          <g fill="var(--bright)">
             <path
               d="M288 118h10v90h-10zM310 100h10v108h-10zM332 96h10v112h-10zM458 96h10v112h-10zM480 100h10v108h-10zM502 118h10v90h-10z"
             />
           </g>
-          <path d="M366 206V24l34-18 34 18v182z" fill="#4b1023" />
+          <path d="M366 206V24l34-18 34 18v182z" fill="var(--deep)" />
           <path
             d="M372 204V28l28-15 28 15v176"
             fill="none"
-            stroke="#ffd84a"
+            stroke="var(--accent)"
             stroke-width="4"
             stroke-linecap="round"
             stroke-dasharray="0 9"
@@ -218,26 +219,26 @@
             font-weight="700"
             text-anchor="middle"
           ></g>
-          <path d="M264 318h272v84H264z" fill="#3a0b18" />
+          <path d="M264 318h272v84H264z" fill="var(--deep)" />
           <path d="M326 326h148v76H326z" fill="url(#glow)" />
-          <path d="M360 326v76M400 326v76M440 326v76" stroke="#8e1a2c" stroke-width="5" />
-          <g fill="#ffd84a"><path d="M276 334h36v52h-36zM488 334h36v52h-36z" /></g>
-          <path d="M280 338h28v44h-28zM492 338h28v44h-28z" fill="#0b6868" />
-          <circle cx="294" cy="354" r="8" fill="#ffb27a" />
-          <path d="M496 376l10-26 10 26z" fill="#fff0b8" />
-          <path d="M196 200h408l-14 118H210z" fill="#6b1122" />
-          <path d="M196 200h408l-3 16H199zM212 302h376l-2 16H210z" fill="#ffd84a" />
+          <path d="M360 326v76M400 326v76M440 326v76" stroke="var(--dark)" stroke-width="5" />
+          <g fill="var(--accent)"><path d="M276 334h36v52h-36zM488 334h36v52h-36z" /></g>
+          <path d="M280 338h28v44h-28zM492 338h28v44h-28z" fill="var(--p1)" />
+          <circle cx="294" cy="354" r="8" fill="var(--red)" />
+          <path d="M496 376l10-26 10 26z" fill="var(--accent)" />
+          <path d="M196 200h408l-14 118H210z" fill="var(--dark)" />
+          <path d="M196 200h408l-3 16H199zM212 302h376l-2 16H210z" fill="var(--accent)" />
           <path
             d="M204 208h392M216 310h368"
-            stroke="#fff8dc"
+            stroke="#fff"
             stroke-width="7"
             stroke-linecap="round"
             stroke-dasharray="0 14"
           />
-          <path d="M214 222h372l-8 74H222z" fill="#fff8f2" />
-          <path d="M216 259h368" stroke="#e5cfc8" stroke-width="2" />
+          <path d="M214 222h372l-8 74H222z" fill="#fff" />
+          <path d="M216 259h368" stroke="var(--p2)" stroke-width="2" />
           <g
-            fill="#2a0d13"
+            fill="var(--deep)"
             text-anchor="middle"
             font-family="Josefin Sans,Futura,sans-serif"
             font-weight="700"
@@ -245,11 +246,11 @@
             <text id="mq1" x="400" y="251" font-size="29">This week</text>
             <text id="mq2" x="400" y="289" font-size="27">Now showing</text>
           </g>
-          <path d="M-500 398h1800v42H-500z" fill="#2b0a14" />
-          <path d="M300 398h200l50 42H250z" fill="#8a4a2c" />
-          <path d="M-500 398h1800v5H-500z" fill="#52182a" />
+          <path d="M-500 398h1800v42H-500z" fill="var(--p1)" />
+          <path d="M300 398h200l50 42H250z" fill="var(--red)" />
+          <path d="M-500 398h1800v5H-500z" fill="var(--p3)" />
           <g fill="#1f0710"><path d="M118 400V268h6v132zM676 400V268h6v132z" /></g>
-          <g fill="#fff0b8">
+          <g fill="var(--accent)">
             <circle cx="121" cy="262" r="12" />
             <circle cx="679" cy="262" r="12" />
           </g>
@@ -259,12 +260,12 @@
               d="M227 344c0-14 18-14 18 0 3 8 1 12-2 12l-1-10c-6 0-10-1-13-4l-1 13c-3 0-4-4-1-11z"
               fill="#5a2a1a"
             />
-            <path d="M225 412l4-50c1-8 13-8 14 0l6 50z" fill="#0b8080" />
+            <path d="M225 412l4-50c1-8 13-8 14 0l6 50z" fill="var(--red)" />
             <path d="M231 410h4v14h-5zM240 410h4v14h-5z" fill="#1f0710" />
             <path d="M270 341a9 9 0 1 1 0 .1z" fill="#c98660" />
             <path d="M269 340c0-13 19-13 19 0-6-4-13-4-19 0z" fill="#1f0710" />
-            <path d="M267 396l2-34c1-7 17-7 18 0l3 34z" fill="#ffd84a" />
-            <path d="M270 394h7v30h-6zM280 394h7l1 30h-6z" fill="#22335c" />
+            <path d="M267 396l2-34c1-7 17-7 18 0l3 34z" fill="var(--accent)" />
+            <path d="M270 394h7v30h-6zM280 394h7l1 30h-6z" fill="var(--deep)" />
           </g>
         </svg>
         <div class="cta">
@@ -365,8 +366,8 @@
             <div>
               <p>
                 Tap Back at the top of the screen. It undoes your last tap, and you can press it more than
-                once. Forward puts it back. Later, you can remove something from My list, or bring back an
-                event you turned down from the Tastes tab.
+                once. Redo puts it back. Later, you can remove something from My list, or bring back an event
+                you turned down from the Tastes tab.
               </p>
             </div>
           </details>
@@ -488,6 +489,10 @@
               <button id="early" aria-pressed="false">Skip shows at 8 pm or later</button>
             </div>
           </div>
+          <div class="sm">
+            <h3>Colors</h3>
+            <div class="row" id="colors"></div>
+          </div>
           <div class="sm" id="passed" hidden>
             <h3>Ones you turned down</h3>
             <div id="passlist"></div>
@@ -504,8 +509,8 @@
       <p class="checked"></p>
     </footer>
     <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
-    <script src="engine.js"></script>
-    <script src="places.js"></script>
-    <script src="app.js"></script>
+    <script src="engine.js?v=4"></script>
+    <script src="places.js?v=4"></script>
+    <script src="app.js?v=4"></script>
   </body>
 </html>

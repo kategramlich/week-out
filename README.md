@@ -17,8 +17,8 @@ A web app that picks five things to do near you each week and learns from what y
 - **My list:** everything you said yes to, with a calendar link for events that have a set time
 - **Browse:** search and filters. Nicknames like "umd" and "les mis" work, and so do some small typos.
 - **Tastes:** favorite kinds of events, price limit, places to include and late shows
-- **Back and Forward:** undo or redo any tap, including ratings and settings
-- **Works like an app:** can be added to a phone's home screen, with light and dark themes
+- **Back and Redo:** undo or repeat any tap, including ratings and settings
+- **Works like an app:** can be added to a phone's home screen, in pink and red, Michigan maize and blue, or periwinkle
 
 ## Where the ideas come from
 
@@ -61,7 +61,7 @@ Each event gets a score from those points. The app then picks one event at a tim
 | File | What it is |
 | --- | --- |
 | `index.html` | Page content and icons |
-| `styles.css` | Styles, including the dark theme |
+| `styles.css` | Styles and the three color themes |
 | `app.js` | Tabs, lists, search, undo and saving |
 | `engine.js` | Scoring and picking, with no page code |
 | `places.js` | Town search and finding places nearby |
@@ -109,10 +109,10 @@ Add an entry to `events.json`, then run `npm run check`.
 
 ## Personal links
 
-Add names to the link to give it to someone with a short note on the home page. Add `area` to choose the town:
+Add names to the link to give it to someone with a short note on the home page. Add `area` to choose the town and `color` to choose the look (`pink`, `michigan` or `periwinkle`):
 
 ```
-https://kategramlich.github.io/week-out/?for=Sam&from=Alex&area=Chicago
+https://kategramlich.github.io/week-out/?for=Sam&from=Alex&area=Chicago&color=michigan
 ```
 
 ## Privacy

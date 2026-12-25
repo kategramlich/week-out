@@ -4,11 +4,11 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#4b1023",
-  "theme_color": "#a3182a",
+  "background_color": "#ffffff",
+  "theme_color": "#c91f3f",
   "icons": [
     {
-      "src": "icon.png",
+      "src": "icon.png?v=2",
       "sizes": "512x512",
       "type": "image/png"
     }
