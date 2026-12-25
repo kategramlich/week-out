@@ -33,6 +33,13 @@
         };
         if (!personal() && asApp && saved().startsWith('?'))
           history.replaceState(null, '', saved() + location.hash);
+        // Set the colors before the page draws, so they do not flash. app.js checks the name.
+        let color = '';
+        try {
+          color = localStorage.getItem('weekout:color');
+        } catch {}
+        document.documentElement.dataset.color =
+          color || new URLSearchParams(location.search).get('color') || (personal() ? 'pink' : 'michigan');
         if (personal()) save(location.search, 34560000);
         else {
           if (!asApp) save('', 0);
@@ -49,13 +56,13 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Week Out" />
-    <meta name="theme-color" content="#c91f3f" />
+    <meta name="theme-color" content="#00274c" />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Figtree:wght@400;600;700&display=swap"
     />
     <!-- Raise v when a file changes, so phones do not mix old and new files. -->
-    <link rel="stylesheet" href="styles.css?v=5" />
+    <link rel="stylesheet" href="styles.css?v=6" />
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -540,8 +547,8 @@
       <p class="checked"></p>
     </footer>
     <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
-    <script src="engine.js?v=5"></script>
-    <script src="places.js?v=5"></script>
-    <script src="app.js?v=5"></script>
+    <script src="engine.js?v=6"></script>
+    <script src="places.js?v=6"></script>
+    <script src="app.js?v=6"></script>
   </body>
 </html>

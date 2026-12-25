@@ -757,10 +757,11 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
   }
   personalize();
 
-  // Colors: a choice made here wins, then one named in the link, then pink.
+  // Colors: a choice made here wins, then one named in the link.
+  // Otherwise the general version is maize and blue, and personal links are pink.
   const COLORS = {
+    michigan: ['Maize and blue', 'linear-gradient(90deg, #ffcb05 50%, #00274c 50%)'],
     pink: ['Pink and red', 'linear-gradient(90deg, #ff8fb3 50%, #c91f3f 50%)'],
-    michigan: ['Michigan', 'linear-gradient(90deg, #ffcb05 50%, #00274c 50%)'],
     periwinkle: ['Periwinkle', '#8c90ea'],
   };
   let color = params.get('color');
@@ -768,7 +769,7 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     color = localStorage.getItem('weekout:color') || color;
   } catch {}
   function paint() {
-    if (!Object.hasOwn(COLORS, color || '')) color = 'pink';
+    if (!Object.hasOwn(COLORS, color || '')) color = params.has('for') ? 'pink' : 'michigan';
     document.documentElement.dataset.color = color;
     document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement)
       .getPropertyValue('--red')

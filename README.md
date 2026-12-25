@@ -18,7 +18,7 @@ A web app that picks five things to do near you each week and learns from what y
 - **Browse:** search and filters. Nicknames like "umd" and "les mis" work, and so do some small typos.
 - **Tastes:** favorite kinds of events, price limit, places to include and late shows
 - **Back and Redo:** undo or repeat any tap, including ratings and settings
-- **Works like an app:** can be added to a phone's home screen, in pink and red, Michigan maize and blue, or periwinkle
+- **Works like an app:** can be added to a phone's home screen, in maize and blue, pink and red, or periwinkle
 
 ## Where the ideas come from
 
@@ -109,10 +109,10 @@ Add an entry to `events.json`, then run `npm run check`.
 
 ## Personal links
 
-Add names to the link to give it to someone with a short note on the home page. Add `area` to choose the town and `color` to choose the look (`pink`, `michigan` or `periwinkle`):
+Add names to the link to give it to someone with a short note on the home page. Add `area` to choose the town and `color` to choose the look (`michigan`, `pink` or `periwinkle`):
 
 ```
-https://kategramlich.github.io/week-out/?for=Sam&from=Alex&area=Chicago&color=michigan
+https://kategramlich.github.io/week-out/?for=Sam&from=Alex&area=Chicago&color=periwinkle
 ```
 
 The app remembers a personal link, so an icon added to a home screen keeps the note.

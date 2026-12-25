@@ -1,4 +1,4 @@
-/* Three color themes on white. Pink is the default; app.js sets data-color for the others. */
+/* Three color themes on white. Pink is written here; data-color picks one of the others. */
 :root {
   color-scheme: light;
   --bg: #fff;
