@@ -1,0 +1,1 @@
+{"name": "Mom's week out", "short_name": "Week out", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#4b1023", "theme_color": "#a3182a", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}

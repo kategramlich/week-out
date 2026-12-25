@@ -1,0 +1,1740 @@
+{
+"checked": "2026-12-23",
+"events": [
+{
+"id": "lesmis",
+"title": "Les Misérables",
+"cat": "theater",
+"area": "Olney",
+"venue": "Olney Theatre Center",
+"url": "https://www.olneytheatre.org/whats-playing/les-miserables",
+"tags": [
+"musical",
+"classic",
+"big production"
+],
+"blurb": "Olney's first staging of the epic musical, timed to its 40th anniversary.",
+"price": 55,
+"run": [
+"2026-10-30",
+"2027-01-31"
+],
+"buy": "https://tickets.olneytheatre.org/overview/lesmiz"
+},
+{
+"id": "carol26",
+"title": "A Christmas Carol: A Holiday Haunting",
+"cat": "theater",
+"area": "Olney",
+"venue": "Olney Theatre Center",
+"url": "https://www.olneytheatre.org/whats-playing/christmas-carol-holiday-haunting",
+"tags": [
+"play",
+"holiday",
+"classic"
+],
+"blurb": "A new one-woman version of the Dickens story, performed by Kimberly Gilbert.",
+"price": null,
+"run": [
+"2026-12-02",
+"2027-01-02"
+],
+"buy": "https://tickets.olneytheatre.org/overview/a-christmas-carol-2026"
+},
+{
+"id": "cultoflove",
+"title": "Cult of Love",
+"cat": "theater",
+"area": "Downtown Bethesda",
+"venue": "Round House Theatre",
+"url": "https://www.roundhousetheatre.org/on-stage/",
+"tags": [
+"play",
+"drama",
+"new work"
+],
+"blurb": "Leslye Headland's play about a family coming home for Christmas. The theater lists very few seats left.",
+"price": null,
+"run": [
+"2026-11-18",
+"2026-12-27"
+],
+"buy": "https://www.roundhousetheatre.org/on-stage/explore/"
+},
+{
+"id": "crowns",
+"title": "Crowns",
+"cat": "theater",
+"area": "Olney",
+"venue": "Olney Theatre Center",
+"url": "https://www.olneytheatre.org/whats-playing/artscentrics-production-crowns",
+"tags": [
+"musical",
+"gospel & soul"
+],
+"blurb": "ArtsCentric's musical celebration of Black women and their church hats.",
+"price": 35,
+"run": [
+"2027-01-28",
+"2027-03-07"
+],
+"buy": "https://tickets.olneytheatre.org/overview/crowns"
+},
+{
+"id": "churchill",
+"title": "Churchill",
+"cat": "theater",
+"area": "Olney",
+"venue": "Olney Theatre Center",
+"url": "https://www.olneytheatre.org/whats-playing/churchill",
+"tags": [
+"play",
+"history"
+],
+"blurb": "British actor Daniel Payne plays Winston Churchill in an intimate theater.",
+"price": null,
+"run": [
+"2027-02-04",
+"2027-03-21"
+],
+"buy": "https://tickets.olneytheatre.org/overview/churchill"
+},
+{
+"id": "kimberly",
+"title": "Kimberly Akimbo",
+"cat": "theater",
+"area": "Olney",
+"venue": "Olney Theatre Center",
+"url": "https://www.olneytheatre.org/whats-playing/kimberly-akimbo",
+"tags": [
+"musical",
+"comedy",
+"new work"
+],
+"blurb": "The Tony-winning musical about a teenager who ages far too fast.",
+"price": null,
+"run": [
+"2027-03-18",
+"2027-04-25"
+],
+"buy": "https://tickets.olneytheatre.org/overview/kimberly-akimbo"
+},
+{
+"id": "chinese-rep",
+"title": "Chinese Republicans",
+"cat": "theater",
+"area": "Downtown Bethesda",
+"venue": "Round House Theatre",
+"url": "https://www.roundhousetheatre.org/on-stage/",
+"tags": [
+"play",
+"new work"
+],
+"blurb": "Alex Lin's new play. The Jan 27 show and Jan 30 matinee are pay-what-you-can; those tickets go on sale Jan 6 at noon.",
+"price": null,
+"run": [
+"2027-01-27",
+"2027-02-21"
+],
+"buy": "https://www.roundhousetheatre.org/on-stage/explore/"
+},
+{
+"id": "lettice",
+"title": "Lettice & Lovage",
+"cat": "theater",
+"area": "Rockville",
+"venue": "F. Scott Fitzgerald Theatre",
+"url": "https://visitmontgomery.com/events/rockville-little-theatre-presents-lettice-lovage/",
+"tags": [
+"play",
+"comedy",
+"history",
+"community"
+],
+"blurb": "Peter Shaffer's comedy about a tour guide who embellishes history, by Rockville Little Theatre.",
+"price": 22,
+"dates": [
+"2027-01-29T20:00",
+"2027-01-30T20:00",
+"2027-01-31T14:00",
+"2027-02-05T20:00",
+"2027-02-06T20:00",
+"2027-02-07T14:00"
+],
+"buy": "https://www.rockvillemd.gov/calendar/events/rockville-little-theatre-presents-lettice-lovage/2027-01-30/"
+},
+{
+"id": "swanlake",
+"title": "Swan Lake",
+"cat": "theater",
+"area": "North Bethesda",
+"venue": "Music Center at Strathmore",
+"url": "https://www.strathmore.org/events-tickets/",
+"tags": [
+"dance",
+"classic"
+],
+"blurb": "The United European Ballet Company performs Tchaikovsky's ballet.",
+"price": null,
+"dates": [
+"2027-01-19T19:00"
+],
+"buy": "https://www.strathmore.org/events-tickets/",
+"buyLabel": "Find tickets"
+},
+{
+"id": "alice",
+"title": "Alice in Wonderland",
+"cat": "theater",
+"area": "North Bethesda",
+"venue": "Music Center at Strathmore",
+"url": "https://www.strathmore.org/events-tickets/",
+"tags": [
+"dance",
+"family"
+],
+"blurb": "A ballet version of the story by International Ballet Stars, on Valentine's Day afternoon.",
+"price": null,
+"dates": [
+"2027-02-14T16:00"
+],
+"buy": "https://www.strathmore.org/events-tickets/",
+"buyLabel": "Find tickets"
+},
+{
+"id": "secondcity",
+"title": "The Second City",
+"cat": "theater",
+"area": "Wolf Trap",
+"venue": "The Barns at Wolf Trap",
+"url": "https://www.wolftrap.org/show/2627barns/021727/",
+"tags": [
+"comedy",
+"intimate venue"
+],
+"blurb": "Sketch and improv from the famous Chicago comedy company.",
+"price": null,
+"dates": [
+"2027-02-17T20:00",
+"2027-02-18T20:00",
+"2027-02-19T20:00",
+"2027-02-20T18:00",
+"2027-02-20T21:00"
+],
+"buy": "https://www.wolftrap.org/show/2627barns/021727/"
+},
+{
+"id": "condor",
+"title": "The Condor Daughter",
+"cat": "movies",
+"area": "Downtown Bethesda",
+"venue": "Bethesda Row Cinema",
+"url": "https://cinemaartbethesda.org/",
+"tags": [
+"foreign film",
+"talk",
+"daytime outing"
+],
+"blurb": "A Bolivian film with subtitles. Light breakfast from 9:15 and a discussion after. Cash or check only.",
+"price": 15,
+"dates": [
+"2027-01-10T10:00"
+]
+},
+{
+"id": "case137",
+"title": "Case 137",
+"cat": "movies",
+"area": "Downtown Bethesda",
+"venue": "Cinema Art Bethesda",
+"url": "https://cinemaartbethesda.org/",
+"tags": [
+"foreign film",
+"talk"
+],
+"blurb": "The film club's February pick, from France. Check the site for the time.",
+"price": null,
+"dates": [
+"2027-02-07"
+]
+},
+{
+"id": "row-films",
+"title": "New films at Bethesda Row",
+"cat": "movies",
+"area": "Downtown Bethesda",
+"venue": "Bethesda Row Cinema",
+"url": "https://www.landmarktheatres.com/now-playing/",
+"tags": [
+"indie film",
+"foreign film"
+],
+"blurb": "See what is newly showing downtown. Easy to pair with dinner nearby.",
+"price": null,
+"run": [
+"2027-01-04",
+"2027-02-28"
+],
+"buy": "https://www.fandango.com/landmark-bethesda-row-cinema-aaqjm/theater-page",
+"buyLabel": "Showtimes and tickets"
+},
+{
+"id": "ipic-films",
+"title": "Dinner and a movie at iPic",
+"cat": "movies",
+"area": "Pike & Rose",
+"venue": "iPic",
+"url": "https://www.ipic.com/north-bethesda-md-pike-and-rose",
+"tags": [
+"blockbuster",
+"dinner & a show"
+],
+"blurb": "Pick a new release and have food brought to your recliner.",
+"price": null,
+"run": [
+"2026-12-23",
+"2027-02-28"
+],
+"buy": "https://www.ipic.com/north-bethesda-md-pike-and-rose",
+"buyLabel": "Showtimes and tickets"
+},
+{
+"id": "mbb-radford",
+"title": "Maryland men vs. Radford",
+"cat": "sports",
+"area": "College Park",
+"venue": "Xfinity Center",
+"url": "https://umterps.com/sports/mens-basketball/schedule",
+"tags": [
+"men's basketball",
+"college sports"
+],
+"blurb": "An easy early-evening game over the holidays.",
+"price": null,
+"dates": [
+"2026-12-29T18:30"
+],
+"buy": "https://umterps.evenue.net/event/MB26/MB09"
+},
+{
+"id": "mbb-ucla",
+"title": "Maryland men vs. UCLA",
+"cat": "sports",
+"area": "College Park",
+"venue": "Xfinity Center",
+"url": "https://umterps.com/sports/mens-basketball/schedule",
+"tags": [
+"men's basketball",
+"college sports"
+],
+"blurb": "Big Ten play returns to College Park.",
+"price": null,
+"dates": [
+"2027-01-02T18:00"
+],
+"buy": "https://umterps.evenue.net/list/MB"
+},
+{
+"id": "mbb-usc",
+"title": "Maryland men vs. USC",
+"cat": "sports",
+"area": "College Park",
+"venue": "Xfinity Center",
+"url": "https://umterps.com/sports/mens-basketball/schedule",
+"tags": [
+"men's basketball",
+"college sports"
+],
+"blurb": "Former Terp Rodney Rice comes back with USC.",
+"price": null,
+"dates": [
+"2027-01-05T20:00"
+],
+"buy": "https://umterps.evenue.net/list/MB"
+},
+{
+"id": "mbb-illinois",
+"title": "Maryland men vs. Illinois",
+"cat": "sports",
+"area": "College Park",
+"venue": "Xfinity Center",
+"url": "https://umterps.com/sports/mens-basketball/schedule",
+"tags": [
+"men's basketball",
+"college sports"
+],
+"blurb": "A Saturday afternoon game against a top Big Ten team.",
+"price": null,
+"dates": [
+"2027-01-16T14:00"
+],
+"buy": "https://umterps.evenue.net/list/MB"
+},
+{
+"id": "mbb-rutgers",
+"title": "Maryland men vs. Rutgers",
+"cat": "sports",
+"area": "College Park",
+"venue": "Xfinity Center",
+"url": "https://umterps.com/sports/mens-basketball/schedule",
+"tags": [
+"men's basketball",
+"college sports"
+],
+"blurb": "A weeknight Big Ten game.",
+"price": null,
+"dates": [
+"2027-01-19T19:00"
+],
+"buy": "https://umterps.evenue.net/list/MB"
+},
+{
+"id": "mbb-wisconsin",
+"title": "Maryland men vs. Wisconsin",
+"cat": "sports",
+"area": "College Park",
+"venue": "Xfinity Center",
+"url": "https://umterps.com/sports/mens-basketball/schedule",
+"tags": [
+"men's basketball",
+"college sports"
+],
+"blurb": "A weeknight Big Ten game.",
+"price": null,
+"dates": [
+"2027-01-26T19:00"
+],
+"buy": "https://umterps.evenue.net/list/MB"
+},
+{
+"id": "mbb-nebraska",
+"title": "Maryland men vs. Nebraska",
+"cat": "sports",
+"area": "College Park",
+"venue": "Xfinity Center",
+"url": "https://umterps.com/sports/mens-basketball/schedule",
+"tags": [
+"men's basketball",
+"college sports"
+],
+"blurb": "An early start for a weeknight.",
+"price": null,
+"dates": [
+"2027-02-09T18:30"
+],
+"buy": "https://umterps.evenue.net/list/MB"
+},
+{
+"id": "mbb-indiana",
+"title": "Maryland men vs. Indiana",
+"cat": "sports",
+"area": "College Park",
+"venue": "Xfinity Center",
+"url": "https://umterps.com/sports/mens-basketball/schedule",
+"tags": [
+"men's basketball",
+"college sports"
+],
+"blurb": "A Saturday noon game.",
+"price": null,
+"dates": [
+"2027-02-13T12:00"
+],
+"buy": "https://umterps.evenue.net/list/MB"
+},
+{
+"id": "mbb-minnesota",
+"title": "Maryland men vs. Minnesota",
+"cat": "sports",
+"area": "College Park",
+"venue": "Xfinity Center",
+"url": "https://umterps.com/sports/mens-basketball/schedule",
+"tags": [
+"men's basketball",
+"college sports"
+],
+"blurb": "An early start for a weeknight.",
+"price": null,
+"dates": [
+"2027-02-24T18:30"
+],
+"buy": "https://umterps.evenue.net/list/MB"
+},
+{
+"id": "wbb-minnesota",
+"title": "Maryland women vs. Minnesota",
+"cat": "sports",
+"area": "College Park",
+"venue": "Xfinity Center",
+"url": "https://umterps.com/sports/womens-basketball/schedule",
+"tags": [
+"women's basketball",
+"college sports"
+],
+"blurb": "A ranked opponent and a late-afternoon start.",
+"price": null,
+"dates": [
+"2026-12-30T16:00"
+],
+"buy": "https://umterps.evenue.net/list/WB"
+},
+{
+"id": "wbb-usc",
+"title": "Maryland women vs. USC",
+"cat": "sports",
+"area": "College Park",
+"venue": "Xfinity Center",
+"url": "https://umterps.com/sports/womens-basketball/schedule",
+"tags": [
+"women's basketball",
+"college sports"
+],
+"blurb": "USC comes in ranked No. 4.",
+"price": null,
+"dates": [
+"2027-01-08T20:00"
+],
+"buy": "https://umterps.evenue.net/list/WB"
+},
+{
+"id": "wbb-ohio",
+"title": "Maryland women vs. Ohio State",
+"cat": "sports",
+"area": "College Park",
+"venue": "Xfinity Center",
+"url": "https://umterps.com/sports/womens-basketball/schedule",
+"tags": [
+"women's basketball",
+"college sports"
+],
+"blurb": "A ranked Big Ten rival.",
+"price": null,
+"dates": [
+"2027-01-21T19:00"
+],
+"buy": "https://umterps.evenue.net/list/WB"
+},
+{
+"id": "wbb-ucla",
+"title": "Maryland women vs. UCLA",
+"cat": "sports",
+"area": "College Park",
+"venue": "Xfinity Center",
+"url": "https://umterps.com/sports/womens-basketball/schedule",
+"tags": [
+"women's basketball",
+"college sports"
+],
+"blurb": "A ranked opponent at Sunday noon.",
+"price": null,
+"dates": [
+"2027-01-24T12:00"
+],
+"buy": "https://umterps.evenue.net/list/WB"
+},
+{
+"id": "wbb-msu",
+"title": "Maryland women vs. Michigan State",
+"cat": "sports",
+"area": "College Park",
+"venue": "Xfinity Center",
+"url": "https://umterps.com/sports/womens-basketball/schedule",
+"tags": [
+"women's basketball",
+"college sports"
+],
+"blurb": "A Monday night Big Ten game.",
+"price": null,
+"dates": [
+"2027-02-01T19:00"
+],
+"buy": "https://umterps.evenue.net/list/WB"
+},
+{
+"id": "wbb-nebraska",
+"title": "Maryland women vs. Nebraska",
+"cat": "sports",
+"area": "College Park",
+"venue": "Xfinity Center",
+"url": "https://umterps.com/sports/womens-basketball/schedule",
+"tags": [
+"women's basketball",
+"college sports"
+],
+"blurb": "A Sunday noon game.",
+"price": null,
+"dates": [
+"2027-02-14T12:00"
+],
+"buy": "https://umterps.evenue.net/list/WB"
+},
+{
+"id": "wbb-illinois",
+"title": "Maryland women vs. Illinois",
+"cat": "sports",
+"area": "College Park",
+"venue": "Xfinity Center",
+"url": "https://umterps.com/sports/womens-basketball/schedule",
+"tags": [
+"women's basketball",
+"college sports"
+],
+"blurb": "A ranked opponent on a weeknight.",
+"price": null,
+"dates": [
+"2027-02-17T19:00"
+],
+"buy": "https://umterps.evenue.net/list/WB"
+},
+{
+"id": "wbb-rutgers",
+"title": "Maryland women vs. Rutgers",
+"cat": "sports",
+"area": "College Park",
+"venue": "Xfinity Center",
+"url": "https://umterps.com/sports/womens-basketball/schedule",
+"tags": [
+"women's basketball",
+"college sports"
+],
+"blurb": "The last regular home game on the list.",
+"price": null,
+"dates": [
+"2027-02-28T12:00"
+],
+"buy": "https://umterps.evenue.net/list/WB"
+},
+{
+"id": "bso-ninth",
+"title": "Beethoven's Ninth",
+"cat": "music",
+"area": "North Bethesda",
+"venue": "Music Center at Strathmore",
+"url": "https://www.strathmore.org/events-tickets/",
+"tags": [
+"classical",
+"holiday",
+"big production"
+],
+"blurb": "The Baltimore Symphony's New Year's celebration.",
+"price": null,
+"dates": [
+"2027-01-02T20:00"
+],
+"buy": "https://www.axs.com/events/1468506/baltimore-symphony-orchestra-beethovens-ninth-new-years-celebration-tickets"
+},
+{
+"id": "vienna",
+"title": "Salute to Vienna",
+"cat": "music",
+"area": "North Bethesda",
+"venue": "Music Center at Strathmore",
+"url": "https://www.axs.com/events/1503531/strauss-symphony-of-america-salute-to-vienna-new-years-concert-tickets",
+"tags": [
+"classical",
+"holiday"
+],
+"blurb": "A New Year's concert by the Strauss Symphony of America.",
+"price": null,
+"dates": [
+"2027-01-03T15:00"
+],
+"buy": "https://www.axs.com/events/1503531/strauss-symphony-of-america-salute-to-vienna-new-years-concert-tickets"
+},
+{
+"id": "bso-grieg",
+"title": "Grieg and Mussorgsky",
+"cat": "music",
+"area": "North Bethesda",
+"venue": "Music Center at Strathmore",
+"url": "https://www.strathmore.org/events-tickets/",
+"tags": [
+"classical"
+],
+"blurb": "Jonathon Heyward conducts the Baltimore Symphony.",
+"price": null,
+"dates": [
+"2027-01-08T20:00"
+],
+"buy": "https://www.axs.com/events/1468516/baltimore-symphony-orchestra-grieg-mussorgsky-tickets"
+},
+{
+"id": "nso-rach",
+"title": "Rachmaninoff's Piano Concerto No. 2",
+"cat": "music",
+"area": "North Bethesda",
+"venue": "Music Center at Strathmore",
+"url": "https://www.strathmore.org/events-tickets/in-the-music-center/national-symphony-orchestra/nso-rachmaninoff-s-piano-concerto-no-2",
+"tags": [
+"classical"
+],
+"blurb": "The National Symphony plays one of the best-loved piano concertos.",
+"price": 22,
+"dates": [
+"2027-01-14T19:30"
+],
+"buy": "https://www.strathmore.org/events-tickets/in-the-music-center/national-symphony-orchestra/nso-rachmaninoff-s-piano-concerto-no-2"
+},
+{
+"id": "womenrock",
+"title": "Women Rock",
+"cat": "music",
+"area": "North Bethesda",
+"venue": "Music Center at Strathmore",
+"url": "https://www.strathmore.org/events-tickets/",
+"tags": [
+"rock & pop",
+"classical"
+],
+"blurb": "The Baltimore Symphony plays a rock program.",
+"price": null,
+"dates": [
+"2027-01-15T20:00"
+],
+"buy": "https://www.axs.com/events/1468436/baltimore-symphony-orchestra-women-rock-tickets"
+},
+{
+"id": "titan",
+"title": "Mahler's Titan",
+"cat": "music",
+"area": "North Bethesda",
+"venue": "Music Center at Strathmore",
+"url": "https://www.strathmore.org/events-tickets/",
+"tags": [
+"classical",
+"big production"
+],
+"blurb": "The Baltimore Symphony plays Mahler's First.",
+"price": null,
+"dates": [
+"2027-01-23T20:00"
+],
+"buy": "https://www.axs.com/events/1468515/baltimore-symphony-orchestra-mahlers-titan-with-heyward-tickets"
+},
+{
+"id": "dakha",
+"title": "DakhaBrakha",
+"cat": "music",
+"area": "North Bethesda",
+"venue": "Music Center at Strathmore",
+"url": "https://www.bethesda.org/event/dakhabrakha/",
+"tags": [
+"world music",
+"folk & bluegrass"
+],
+"blurb": "Ukrainian folk music with a modern, rhythmic edge.",
+"price": null,
+"dates": [
+"2027-01-24T19:00"
+],
+"buy": "https://www.strathmore.org/events-tickets/",
+"buyLabel": "Find tickets"
+},
+{
+"id": "kronos",
+"title": "Kronos Quartet: A Hard Rain",
+"cat": "music",
+"area": "North Bethesda",
+"venue": "Music Center at Strathmore",
+"url": "https://www.strathmore.org/events-tickets/in-the-music-center/kronos-quartets-a-hard-rain",
+"tags": [
+"classical",
+"new work"
+],
+"blurb": "The adventurous string quartet.",
+"price": 28,
+"dates": [
+"2027-01-26T20:00"
+],
+"buy": "https://www.strathmore.org/events-tickets/in-the-music-center/kronos-quartets-a-hard-rain"
+},
+{
+"id": "bso-elgar",
+"title": "Elgar, Tchaikovsky and Strauss",
+"cat": "music",
+"area": "North Bethesda",
+"venue": "Music Center at Strathmore",
+"url": "https://www.strathmore.org/events-tickets/",
+"tags": [
+"classical",
+"daytime outing"
+],
+"blurb": "A Sunday matinee with the Baltimore Symphony.",
+"price": null,
+"dates": [
+"2027-01-31T15:00"
+],
+"buy": "https://www.axs.com/events/1468425/baltimore-symphony-orchestra-elgar-tchaikovsky-strauss-tickets"
+},
+{
+"id": "lunar",
+"title": "Lunar New Year concert",
+"cat": "music",
+"area": "North Bethesda",
+"venue": "Music Center at Strathmore",
+"url": "https://www.strathmore.org/events-tickets/",
+"tags": [
+"classical",
+"world music",
+"holiday"
+],
+"blurb": "The Baltimore Symphony celebrates Lunar New Year.",
+"price": null,
+"dates": [
+"2027-02-04T19:30"
+],
+"buy": "https://www.axs.com/events/1468528/baltimore-symphony-orchestra-lunar-new-year-tickets"
+},
+{
+"id": "nso-mozart",
+"title": "Bronfman Plays Mozart",
+"cat": "music",
+"area": "North Bethesda",
+"venue": "Music Center at Strathmore",
+"url": "https://www.strathmore.org/events-tickets/",
+"tags": [
+"classical"
+],
+"blurb": "The National Symphony, with Tchaikovsky also on the program.",
+"price": null,
+"dates": [
+"2027-02-05T20:00",
+"2027-02-06T20:00"
+],
+"buy": "https://www.strathmore.org/events-tickets/",
+"buyLabel": "Find tickets"
+},
+{
+"id": "planets",
+"title": "The Planets: An HD Odyssey",
+"cat": "music",
+"area": "North Bethesda",
+"venue": "Music Center at Strathmore",
+"url": "https://www.strathmore.org/events-tickets/",
+"tags": [
+"classical",
+"big production"
+],
+"blurb": "Holst's The Planets with film on a big screen.",
+"price": null,
+"dates": [
+"2027-02-12T20:00"
+],
+"buy": "https://www.axs.com/events/1468525/baltimore-symphony-orchestra-the-planets-an-hd-odyssey-tickets"
+},
+{
+"id": "motown",
+"title": "Let's Groove Tonight: Motown and Philly Sound",
+"cat": "music",
+"area": "North Bethesda",
+"venue": "Music Center at Strathmore",
+"url": "https://www.strathmore.org/events-tickets/",
+"tags": [
+"gospel & soul",
+"rock & pop"
+],
+"blurb": "Soul favorites with a full orchestra.",
+"price": null,
+"dates": [
+"2027-02-19T20:00"
+],
+"buy": "https://www.axs.com/events/1468520/baltimore-symphony-orchestra-lets-groove-tonight-motown-the-philly-sou-tickets"
+},
+{
+"id": "opera-night",
+"title": "A Night at the Opera",
+"cat": "music",
+"area": "North Bethesda",
+"venue": "Music Center at Strathmore",
+"url": "https://www.strathmore.org/events-tickets/",
+"tags": [
+"classical",
+"opera"
+],
+"blurb": "The National Philharmonic's opera evening.",
+"price": null,
+"dates": [
+"2027-02-20T19:30"
+],
+"buy": "https://www.strathmore.org/events-tickets/",
+"buyLabel": "Find tickets"
+},
+{
+"id": "sjo",
+"title": "Strathmore Jazz Orchestra",
+"cat": "music",
+"area": "North Bethesda",
+"venue": "Music Center at Strathmore",
+"url": "https://www.strathmore.org/events-tickets/",
+"tags": [
+"jazz"
+],
+"blurb": "With guests Anat Cohen and Camille Thurman.",
+"price": null,
+"dates": [
+"2027-02-27T20:00"
+],
+"buy": "https://www.strathmore.org/events-tickets/",
+"buyLabel": "Find tickets"
+},
+{
+"id": "yeol",
+"title": "Beethoven Piano Concertos",
+"cat": "music",
+"area": "North Bethesda",
+"venue": "Music Center at Strathmore",
+"url": "https://www.strathmore.org/events-tickets/",
+"tags": [
+"classical",
+"daytime outing"
+],
+"blurb": "Yeol Eum Son plays with the Baltimore Symphony.",
+"price": null,
+"dates": [
+"2027-02-28T15:00"
+],
+"buy": "https://www.strathmore.org/events-tickets/",
+"buyLabel": "Find tickets"
+},
+{
+"id": "cello",
+"title": "CelloGayageum",
+"cat": "music",
+"area": "North Bethesda",
+"venue": "The Mansion at Strathmore",
+"url": "https://www.bethesda.org/event/music-in-mansion-cellogayageum/",
+"tags": [
+"world music",
+"classical",
+"intimate venue"
+],
+"blurb": "Korean and Western strings together in a small room.",
+"price": null,
+"dates": [
+"2027-02-07T16:00"
+],
+"buy": "https://www.strathmore.org/events-tickets/",
+"buyLabel": "Find tickets"
+},
+{
+"id": "boom",
+"title": "Allison Miller's Boom Tic Boom",
+"cat": "music",
+"area": "North Bethesda",
+"venue": "The Mansion at Strathmore",
+"url": "https://www.bethesda.org/event/allison-millers-boom-tic-boom/",
+"tags": [
+"jazz",
+"intimate venue"
+],
+"blurb": "A drummer-led jazz band of all-star players.",
+"price": null,
+"dates": [
+"2027-02-21T16:00",
+"2027-02-21T19:00"
+],
+"buy": "https://www.strathmore.org/events-tickets/",
+"buyLabel": "Find tickets"
+},
+{
+"id": "beatles",
+"title": "1964: The Tribute",
+"cat": "music",
+"area": "Wolf Trap",
+"venue": "The Barns at Wolf Trap",
+"url": "https://www.wolftrap.org/show/2627barns/011527/",
+"tags": [
+"rock & pop",
+"classic",
+"intimate venue"
+],
+"blurb": "A long-running Beatles tribute show.",
+"price": null,
+"dates": [
+"2027-01-15T20:00",
+"2027-01-16"
+],
+"buy": "https://www.wolftrap.org/show/2627barns/011527/"
+},
+{
+"id": "mariachi",
+"title": "Mariachi Herencia de México",
+"cat": "music",
+"area": "Wolf Trap",
+"venue": "The Barns at Wolf Trap",
+"url": "https://www.wolftrap.org/show/2627barns/012127/",
+"tags": [
+"world music",
+"intimate venue"
+],
+"blurb": "A tribute to Juan Gabriel.",
+"price": null,
+"dates": [
+"2027-01-21T20:00",
+"2027-01-22T20:00"
+],
+"buy": "https://www.wolftrap.org/show/2627barns/012127/"
+},
+{
+"id": "dixon",
+"title": "Gabe Dixon",
+"cat": "music",
+"area": "Wolf Trap",
+"venue": "The Barns at Wolf Trap",
+"url": "https://www.wolftrap.org/show/2627barns/012327/",
+"tags": [
+"rock & pop",
+"intimate venue"
+],
+"blurb": "A singer and pianist in a cozy barn setting.",
+"price": null,
+"dates": [
+"2027-01-23T20:00"
+],
+"buy": "https://www.wolftrap.org/show/2627barns/012327/"
+},
+{
+"id": "hope",
+"title": "Daniel Hope and Simon Crawford-Phillips",
+"cat": "music",
+"area": "Wolf Trap",
+"venue": "The Barns at Wolf Trap",
+"url": "https://www.wolftrap.org/show/2627barns/012427/",
+"tags": [
+"classical",
+"daytime outing",
+"intimate venue"
+],
+"blurb": "Violin and piano on a Sunday afternoon.",
+"price": null,
+"dates": [
+"2027-01-24T15:00"
+],
+"buy": "https://www.wolftrap.org/show/2627barns/012427/"
+},
+{
+"id": "mccoury",
+"title": "The Del McCoury Band",
+"cat": "music",
+"area": "Wolf Trap",
+"venue": "The Barns at Wolf Trap",
+"url": "https://www.wolftrap.org/show/2627barns/012827/",
+"tags": [
+"folk & bluegrass",
+"intimate venue"
+],
+"blurb": "Bluegrass from one of its great family bands.",
+"price": null,
+"dates": [
+"2027-01-28T19:30",
+"2027-01-30T19:30",
+"2027-01-31T19:30",
+"2027-02-02T19:30",
+"2027-02-03T19:30"
+],
+"buy": "https://www.wolftrap.org/show/2627barns/012827/"
+},
+{
+"id": "hay",
+"title": "Colin Hay",
+"cat": "music",
+"area": "Wolf Trap",
+"venue": "The Barns at Wolf Trap",
+"url": "https://www.wolftrap.org/show/2627barns/020427/",
+"tags": [
+"rock & pop",
+"intimate venue"
+],
+"blurb": "Songs and stories from the voice of Men at Work.",
+"price": null,
+"dates": [
+"2027-02-04T20:00"
+],
+"buy": "https://www.wolftrap.org/show/2627barns/020427/"
+},
+{
+"id": "villegas",
+"title": "Pablo Sáinz-Villegas",
+"cat": "music",
+"area": "Wolf Trap",
+"venue": "The Barns at Wolf Trap",
+"url": "https://www.wolftrap.org/show/2627barns/020527/",
+"tags": [
+"classical",
+"intimate venue"
+],
+"blurb": "Spanish classical guitar.",
+"price": null,
+"dates": [
+"2027-02-05T19:30"
+],
+"buy": "https://www.wolftrap.org/show/2627barns/020527/"
+},
+{
+"id": "laffont",
+"title": "Met Opera Laffont Competition",
+"cat": "music",
+"area": "Wolf Trap",
+"venue": "The Barns at Wolf Trap",
+"url": "https://www.wolftrap.org/show/2627barns/020727/",
+"tags": [
+"opera",
+"classical",
+"daytime outing",
+"intimate venue"
+],
+"blurb": "Young singers compete in the Middle Atlantic regional round.",
+"price": null,
+"dates": [
+"2027-02-07T14:00"
+],
+"buy": "https://www.wolftrap.org/show/2627barns/020727/"
+},
+{
+"id": "nashville",
+"title": "Nashville Emerging Artists Night",
+"cat": "music",
+"area": "Wolf Trap",
+"venue": "The Barns at Wolf Trap",
+"url": "https://www.wolftrap.org/show/2627barns/021127/",
+"tags": [
+"country",
+"intimate venue"
+],
+"blurb": "Up-and-coming Nashville songwriters share the stage.",
+"price": null,
+"dates": [
+"2027-02-11",
+"2027-02-12",
+"2027-02-13"
+],
+"buy": "https://www.wolftrap.org/show/2627barns/021127/"
+},
+{
+"id": "tf3",
+"title": "Time for Three",
+"cat": "music",
+"area": "Wolf Trap",
+"venue": "The Barns at Wolf Trap",
+"url": "https://www.wolftrap.org/show/2627barns/021427/",
+"tags": [
+"classical",
+"daytime outing",
+"intimate venue"
+],
+"blurb": "A lively string trio on Valentine's Day afternoon.",
+"price": null,
+"dates": [
+"2027-02-14T15:00"
+],
+"buy": "https://www.wolftrap.org/show/2627barns/021427/"
+},
+{
+"id": "lovett",
+"title": "Lyle Lovett and Hayes Carll",
+"cat": "music",
+"area": "Wolf Trap",
+"venue": "The Barns at Wolf Trap",
+"url": "https://www.wolftrap.org/show/2627barns/022127/",
+"tags": [
+"country",
+"folk & bluegrass",
+"intimate venue"
+],
+"blurb": "Two Texas songwriters in a small room.",
+"price": null,
+"dates": [
+"2027-02-21",
+"2027-02-22"
+],
+"buy": "https://www.wolftrap.org/show/2627barns/022127/"
+},
+{
+"id": "buena",
+"title": "The Buena Vista Orchestra",
+"cat": "music",
+"area": "Wolf Trap",
+"venue": "The Barns at Wolf Trap",
+"url": "https://www.wolftrap.org/show/2627barns/022327/",
+"tags": [
+"world music",
+"jazz",
+"intimate venue"
+],
+"blurb": "Classic Cuban dance music.",
+"price": null,
+"dates": [
+"2027-02-23",
+"2027-02-24"
+],
+"buy": "https://www.wolftrap.org/show/2627barns/022327/"
+},
+{
+"id": "shankar",
+"title": "L. Shankar",
+"cat": "music",
+"area": "Wolf Trap",
+"venue": "The Barns at Wolf Trap",
+"url": "https://www.wolftrap.org/show/2627barns/022727/",
+"tags": [
+"world music",
+"intimate venue"
+],
+"blurb": "The Indian violinist in concert.",
+"price": null,
+"dates": [
+"2027-02-27T20:00"
+],
+"buy": "https://www.wolftrap.org/show/2627barns/022727/"
+},
+{
+"id": "raheem-nye",
+"title": "New Year's Eve with Raheem DeVaughn",
+"cat": "music",
+"area": "Downtown Bethesda",
+"venue": "Bethesda Theater",
+"url": "https://bethesdatheater.com/shows",
+"tags": [
+"gospel & soul",
+"holiday",
+"dinner & a show"
+],
+"blurb": "Ring in 2027 with R&B. Dinner and doors at 8.",
+"price": null,
+"dates": [
+"2026-12-31T22:00"
+],
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=AD035FA1-9767-DCC7-D3166339ABF4570C"
+},
+{
+"id": "raheem-nyd",
+"title": "New Year's Day with Raheem DeVaughn",
+"cat": "music",
+"area": "Downtown Bethesda",
+"venue": "Bethesda Theater",
+"url": "https://bethesdatheater.com/shows",
+"tags": [
+"gospel & soul",
+"holiday",
+"dinner & a show"
+],
+"blurb": "The same R&B singer without the midnight crowd. Doors at 6:30.",
+"price": null,
+"dates": [
+"2027-01-01T20:30"
+],
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=8EF1D3DE-CA56-E3E1-322ED6A8C95B0680"
+},
+{
+"id": "qda",
+"title": "Q Da Fool",
+"cat": "music",
+"area": "Downtown Bethesda",
+"venue": "Bethesda Theater",
+"url": "https://bethesdatheater.com/shows",
+"tags": [
+"hip-hop",
+"dinner & a show"
+],
+"blurb": "A Maryland rapper live downtown.",
+"price": null,
+"dates": [
+"2027-01-16T20:00"
+],
+"buy": "https://posh.vip/e/q-da-fool-live-in-concert"
+},
+{
+"id": "vgreen",
+"title": "Vivian Green with Kwame",
+"cat": "music",
+"area": "Downtown Bethesda",
+"venue": "Bethesda Theater",
+"url": "https://bethesdatheater.com/shows",
+"tags": [
+"gospel & soul",
+"dinner & a show"
+],
+"blurb": "An evening of R&B. Dinner from 6:30.",
+"price": null,
+"dates": [
+"2027-01-22T20:30"
+],
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=C89395BD-F3D9-1E8F-547806F340E03818"
+},
+{
+"id": "krs",
+"title": "KRS-One",
+"cat": "music",
+"area": "Downtown Bethesda",
+"venue": "Bethesda Theater",
+"url": "https://bethesdatheater.com/shows",
+"tags": [
+"hip-hop",
+"dinner & a show"
+],
+"blurb": "A hip-hop legend in the old Art Deco movie house.",
+"price": null,
+"dates": [
+"2027-01-30T20:00"
+],
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=306B542C-96CB-BFFD-4A1DDEE087BA5A3F"
+},
+{
+"id": "jane",
+"title": "Jane Eugene of Loose Ends",
+"cat": "music",
+"area": "Downtown Bethesda",
+"venue": "Bethesda Theater",
+"url": "https://bethesdatheater.com/shows",
+"tags": [
+"gospel & soul",
+"dinner & a show"
+],
+"blurb": "Smooth 80s R&B. Dinner from 6:30.",
+"price": null,
+"dates": [
+"2027-02-05T20:30"
+],
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=9FB6E9E7-B57A-68B0-4C4C7D29800FEBD3"
+},
+{
+"id": "marley",
+"title": "Bob Marley Birthday Bash",
+"cat": "music",
+"area": "Downtown Bethesda",
+"venue": "Bethesda Theater",
+"url": "https://bethesdatheater.com/shows",
+"tags": [
+"world music",
+"dinner & a show"
+],
+"blurb": "Reggae with I&I Riddim.",
+"price": null,
+"dates": [
+"2027-02-06T20:00"
+],
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=C7A5DF96-A773-D6A4-6A7DBB34EB82A348"
+},
+{
+"id": "roberson",
+"title": "Valentine's with Eric Roberson",
+"cat": "music",
+"area": "Downtown Bethesda",
+"venue": "Bethesda Theater",
+"url": "https://bethesdatheater.com/shows",
+"tags": [
+"gospel & soul",
+"dinner & a show"
+],
+"blurb": "R&B for Valentine's weekend. Dinner from 6.",
+"price": null,
+"dates": [
+"2027-02-13T20:00"
+],
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=EAE4F535-B8CA-9725-55F8FAC3A5E82D19"
+},
+{
+"id": "kindred",
+"title": "Kindred the Family Soul",
+"cat": "music",
+"area": "Downtown Bethesda",
+"venue": "Bethesda Theater",
+"url": "https://bethesdatheater.com/shows",
+"tags": [
+"gospel & soul",
+"dinner & a show"
+],
+"blurb": "The husband and wife soul duo.",
+"price": null,
+"dates": [
+"2027-02-19T20:30"
+],
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=C5EAF6D0-931C-C259-C0171ACE38ABB249"
+},
+{
+"id": "bah",
+"title": "19th Street Band and the Back Alley Horns",
+"cat": "music",
+"area": "Downtown Bethesda",
+"venue": "Bethesda Theater",
+"url": "https://bethesdatheater.com/shows",
+"tags": [
+"rock & pop",
+"dinner & a show"
+],
+"blurb": "A live band night downtown.",
+"price": null,
+"dates": [
+"2027-02-26T20:30"
+],
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=D130019C-085D-5071-9705D425E324DE4E"
+},
+{
+"id": "syleena",
+"title": "Syleena Johnson",
+"cat": "music",
+"area": "Downtown Bethesda",
+"venue": "Bethesda Theater",
+"url": "https://bethesdatheater.com/shows",
+"tags": [
+"gospel & soul",
+"dinner & a show"
+],
+"blurb": "R&B singer on her B Sides tour.",
+"price": null,
+"dates": [
+"2027-02-27T20:00"
+],
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.event&eventID=C7532916-B079-5F83-88ECFCA9726B9A33"
+},
+{
+"id": "skate",
+"title": "Ice skating at Rockville Town Square",
+"cat": "local",
+"area": "Rockville",
+"venue": "Rockville Town Square",
+"url": "https://visitmontgomery.com/events/ice-skating-rockville-town-square/",
+"tags": [
+"active",
+"outdoors",
+"family"
+],
+"blurb": "Skate up to two hours. Booking ahead costs less than walking up.",
+"price": 11,
+"run": [
+"2026-10-19",
+"2027-02-28"
+],
+"buy": "https://www.rockvilleiceskating.com/"
+},
+{
+"id": "artshow",
+"title": "Rockville Art League winter show",
+"cat": "local",
+"area": "Rockville",
+"venue": "Glenview Mansion",
+"url": "https://visitmontgomery.com/events/rockville-art-league-glenview-mansion-art-gallery/",
+"tags": [
+"art",
+"daytime outing",
+"community"
+],
+"blurb": "Local artists on show in a historic mansion, open 9 to 4:30.",
+"price": null,
+"dates": [
+"2026-12-23T09:00",
+"2026-12-24T09:00",
+"2026-12-28T09:00",
+"2026-12-29T09:00",
+"2026-12-30T09:00",
+"2027-01-04T09:00",
+"2027-01-05T09:00",
+"2027-01-06T09:00",
+"2027-01-07T09:00",
+"2027-01-08T09:00",
+"2027-01-11T09:00",
+"2027-01-12T09:00",
+"2027-01-13T09:00",
+"2027-01-14T09:00",
+"2027-01-15T09:00"
+]
+},
+{
+"id": "noonyear",
+"title": "Noon Year's Eve party",
+"cat": "local",
+"area": "Pike & Rose",
+"venue": "Pike & Rose",
+"url": "https://pikeandrose.com/event/noon-years-eve-party/",
+"tags": [
+"family",
+"holiday",
+"community",
+"daytime outing"
+],
+"blurb": "Food, music and activities for families, done by 1 pm. RSVP online.",
+"price": null,
+"dates": [
+"2026-12-31T11:00"
+],
+"buy": "https://pikeandrose.com/event/noon-years-eve-party/",
+"buyLabel": "RSVP"
+},
+{
+"id": "frozenfri",
+"title": "Frozen Fridays shopping",
+"cat": "local",
+"area": "Pike & Rose",
+"venue": "Scout & Molly's",
+"url": "https://pikeandrose.com/event/frozen-fridays/",
+"tags": [
+"shopping"
+],
+"blurb": "A new special offer each Friday in January. Pair it with lunch.",
+"price": null,
+"dates": [
+"2027-01-01",
+"2027-01-08",
+"2027-01-15",
+"2027-01-22",
+"2027-01-29"
+]
+},
+{
+"id": "chinese-history",
+"title": "Rockville's Chinese-American history",
+"cat": "local",
+"area": "Rockville",
+"venue": "Glenview Mansion",
+"url": "https://visitmontgomery.com/events/studying-rockvilles-chinese-american-history/",
+"tags": [
+"talk",
+"history",
+"community"
+],
+"blurb": "A one-hour evening talk.",
+"price": null,
+"dates": [
+"2027-01-14T19:00"
+]
+},
+{
+"id": "circlesing",
+"title": "Circlesinging Together",
+"cat": "local",
+"area": "Rockville",
+"venue": "Community center (see listing)",
+"url": "https://visitmontgomery.com/events/circlesinging-together-with-voiceexchange/",
+"tags": [
+"active",
+"community",
+"daytime outing"
+],
+"blurb": "Join in a group singing session.",
+"price": null,
+"dates": [
+"2027-01-10T15:00",
+"2027-02-14T15:00"
+]
+},
+{
+"id": "lightsride",
+"title": "Holiday lights bike ride",
+"cat": "local",
+"area": "Rockville",
+"venue": "Trek Rockville",
+"url": "https://visitmontgomery.com/events/rockville-bike-party-holiday-lights-ride-2/",
+"tags": [
+"active",
+"outdoors",
+"community",
+"holiday"
+],
+"blurb": "An evening group ride past the lights, then a party at the shop.",
+"price": null,
+"dates": [
+"2026-12-29T18:30"
+]
+},
+{
+"id": "rocky",
+"title": "I Play Rocky",
+"cat": "movies",
+"area": "Montgomery Mall",
+"venue": "AMC Montgomery 16",
+"url": "https://www.amctheatres.com/movie-theatres/washington-d-c/amc-montgomery-16/showtimes",
+"buy": "https://www.amctheatres.com/movie-theatres/washington-d-c/amc-montgomery-16/showtimes",
+"buyLabel": "Showtimes and tickets",
+"tags": [
+"drama",
+"true story"
+],
+"blurb": "A comedy-drama about how Rocky got made, opening Christmas Day.",
+"price": null,
+"run": [
+"2026-12-25",
+"2027-01-03"
+]
+},
+{
+"id": "debut",
+"title": "The Debut",
+"cat": "movies",
+"area": "Montgomery Mall",
+"venue": "AMC Montgomery 16",
+"url": "https://www.amctheatres.com/movie-theatres/washington-d-c/amc-montgomery-16/showtimes",
+"buy": "https://www.amctheatres.com/movie-theatres/washington-d-c/amc-montgomery-16/showtimes",
+"buyLabel": "Showtimes and tickets",
+"tags": [
+"comedy",
+"musical"
+],
+"blurb": "Julianne Moore and Paul Giamatti in a musical comedy-drama, opening Christmas Eve.",
+"price": null,
+"run": [
+"2026-12-24",
+"2027-01-03"
+]
+},
+{
+"id": "irrelevant",
+"title": "Mr. Irrelevant",
+"cat": "movies",
+"area": "Montgomery Mall",
+"venue": "AMC Montgomery 16",
+"url": "https://www.amctheatres.com/movie-theatres/washington-d-c/amc-montgomery-16/showtimes",
+"buy": "https://www.amctheatres.com/movie-theatres/washington-d-c/amc-montgomery-16/showtimes",
+"buyLabel": "Showtimes and tickets",
+"tags": [
+"drama",
+"true story"
+],
+"blurb": "A drama based on a real life story, opening Christmas Eve.",
+"price": null,
+"run": [
+"2026-12-24",
+"2027-01-03"
+]
+},
+{
+"id": "focker",
+"title": "Focker-in-Law",
+"cat": "movies",
+"area": "Montgomery Mall",
+"venue": "AMC Montgomery 16",
+"url": "https://www.amctheatres.com/movie-theatres/washington-d-c/amc-montgomery-16/showtimes",
+"buy": "https://www.amctheatres.com/movie-theatres/washington-d-c/amc-montgomery-16/showtimes",
+"buyLabel": "Showtimes and tickets",
+"tags": [
+"comedy"
+],
+"blurb": "Robert De Niro and Ben Stiller are back as the in-laws.",
+"price": null,
+"run": [
+"2026-12-18",
+"2027-01-03"
+]
+},
+{
+"id": "jumanji",
+"title": "Jumanji: Open World",
+"cat": "movies",
+"area": "Montgomery Mall",
+"venue": "AMC Montgomery 16",
+"url": "https://www.amctheatres.com/movie-theatres/washington-d-c/amc-montgomery-16/showtimes",
+"buy": "https://www.amctheatres.com/movie-theatres/washington-d-c/amc-montgomery-16/showtimes",
+"buyLabel": "Showtimes and tickets",
+"tags": [
+"blockbuster",
+"comedy",
+"family"
+],
+"blurb": "The new Jumanji adventure, opening Christmas Eve.",
+"price": null,
+"run": [
+"2026-12-24",
+"2027-01-03"
+]
+},
+{
+"id": "dune3",
+"title": "Dune: Part Three",
+"cat": "movies",
+"area": "Montgomery Mall",
+"venue": "AMC Montgomery 16",
+"url": "https://www.amctheatres.com/movie-theatres/washington-d-c/amc-montgomery-16/showtimes",
+"buy": "https://www.amctheatres.com/movie-theatres/washington-d-c/amc-montgomery-16/showtimes",
+"buyLabel": "Showtimes and tickets",
+"tags": [
+"blockbuster",
+"sci-fi"
+],
+"blurb": "The end of Denis Villeneuve's trilogy. Also playing at iPic.",
+"price": null,
+"run": [
+"2026-12-18",
+"2027-01-03"
+]
+},
+{
+"id": "avengers",
+"title": "Avengers: Doomsday",
+"cat": "movies",
+"area": "Montgomery Mall",
+"venue": "AMC Montgomery 16",
+"url": "https://www.amctheatres.com/movie-theatres/washington-d-c/amc-montgomery-16/showtimes",
+"buy": "https://www.amctheatres.com/movie-theatres/washington-d-c/amc-montgomery-16/showtimes",
+"buyLabel": "Showtimes and tickets",
+"tags": [
+"blockbuster",
+"superhero"
+],
+"blurb": "The big Marvel release of the season. Also playing at iPic.",
+"price": null,
+"run": [
+"2026-12-18",
+"2027-01-03"
+]
+},
+{
+"id": "hungergames",
+"title": "The Hunger Games: Sunrise on the Reaping",
+"cat": "movies",
+"area": "Montgomery Mall",
+"venue": "AMC Montgomery 16",
+"url": "https://www.amctheatres.com/movie-theatres/washington-d-c/amc-montgomery-16/showtimes",
+"buy": "https://www.amctheatres.com/movie-theatres/washington-d-c/amc-montgomery-16/showtimes",
+"buyLabel": "Showtimes and tickets",
+"tags": [
+"blockbuster",
+"based on a book"
+],
+"blurb": "The prequel about a young Haymitch.",
+"price": null,
+"run": [
+"2026-12-18",
+"2027-01-03"
+]
+},
+{
+"id": "hexed",
+"title": "Disney's Hexed",
+"cat": "movies",
+"area": "Montgomery Mall",
+"venue": "AMC Montgomery 16",
+"url": "https://www.amctheatres.com/movie-theatres/washington-d-c/amc-montgomery-16/showtimes",
+"buy": "https://www.amctheatres.com/movie-theatres/washington-d-c/amc-montgomery-16/showtimes",
+"buyLabel": "Showtimes and tickets",
+"tags": [
+"family",
+"animation"
+],
+"blurb": "An animated Disney film with Hailee Steinfeld and Jodie Foster.",
+"price": null,
+"run": [
+"2026-12-18",
+"2027-01-03"
+]
+},
+{
+"id": "amc-films",
+"title": "New movies at AMC Montgomery",
+"cat": "movies",
+"area": "Montgomery Mall",
+"venue": "AMC Montgomery 16",
+"url": "https://www.amctheatres.com/movie-theatres/washington-d-c/amc-montgomery-16/showtimes",
+"buy": "https://www.amctheatres.com/movie-theatres/washington-d-c/amc-montgomery-16/showtimes",
+"buyLabel": "Showtimes and tickets",
+"tags": [
+"blockbuster",
+"drama"
+],
+"blurb": "January releases include Children of Blood and Bone on Jan 15. Check the site for what is showing.",
+"price": null,
+"run": [
+"2027-01-04",
+"2027-02-28"
+]
+}
+]
+}
