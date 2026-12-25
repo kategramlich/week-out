@@ -318,7 +318,7 @@ nav em {
 }
 .tiles {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(68px, 1fr));
   margin-top: 10px;
   border-block: 1px solid var(--line);
 }
@@ -625,4 +625,26 @@ footer.w {
   #toast {
     bottom: 20px;
   }
+}
+
+.museums {
+  --c: light-dark(#7a4a12, #e8b878);
+}
+.outdoors {
+  --c: light-dark(#2c6b2f, #8fd08f);
+}
+.landmarks {
+  --c: light-dark(#4a4f63, #bcc3dc);
+}
+.fun {
+  --c: light-dark(#a32768, #ff9fcb);
+}
+#whereform {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin: 14px 0 9px;
+}
+#towns p {
+  margin: 12px 0 8px;
 }

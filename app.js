@@ -13,7 +13,22 @@
     sports: 'Sports',
     music: 'Live music',
     local: 'Local fun',
+    museums: 'Museums',
+    outdoors: 'Outdoors',
+    landmarks: 'Landmarks',
+    fun: 'Zoos and rides',
   };
+  const params = new URLSearchParams(location.search);
+  // The hand-checked event list covers this area. Personal links stay on it unless they name another.
+  const HOME = { name: 'Bethesda', label: 'Bethesda, MD', lat: 38.9807, lon: -77.1003 },
+    AREA = 'weekout:area',
+    FOUND = 'weekout:places',
+    eventsOnly = params.has('for') && !params.has('area');
+  let here = HOME,
+    checked = '';
+  // Only offer kinds of outing that this area has.
+  const kinds = () =>
+    Object.entries(CATS).filter(([c], i) => (evs.length ? evs.some((e) => cc(e.cat) === c) : i < 5));
   const cc = (c) => (CATS[c] ? c : 'local');
   const AREAS = [
     'Downtown Bethesda',
@@ -70,6 +85,8 @@
       old = S.fb[id];
     mark();
     S.fb[id] = { v, why: why || null, t: Date.now(), s: old?.s || (e && E.snap(e, when || null)) };
+    // Keep a copy of a place, so My list still works after switching towns.
+    if (e?.place && !S.fb[id].s.e) S.fb[id].s.e = e;
     asking = null;
     persist();
     draw();
@@ -137,9 +154,11 @@
     'Wolf Trap': 'Vienna, VA',
   };
   const dir = (e) =>
-    /see listing|tba/i.test(e.venue)
-      ? ''
-      : `<a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(PLACE[e.venue] || e.venue + ', ' + (TOWN[e.area] || e.area + ', MD'))}">Directions</a>`;
+    e.place
+      ? `<a href="https://www.google.com/maps/dir/?api=1&destination=${e.lat},${e.lon}">Directions</a>`
+      : /see listing|tba/i.test(e.venue)
+        ? ''
+        : `<a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(PLACE[e.venue] || e.venue + ', ' + (TOWN[e.area] || e.area + ', MD'))}">Directions</a>`;
   const buy = (e) =>
     e.buy ? `<a class="btn" href="${link(e.buy)}">${esc(e.buyLabel || 'Buy tickets')}</a>` : '';
   const WHY = [
@@ -207,17 +226,20 @@
     return `<div class="ev ${cc(cat)}"><div class="ln1"><button class="nm" data-open="${esc(k)}" aria-expanded="${on}">${ic(cc(cat))}<span><b>${esc(o.title)}${ic('chev')}</b><small>${o.meta}</small>${o.why ? `<small class="y">${esc(o.why)}</small>` : ''}</span></button><div class="th">${yes ? `<button class="on" data-r="" data-id="${a}" aria-label="On your list. Remove ${esc(o.title)}">${ic('check')}</button>` : `<button data-yes="${a}" data-when="${w}" aria-label="I'd go to ${esc(o.title)}">${ic('up')}</button><button data-ask="${asking === k ? '' : esc(k)}" aria-label="Not for me: ${esc(o.title)}">${ic('down')}</button>`}</div></div>
 ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WHY.map(([y, t]) => `<button data-no="${a}" data-why="${y}" data-when="${w}">${t}</button>`).join('')}<button data-ask="">Go back</button></div></div>` : ''}<div class="more" ${on ? '' : 'hidden'}>${o.body}</div></div>`;
   }
-  const at = (e) => esc(e.venue.includes(e.area) ? e.venue : `${e.venue}, ${e.area}`);
+  const at = (e) =>
+    e.place ? esc(e.venue) : esc(e.venue.includes(e.area) ? e.venue : `${e.venue}, ${e.area}`);
   function item(p, sc, date) {
     const e = p.e,
       t = p.when
         ? (date ? md(p.when) + (time(p.when) ? ', ' : '') : '') +
           (time(p.when) || (date ? '' : 'See site for time'))
-        : e.run[0] > tk()
-          ? 'Opens ' + md(e.run[0])
-          : cc(e.cat) === 'movies'
-            ? 'Now showing'
-            : 'Through ' + md(e.run[1]);
+        : e.place
+          ? 'Any day'
+          : e.run[0] > tk()
+            ? 'Opens ' + md(e.run[0])
+            : cc(e.cat) === 'movies'
+              ? 'Now showing'
+              : 'Through ' + md(e.run[1]);
     return line({
       id: e.id,
       cat: e.cat,
@@ -227,7 +249,7 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       title: e.title,
       why: p.why,
       meta: `${t} · ${at(e)}`,
-      body: `<p>${esc(e.blurb)}</p>${e.price != null || p.others > 0 ? `<p class="soft">${[price(e), p.others > 0 && `${p.others} more date${p.others > 1 ? 's' : ''} ${sc === 'a' ? 'coming up' : 'this week'}`].filter(Boolean).join(' · ')}</p>` : ''}<div class="lk">${buy(e)}${dir(e)}${e.url && e.url !== e.buy ? `<a href="${link(e.url)}">Details</a>` : ''}</div>`,
+      body: `<p>${esc(e.blurb)}</p>${e.price != null || p.others > 0 ? `<p class="soft">${[price(e), p.others > 0 && `${p.others} more date${p.others > 1 ? 's' : ''} ${sc === 'a' ? 'coming up' : 'this week'}`].filter(Boolean).join(' · ')}</p>` : ''}<div class="lk">${buy(e)}${dir(e)}${e.url && e.url !== e.buy ? `<a href="${link(e.url)}">${e.place ? 'About it' : 'Details'}</a>` : ''}</div>`,
     });
   }
   const dayName = (s) =>
@@ -237,7 +259,10 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     let last = null;
     return rows
       .map(([d, html]) => {
-        const head = d === last ? '' : `<h3 class="day">${d ? dayName(d) : anyday}</h3>`;
+        const head =
+          d === last
+            ? ''
+            : `<h3 class="day">${d === '~' ? 'Places to visit any day' : d ? dayName(d) : anyday}</h3>`;
         last = d;
         return head + html;
       })
@@ -250,15 +275,17 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       ? md(a)
       : `${md(a)} to ${E.day(a).getMonth() === E.day(b).getMonth() ? E.day(b).getDate() : md(b)}`;
   const planned = (id, f, sc = 'l') => {
-    const e = evs.find((x) => x.id === id),
+    const e = evs.find((x) => x.id === id) || f.s.e,
       s = f.s,
       t = s.when
         ? sc === 'n'
           ? long(s.when)
           : time(s.when) || 'See site for time'
-        : cc(s.cat) === 'movies'
-          ? 'Pick a showtime'
-          : 'Until ' + md(s.last);
+        : e?.place
+          ? 'Any day'
+          : cc(s.cat) === 'movies'
+            ? 'Pick a showtime'
+            : 'Until ' + md(s.last);
     return line({
       id,
       cat: s.cat,
@@ -266,7 +293,7 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       when: s.when,
       sc,
       title: s.title,
-      meta: `${esc(t)}${e ? ' · ' + at(e) : ''}`,
+      meta: `${esc(t)}${e ? ' · ' + (e.place && e.near ? 'Near ' + esc(e.near) : at(e)) : ''}`,
       body: `<div class="lk" style="margin:0">${e ? `${buy(e) || `<a href="${link(e.url)}">Details</a>`}${dir(e)}` : ''}${cal(s, id)}</div><div class="row">${s.when ? '' : `<button data-r="loved" data-id="${esc(id)}">Went, loved it</button><button data-r="bad" data-id="${esc(id)}">Went, didn't like it</button>`}<button data-r="" data-id="${esc(id)}">Remove</button></div>`,
     });
   };
@@ -277,7 +304,8 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     const [a, b] = week(),
       h = n.getHours();
     $('greet').textContent =
-      `Good ${h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening'}! Here's what's on around Bethesda.`;
+      `Good ${h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening'}! Here's ${eventsOnly ? "what's on" : 'what to do'} around ${here.name}.`;
+    $('where-now').textContent = here.label;
     $('wkname').textContent = wk === 0 ? 'This week' : wk === 1 ? 'Next week' : 'Week of';
     $('wkdates').textContent = range(a, b);
     $('prev').disabled = wk === 0;
@@ -347,7 +375,7 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       : top
         ? item(top, 'h', true)
         : empty('This week is wrapped up', 'There is more waiting next week.', 'picks', 'See my picks');
-    $('filters').innerHTML = [['', 'All'], ...Object.entries(CATS)]
+    $('filters').innerHTML = [['', 'All'], ...kinds()]
       .map(([k, t]) => `<button data-f="${k}" aria-pressed="${filter === k}">${t}</button>`)
       .join('');
     browse();
@@ -375,7 +403,11 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     movies: 'movie film films cinema theater theatre',
     sports: 'sport game games ball',
     music: 'concert concerts band show shows live',
-    local: 'activity activities things to do',
+    local: 'activity activities things to do shops shopping market',
+    museums: 'museum gallery art history science',
+    outdoors: 'park parks garden nature hike hiking walk outside',
+    landmarks: 'landmark history historic sightseeing',
+    fun: 'zoo aquarium rides kids family',
   };
   const hay = (e) =>
     ' ' +
@@ -449,14 +481,16 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       })
       .filter(Boolean)
       .sort((x, y) => {
-        const f = (p) => (p.e.run && p.e.run[0] <= from ? '' : p.k);
+        const f = (p) => (p.e.place ? '~' : p.e.run && p.e.run[0] <= from ? '' : p.k);
         return f(x) < f(y) ? -1 : f(x) > f(y) ? 1 : 0;
       });
-    $('found').textContent = `${A.length} event${A.length === 1 ? '' : 's'}`;
+    $('found').textContent = eventsOnly
+      ? `${A.length} event${A.length === 1 ? '' : 's'}`
+      : `${A.length} thing${A.length === 1 ? '' : 's'} to do`;
     $('all').innerHTML =
       days(
         A.slice(0, shown).map((p) => [
-          p.when?.slice(0, 10) || (p.e.run[0] > from ? p.e.run[0] : ''),
+          p.e.place ? '~' : p.when?.slice(0, 10) || (p.e.run[0] > from ? p.e.run[0] : ''),
           item(p, 'a'),
         ]),
         'On now, pick your day',
@@ -481,19 +515,19 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
         .filter((x) => x[1] < -0.5)
         .map((x) => [x[0] === 'late' ? 'shows at 8 pm or later' : x[0]]);
     $('learned').innerHTML = w.n
-      ? Object.keys(CATS)
+      ? kinds()
           .map(
-            (c) =>
+            ([c]) =>
               `<div class="ln ${c}"><span>${CATS[c]}</span><div class="tr" role="img" aria-label="Interest ${Math.round(50 + 45 * Math.tanh((w.cat[c] || 0) / 2))} out of 100"><i style="width:${50 + 45 * Math.tanh((w.cat[c] || 0) / 2)}%"></i></div></div>`,
           )
           .join('') +
         (up.length ? `<p style="margin-top:12px"><b>More of:</b> ${name(up)}</p>` : '') +
         (dn.length ? `<p><b>Less of:</b> ${name(dn)}</p>` : '') +
-        (far.length ? `<p><b>Fewer trips to:</b> ${name(far)}</p>` : '') +
+        (far.length ? `<p><b>Less from:</b> ${name(far)}</p>` : '') +
         (bad.length ? `<p><b>Fewer:</b> ${name(bad)}</p>` : '') +
         (w.cost ? '<p><b>Fewer:</b> tickets of $40 and up</p>' : '')
       : '<p class="soft" style="margin-top:8px">Nothing yet. Rate a few picks and this fills in.</p>';
-    $('cats').innerHTML = Object.entries(CATS)
+    $('cats').innerHTML = kinds()
       .map(
         ([c, n]) =>
           `<div class="cr"><span>${n}</span><div class="row">${[
@@ -510,9 +544,13 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       .join('');
     $('max').value = pr.max || '';
     $('early').setAttribute('aria-pressed', !!pr.early);
-    $('areas').innerHTML = AREAS.map(
-      (x) => `<button data-area="${esc(x)}" aria-pressed="${!(pr.off || []).includes(x)}">${esc(x)}</button>`,
-    ).join('');
+    $('areas').innerHTML = [...AREAS, ...Places.BANDS]
+      .filter((x) => evs.some((e) => e.area === x))
+      .map(
+        (x) =>
+          `<button data-area="${esc(x)}" aria-pressed="${!(pr.off || []).includes(x)}">${esc(x)}</button>`,
+      )
+      .join('');
     const no = Object.entries(S.fb)
       .filter(([id, f]) => f.v === 'no' && evs.some((e) => e.id === id && E.lastDay(e) >= tk()))
       .sort((x, y) => y[1].t - x[1].t);
@@ -534,7 +572,7 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
   }
   const start = new Set();
   const starter = () =>
-    ($('starter').innerHTML = Object.entries(CATS)
+    ($('starter').innerHTML = kinds()
       .map(([c, n]) => `<button data-s="${c}" aria-pressed="${start.has(c)}">${n}</button>`)
       .join(''));
   document.addEventListener('click', (ev) => {
@@ -632,9 +670,10 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     shown += 12;
     browse();
   };
-  $('tiles').innerHTML = Object.entries(CATS)
-    .map(([c, n]) => `<button class="${c}" data-go="${c}">${ic(c)}${n}</button>`)
-    .join('');
+  const tiles = () =>
+    ($('tiles').innerHTML = kinds()
+      .map(([c, n]) => `<button class="${c}" data-go="${c}">${ic(c)}${n}</button>`)
+      .join(''));
   $('q').oninput = () => {
     shown = 12;
     if (filter && $('q').value.trim()) {
@@ -685,18 +724,17 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     const b = $('load');
     if (b.getAttribute('aria-busy') === 'true') return;
     b.setAttribute('aria-busy', 'true');
-    const ok = await load();
+    const ok = await load(true);
     b.removeAttribute('aria-busy');
-    toast(ok ? 'Events are up to date' : 'Could not reload. Check your connection.', null);
+    toast(ok ? 'Everything is up to date' : 'Could not reload. Check your connection.', null);
   };
 
   // A personal link such as ?for=Sam&from=Alex adds a short note to the home page.
-  const params = new URLSearchParams(location.search),
-    person = (k) =>
-      (params.get(k) || '')
-        .replace(/[^\p{L} .'-]/gu, '')
-        .trim()
-        .slice(0, 16);
+  const person = (k) =>
+    (params.get(k) || '')
+      .replace(/[^\p{L} .'-]/gu, '')
+      .trim()
+      .slice(0, 16);
   function personalize() {
     const to = person('for'),
       from = person('from');
@@ -717,37 +755,154 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       .join('');
   }
   personalize();
-  starter();
-  route();
-  const load = () =>
-    fetch('events.json', { cache: 'no-cache' })
-      .then((r) => {
-        if (!r.ok) throw 0;
-        return r.json();
-      })
-      .then((j) => {
-        evs = (j.events || []).filter(
-          (e) => e && e.id && Array.isArray(e.tags) && (e.run || e.dates?.length),
-        );
-        loaded = true;
-        document
-          .querySelectorAll('.checked')
-          .forEach(
-            (x) =>
-              (x.textContent = `Listings last checked ${fmt(E.day(j.checked), { month: 'long', day: 'numeric', year: 'numeric' })}.`),
-          );
-        draw();
-        return true;
-      })
-      .catch(() => {
-        if (loaded) return false;
-        $('wkcount').textContent = 'Listings did not load';
-        $('mq2').textContent = 'Please reopen';
-        $('picks-list').innerHTML =
-          $('nextup').innerHTML =
-          $('all').innerHTML =
-            empty('The listings did not load', 'Close the page and open it again.');
-        return false;
+
+  // Events come from this site; places come from Places. Either one can fail without losing the other.
+  async function getEvents() {
+    if (!eventsOnly && Places.miles(here.lat, here.lon, HOME.lat, HOME.lon) > 12) {
+      checked = '';
+      return [];
+    }
+    const r = await fetch('events.json', { cache: 'no-cache' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    checked = j.checked;
+    return (j.events || []).filter((e) => e && e.id && Array.isArray(e.tags) && (e.run || e.dates?.length));
+  }
+  async function getPlaces(fresh) {
+    if (eventsOnly) return [];
+    const key = `${here.lat.toFixed(2)},${here.lon.toFixed(2)}`;
+    try {
+      const c = JSON.parse(localStorage.getItem(FOUND));
+      if (!fresh && c?.v === 1 && c.key === key && Date.now() - c.t < 14 * 864e5) return c.list;
+    } catch {}
+    const list = await Places.near(here);
+    try {
+      localStorage.setItem(FOUND, JSON.stringify({ v: 1, key, t: Date.now(), list }));
+    } catch {}
+    return list;
+  }
+  let turn = 0;
+  async function load(fresh) {
+    const mine = ++turn,
+      jobs = [getEvents(), getPlaces(fresh)],
+      parts = [[], []];
+    const show = () => {
+      if (mine !== turn) return;
+      evs = parts.flat();
+      loaded = true;
+      document.querySelectorAll('.checked').forEach((x) => {
+        x.textContent = checked
+          ? `Events last checked ${fmt(E.day(checked), { month: 'long', day: 'numeric', year: 'numeric' })}.`
+          : '';
       });
-  load();
+      starter();
+      tiles();
+      draw();
+    };
+    // Show events as soon as they arrive, then add the places.
+    const done = await Promise.allSettled(
+      jobs.map((job, i) =>
+        job.then((list) => {
+          parts[i] = list;
+          if (list.length) show();
+        }),
+      ),
+    );
+    if (mine !== turn) return true;
+    const ok = done.every((d) => d.status === 'fulfilled');
+    if (parts.flat().length || ok) {
+      show();
+      if (!parts.flat().length) nothing('Nothing found around here', 'Try a bigger town nearby.');
+    } else nothing('This did not load', 'Check your connection, then tap Reload.');
+    return ok;
+  }
+  function nothing(title, text) {
+    $('wkcount').textContent = title;
+    $('mq2').textContent = 'Try again';
+    $('picks-list').innerHTML = $('nextup').innerHTML = $('all').innerHTML = empty(title, text);
+  }
+
+  async function goTo(town) {
+    here = town;
+    try {
+      localStorage.setItem(AREA, JSON.stringify(town));
+    } catch {}
+    $('towns').innerHTML = '';
+    $('town').value = '';
+    filter = '';
+    wk = 0;
+    past = [];
+    ahead = [];
+    bar();
+    evs = [];
+    loaded = false;
+    $('mq2').textContent = 'Looking around';
+    $('wkcount').textContent = 'Finding your picks';
+    $('picks-list').innerHTML =
+      $('nextup').innerHTML =
+      $('all').innerHTML =
+        empty('Looking around', 'This takes a few seconds.');
+    draw();
+    const ok = await load();
+    if (here === town)
+      toast(ok ? `Showing ${town.label}` : 'Some of it did not load. Tap Reload to try again.', null);
+  }
+  async function search(text) {
+    const say = (t) => ($('towns').innerHTML = `<p class="soft">${esc(t)}</p>`);
+    if (!text) return say('Type a town or zip code first.');
+    say('Searching');
+    try {
+      const found = await Places.findTown(text);
+      if (!found.length) return say('No town by that name. Check the spelling, or try a bigger town nearby.');
+      if (found.length === 1 || text.includes(',')) return await goTo(found[0]);
+      $('towns').innerHTML = '<p><b>Which one?</b></p><div class="row"></div>';
+      for (const t of found) {
+        const b = document.createElement('button');
+        b.textContent = t.label;
+        b.onclick = () => goTo(t);
+        $('towns').lastChild.append(b);
+      }
+    } catch {
+      say('The town search did not answer. Try again in a minute.');
+    }
+  }
+  $('where').hidden = $('sources').hidden = eventsOnly;
+  $('whereform').onsubmit = (ev) => {
+    ev.preventDefault();
+    search($('town').value.trim());
+  };
+  $('locate').onclick = () => {
+    const say = (t) => ($('towns').innerHTML = `<p class="soft">${t}</p>`);
+    if (!navigator.geolocation) return say('This browser cannot share a location. Type your town instead.');
+    say('Waiting for your location');
+    // Rounded to about half a mile, which is close enough for this.
+    const round = (x) => Math.round(x * 100) / 100;
+    navigator.geolocation.getCurrentPosition(
+      (p) =>
+        goTo({
+          name: 'you',
+          label: 'Near you',
+          lat: round(p.coords.latitude),
+          lon: round(p.coords.longitude),
+        }),
+      () => say('Your location was not shared. Type your town instead.'),
+      { timeout: 10000, maximumAge: 6e5 },
+    );
+  };
+  if (!eventsOnly) {
+    try {
+      const a = JSON.parse(localStorage.getItem(AREA));
+      if (a && isFinite(a.lat) && isFinite(a.lon) && a.name && a.label) here = a;
+    } catch {}
+  }
+  starter();
+  tiles();
+  route();
+  const asked = (params.get('area') || '').trim().slice(0, 60);
+  if (asked)
+    Places.findTown(asked).then(
+      (t) => (t.length ? goTo(t[0]) : load()),
+      () => load(),
+    );
+  else load();
 }

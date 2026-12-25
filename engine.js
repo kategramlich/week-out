@@ -24,7 +24,15 @@ const Engine = (() => {
     );
   }
   // Movie runs have no fixed closing date, so never call them a last chance.
-  const ends = (e) => e.run && e.cat !== 'movies';
+  const ends = (e) => e.run && e.cat !== 'movies' && !e.place;
+  // Places are open every week, so shuffle them by week. The same week always gives the same order.
+  const shuffle = (text) => {
+    let h = 2166136261;
+    for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+    h = Math.imul(h ^ (h >>> 15), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+  };
   const lastDay = (e) => (e.run ? e.run[1] : e.dates[e.dates.length - 1].slice(0, 10));
   const snap = (e, when) => ({
     title: e.title,
@@ -107,7 +115,7 @@ const Engine = (() => {
     }
     if (ends(e) && e.run[1] >= wk[0] && e.run[1] <= wk[1]) return 'Last chance to see it';
     if (((state.prefs || {}).cats || {})[e.cat] === 'love') return 'One of your favorite kinds of outing';
-    if (w.area[e.area] > 0.4) return `You like going to ${e.area}`;
+    if (!e.place && w.area[e.area] > 0.4) return `You like going to ${e.area}`;
     return '';
   }
   function picks(events, state, from, to, n = 5) {
@@ -126,6 +134,7 @@ const Engine = (() => {
         .sort((a, b) => score(e, b, state, w) - score(e, a, state, w) || (a < b ? -1 : 1))[0];
       let s = score(e, when, state, w);
       if (ends(e) && e.run[1] <= to) s += 0.6;
+      if (e.place) s += 0.8 * e.fame + 0.9 * shuffle(e.id + to);
       left.push({ e, when, s, others: o.length - 1 });
     }
     const take = (x, wild) => {

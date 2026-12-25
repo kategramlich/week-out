@@ -1,6 +1,6 @@
 # Week Out
 
-A web app that picks five local things to do each week around Bethesda, MD, and learns from what you like. It covers theater, movies, college basketball, live music and community events.
+A web app that picks five things to do near you each week and learns from what you like. Search any town to get museums, parks, landmarks, theaters, music venues and more. Around Bethesda, MD, it also lists dated events such as concerts, plays and college basketball.
 
 **Live site:** https://kategramlich.github.io/week-out/
 
@@ -12,12 +12,25 @@ A web app that picks five local things to do each week around Bethesda, MD, and 
 
 ## What it does
 
+- **Any town:** search by city or zip code, or use your location
 - **Picks:** five ideas a week, grouped by day, with links to tickets and directions
 - **My list:** everything you said yes to, with a calendar link for events that have a set time
 - **Browse:** search and filters. Nicknames like "umd" and "les mis" work, and so do some small typos.
 - **Tastes:** favorite kinds of events, price limit, places to include and late shows
 - **Back and Forward:** undo or redo any tap, including ratings and settings
 - **Works like an app:** can be added to a phone's home screen, with light and dark themes
+
+## Where the ideas come from
+
+| Source | Used for |
+| --- | --- |
+| [Wikipedia](https://www.mediawiki.org/wiki/API:Geosearch) | Places within about 12 miles, with a short description of each |
+| [Open-Meteo](https://open-meteo.com/en/docs/geocoding-api) | Turning a town name or zip code into a location |
+| `events.json` | Dated events around Bethesda and Washington, DC |
+
+Wikipedia lists everything with a location, including schools, train stations and towns. `places.js` reads each short description to keep only places you would visit, sort them by kind and drop ones that have closed. For example, "Art museum in Ohio" is kept and "Former movie theater" is not.
+
+Places are open every week, so they are shuffled by week to keep the picks fresh. Better-known places, judged by article length, come up more often. This sorting isn't perfect, so check hours before you go.
 
 ## How the picks work
 
@@ -36,7 +49,8 @@ Each event gets a score from those points. The app then picks one event at a tim
 
 ## Design choices
 
-- **No server or accounts.** Ratings stay in the browser, so there is nothing to sign up for and no personal data to store.
+- **No server, accounts or keys.** Everything runs in the browser using free public services, so there is nothing to sign up for and no personal data to store.
+- **One part can fail without the rest.** If Wikipedia doesn't answer, events still show, and the other way around. Results are saved for two weeks to avoid repeat requests.
 - **Simple scoring instead of a trained model.** One person gives only a few ratings a week. A point system works from the first tap and can explain itself, such as "Because you liked Cult of Love."
 - **The reason for a "no" matters.** A show that is too far away shouldn't count against theater, so each reason changes only what it's about.
 - **Picking is separate from the page.** `engine.js` never touches the page, so it can be tested on its own.
@@ -50,10 +64,11 @@ Each event gets a score from those points. The app then picks one event at a tim
 | `styles.css` | Styles, including the dark theme |
 | `app.js` | Tabs, lists, search, undo and saving |
 | `engine.js` | Scoring and picking, with no page code |
-| `events.json` | The event listings |
+| `places.js` | Town search and finding places nearby |
+| `events.json` | The event listings for the Bethesda area |
 | `manifest.json`, `icon.png` | Home screen name and icon |
 | `scripts/check-events.js` | Checks the listings for mistakes |
-| `test/engine.test.js` | Tests for the picks and listings |
+| `test/` | Tests for the picks, places and listings |
 | `.github/workflows/test.yml` | Runs the tests on every push |
 
 It's plain HTML, CSS and JavaScript, with no build step and nothing to install.
@@ -94,15 +109,15 @@ Add an entry to `events.json`, then run `npm run check`.
 
 ## Personal links
 
-Add names to the link to give it to someone with a short note on the home page:
+Add names to the link to give it to someone with a short note on the home page. Add `area` to choose the town:
 
 ```
-https://kategramlich.github.io/week-out/?for=Sam&from=Alex
+https://kategramlich.github.io/week-out/?for=Sam&from=Alex&area=Chicago
 ```
 
 ## Privacy
 
-There are no accounts and no tracking code. Ratings are saved only in your browser. Fonts load from Google Fonts.
+There are no accounts and no tracking code. Ratings are saved only in your browser. Searching a town sends its name to Open-Meteo and its location to Wikipedia. If you use your own location, it is rounded to about half a mile first. Fonts load from Google Fonts.
 
 Event times and prices can change, so check the venue's site before going.
 

@@ -2,10 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Week Out: things to do around Bethesda</title>
+    <title>Week Out: things to do near you</title>
     <meta
       name="description"
-      content="A weekly guide to theater, movies, sports, live music and local events around Bethesda, MD. It learns what you like from a thumbs up or down."
+      content="Pick a town and get five things to do each week: museums, parks, theater, music, landmarks and more. It learns what you like from a thumbs up or down."
     />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="manifest" href="manifest.json" />
@@ -81,6 +81,23 @@
         </symbol>
         <symbol id="i-load" viewBox="0 0 24 24">
           <path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400L20 9M20 4v5h-5" />
+        </symbol>
+        <symbol id="i-museums" viewBox="0 0 24 24">
+          <path
+            d="M3.500 9 12 4l8.500 5zM5 20h14M4 17.500h16M6.500 9.500v7.500M10.200 9.500v7.500M13.800 9.500v7.500M17.500 9.500v7.500"
+          />
+        </symbol>
+        <symbol id="i-outdoors" viewBox="0 0 24 24">
+          <path d="M12 3.500 6.500 11H9l-4 6h14l-4-6h2.500zM12 17v4" />
+        </symbol>
+        <symbol id="i-landmarks" viewBox="0 0 24 24">
+          <path d="M12 3v3M9.500 6h5l1 4h-7zM9.500 10l-1.500 10.500h8L14.500 10M5 20.500h14" />
+        </symbol>
+        <symbol id="i-fun" viewBox="0 0 24 24">
+          <circle cx="12" cy="10.500" r="7" />
+          <path
+            d="M12 3.500v14M5 10.500h14M7 5.500l10 10M17 5.500l-10 10M12 10.500 8 21M12 10.500 16 21M6.500 21h11"
+          />
         </symbol>
         <symbol id="i-up" viewBox="0 0 24 24">
           <path
@@ -257,6 +274,24 @@
         </div>
       </header>
       <div class="w">
+        <section id="where">
+          <h2>Where to?</h2>
+          <p class="soft">
+            Now showing <b id="where-now">Bethesda, MD</b>. Search any town to see what's there.
+          </p>
+          <form id="whereform">
+            <input
+              id="town"
+              type="search"
+              placeholder="City or zip code"
+              aria-label="City or zip code"
+              autocomplete="address-level2"
+            />
+            <button class="go">Go</button>
+          </form>
+          <button id="locate">Use my location</button>
+          <div id="towns" aria-live="polite"></div>
+        </section>
         <section id="hello" hidden>
           <h2>First, what do you enjoy?</h2>
           <p class="soft">Tap everything you like. You can change it any time.</p>
@@ -332,6 +367,19 @@
                 Tap Back at the top of the screen. It undoes your last tap, and you can press it more than
                 once. Forward puts it back. Later, you can remove something from My list, or bring back an
                 event you turned down from the Tastes tab.
+              </p>
+            </div>
+          </details>
+          <details id="sources">
+            <summary>Where do the ideas come from?</summary>
+            <div>
+              <p>
+                Places come from Wikipedia, so you can search any town. The better known a place is, the more
+                likely it is to be picked.
+              </p>
+              <p>
+                Dated events, such as concerts and games, are listed only around Bethesda and Washington, DC
+                for now. Everywhere else, tap See what's on to check a venue's schedule.
               </p>
             </div>
           </details>
@@ -457,6 +505,7 @@
     </footer>
     <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
     <script src="engine.js"></script>
+    <script src="places.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
