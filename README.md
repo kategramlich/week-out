@@ -47,7 +47,7 @@ Every answer adds or subtracts points in `engine.js`:
 | Too expensive | Fewer tickets of $40 and up |
 | Just busy | Nothing. The event is only hidden. |
 
-Each event gets a score from those points. The app then picks one event at a time and lowers the score of anything similar to what it already picked, so the week has some variety. After three ratings, it tries to save one spot for a kind of event you have rated least, so the picks don't get stuck on one type.
+Each event gets a score from those points. The app then picks one event at a time and lowers the score of anything similar to what it already picked, so the week has some variety. If you mark a kind as "Love," it fills every spot but one, and the page tells you when there aren't enough of it nearby. After three ratings, it tries to save one spot for a kind of event you have rated least, so the picks don't get stuck on one type.
 
 ## Design choices
 

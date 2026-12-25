@@ -68,3 +68,20 @@ test('merging two devices keeps the newest answer', () => {
   assert.equal(m.fb.a.v, 'no');
 });
 test('events.json is valid', () => assert.deepEqual(check(require('../events.json')), []));
+
+test('a loved kind fills every pick but one', () => {
+  const many = [
+    ...['a', 'b', 'c', 'd', 'e'].map((id) => ev(id, 'music', ['jazz'])),
+    ...['f', 'g', 'h'].map((id) => ev(id, 'theater', ['play'])),
+    ...['i', 'j'].map((id) => ev(id, 'local', ['art'])),
+  ];
+  const kinds = (prefs, list = many) => Engine.picks(list, state({}, prefs), ...WEEK).map((p) => p.e.cat);
+  const count = (list, cat) => list.filter((c) => c === cat).length;
+  assert.equal(count(kinds({ cats: { music: 'love' } }), 'music'), 4);
+  const two = kinds({ cats: { music: 'love', theater: 'love' } });
+  assert.deepEqual([count(two, 'music'), count(two, 'theater'), count(two, 'local')], [2, 2, 1]);
+  // Only one music event left: it is included, and other kinds fill the rest.
+  const short = kinds({ cats: { music: 'love' } }, many.slice(4));
+  assert.equal(short.length, 5);
+  assert.equal(count(short, 'music'), 1);
+});

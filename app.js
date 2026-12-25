@@ -426,6 +426,14 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     $('wkcount').textContent = P.length
       ? `${P.length} pick${P.length > 1 ? 's' : ''} for you`
       : 'No picks left this week';
+    // If a favorite kind runs short, say so rather than quietly filling in with other things.
+    const loved = kinds().filter(([c]) => (S.prefs?.cats || {})[c] === 'love'),
+      hits = P.filter((p) => loved.some(([c]) => c === cc(p.e.cat))).length;
+    $('few').hidden = !loved.length || !P.length || hits >= Math.min(4, P.length);
+    const favs = loved.map(([, n]) => n.toLowerCase()).join(' or ');
+    $('few').textContent = hits
+      ? `There ${hits === 1 ? 'is only 1 pick' : `are only ${hits} picks`} for ${favs} this week, so the rest are other ideas.`
+      : `Nothing is listed for ${favs} this week, so these are other ideas.`;
     $('picks-list').innerHTML =
       days(
         P.map((p) => [p.when?.slice(0, 10) || (p.e.run[0] > a ? p.e.run[0] : ''), item(p, 'p')]).sort(
@@ -883,11 +891,11 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     const key = `${here.lat.toFixed(2)},${here.lon.toFixed(2)}`;
     try {
       const c = JSON.parse(localStorage.getItem(FOUND));
-      if (!fresh && c?.v === 2 && c.key === key && Date.now() - c.t < 14 * 864e5) return c.list;
+      if (!fresh && c?.v === 3 && c.key === key && Date.now() - c.t < 14 * 864e5) return c.list;
     } catch {}
     const list = await Places.near(here);
     try {
-      localStorage.setItem(FOUND, JSON.stringify({ v: 2, key, t: Date.now(), list }));
+      localStorage.setItem(FOUND, JSON.stringify({ v: 3, key, t: Date.now(), list }));
     } catch {}
     return list;
   }

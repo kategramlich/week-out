@@ -114,7 +114,7 @@ const Engine = (() => {
       return src ? `Because you liked ${src.s.title}` : `You tend to like ${best}`;
     }
     if (ends(e) && e.run[1] >= wk[0] && e.run[1] <= wk[1]) return 'Last chance to see it';
-    if (((state.prefs || {}).cats || {})[e.cat] === 'love') return 'One of your favorite kinds of outing';
+    if (((state.prefs || {}).cats || {})[e.cat] === 'love') return 'One of your favorites';
     if (!e.place && w.area[e.area] > 0.4) return `You like going to ${e.area}`;
     return '';
   }
@@ -148,8 +148,16 @@ const Engine = (() => {
       });
     };
     const adj = (x) => x.s - 0.8 * (cats[x.e.cat] || 0) - 0.3 * (areas[x.e.area] || 0);
-    const top = () => left.reduce((a, b) => (adj(b) > adj(a) + 1e-9 ? b : a));
-    while (left.length && out.length < (w.n >= 3 ? n - 1 : n)) take(top());
+    const top = (from = left) => from.reduce((a, b) => (adj(b) > adj(a) + 1e-9 ? b : a));
+    // Kinds marked "Love" fill every spot but one, as long as there are enough of them.
+    const isLoved = (x) => ((state.prefs || {}).cats || {})[x.e.cat] === 'love';
+    while (out.length < n - 1) {
+      const loved = left.filter((x) => isLoved(x) && x.s > 0);
+      if (!loved.length) break;
+      take(top(loved));
+    }
+    const some = out.length > 0;
+    while (left.length && out.length < (some || w.n >= 3 ? n - 1 : n)) take(top());
     // Once there is some history, keep one slot for the kind rated least so tastes can still change.
     if (left.length && out.length < n) {
       const pool = left.filter((x) => !cats[x.e.cat] && x.s > 0);

@@ -46,7 +46,7 @@ const Places = (() => {
     ['movies', /\b(movie|film) (theat(er|re)|palace)\b|\bcinema\b/, ['film']],
     [
       'music',
-      /\b(music|concert|jazz|folk|rock) (venue|club|hall)\b|\bnightclub\b|\bamphitheat(er|re)\b/,
+      /\b(music|concert|jazz|blues|folk|rock|entertainment) (venue|club|hall)\b|\bnightclub\b|\bbandshell\b|\bamphitheat(er|re)\b/,
       ['live music'],
     ],
     [
@@ -99,7 +99,10 @@ const Places = (() => {
       vague = !head || /historic place|^(commercial )?building$/.test(head),
       text = vague ? page.title.toLowerCase() : head;
     if (NOT.test(text) || /\b(residence|chapter house|high school)\b/i.test(page.title)) return null;
-    const kind = KINDS.find(([, re]) => re.test(text));
+    let kind = KINDS.find(([, re]) => re.test(text));
+    // Some concert halls are only described as a theater, so go by the name.
+    if (kind?.[0] === 'theater' && /\b(music|concert|symphony) (hall|center)\b|\bballroom\b/i.test(name))
+      kind = ['music', null, ['live music']];
     if (!kind) return null;
     // Many historic houses are private homes, so keep only the well-documented ones.
     if (/historic (house|home)/.test(text) && size < 8000 && !/museum|mansion|farm|estate|hall/i.test(name))
