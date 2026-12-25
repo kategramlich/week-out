@@ -8,10 +8,41 @@
       content="Pick a town and get five things to do each week: museums, parks, theater, music, landmarks and more. It learns what you like from a thumbs up or down."
     />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="manifest" href="manifest.json" />
     <script>
-      // Home screen icons made from a personal link should reopen that link, not the manifest's start page.
-      if (new URLSearchParams(location.search).has('for')) document.querySelector('[rel=manifest]').remove();
+      // Keeps a personal link (?for=Sam&from=Alex) working after it is added to a home screen.
+      // Phones can open the icon at the plain address, so the last link used is remembered.
+      (() => {
+        const KEY = 'weekout_link',
+          personal = () => new URLSearchParams(location.search).has('for'),
+          asApp = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+        const save = (value, age) => {
+          // iPhones copy cookies, but not other saved data, to a new home screen icon.
+          document.cookie = `${KEY}=${encodeURIComponent(value)}; path=${location.pathname}; max-age=${age}; samesite=lax`;
+          try {
+            value ? localStorage.setItem(KEY, value) : localStorage.removeItem(KEY);
+          } catch {}
+        };
+        const saved = () => {
+          const c = document.cookie.split('; ').find((x) => x.startsWith(KEY + '='));
+          if (c) return decodeURIComponent(c.slice(KEY.length + 1));
+          try {
+            return localStorage.getItem(KEY) || '';
+          } catch {
+            return '';
+          }
+        };
+        if (!personal() && asApp && saved().startsWith('?'))
+          history.replaceState(null, '', saved() + location.hash);
+        if (personal()) save(location.search, 34560000);
+        else {
+          if (!asApp) save('', 0);
+          // Only the general version has a manifest, because a manifest sets its own start page.
+          const m = document.createElement('link');
+          m.rel = 'manifest';
+          m.href = 'manifest.json';
+          document.head.append(m);
+        }
+      })();
     </script>
     <link rel="icon" href="icon.png?v=2" />
     <link rel="apple-touch-icon" href="icon.png?v=2" />

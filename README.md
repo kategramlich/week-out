@@ -115,6 +115,8 @@ Add names to the link to give it to someone with a short note on the home page. 
 https://kategramlich.github.io/week-out/?for=Sam&from=Alex&area=Chicago&color=michigan
 ```
 
+The app remembers a personal link, so an icon added to a home screen keeps the note.
+
 ## Privacy
 
 There are no accounts and no tracking code. Ratings are saved only in your browser. Searching a town sends its name to Open-Meteo and its location to Wikipedia. If you use your own location, it is rounded to about half a mile first. Fonts load from Google Fonts.
