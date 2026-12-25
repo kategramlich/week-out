@@ -2,6 +2,7 @@
   "name": "week-out",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "A weekly outing guide for the Bethesda, MD area that learns from thumbs up and down.",
   "scripts": {
     "start": "python3 -m http.server 8000",

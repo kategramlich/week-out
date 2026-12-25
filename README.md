@@ -121,4 +121,8 @@ There are no accounts and no tracking code. Ratings are saved only in your brows
 
 Event times and prices can change, so check the venue's site before going.
 
+## License
+
+The code is under the [MIT License](LICENSE). Place descriptions come from Wikipedia and are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Town search uses Open-Meteo, with data from GeoNames.
+
 Built with help from [Claude](https://claude.com).
