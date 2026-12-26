@@ -110,3 +110,11 @@ test('puts map-style hours into plain words', () => {
   assert.equal(Places.sayHours('Mo[1] 10:00-12:00 "by appointment"'), '');
   assert.equal(Places.sayHours(undefined), '');
 });
+
+test('a place search keeps only titles that match', () => {
+  assert.ok(Places.named('Longwood Gardens', 'longwood gardens'));
+  assert.ok(Places.named('National Air and Space Museum', 'air space museum'));
+  assert.ok(!Places.named('Hannah Freeman', 'Longwood Gardens'));
+  assert.ok(!Places.named('List of museums in Maryland', 'museums'));
+  assert.ok(!Places.named('Chestertown Armory', 'Easton, MD'));
+});

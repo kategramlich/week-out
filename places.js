@@ -246,12 +246,26 @@ const Places = (() => {
       .join('; ');
     return out.charAt(0).toUpperCase() + out.slice(1);
   }
+  const words = (x) =>
+    x
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f'\u2019.]/g, '')
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w.length > 2 && w !== 'the' && w !== 'and');
+  const named = (title, text) => {
+    const has = words(title),
+      want = words(text.split(',')[0]);
+    return !/^list of/i.test(title) && want.length > 0 && want.every((w) => has.some((h) => h.startsWith(w)));
+  };
   // One place by name, such as "Longwood Gardens", nearest first and within a day's drive.
   async function findSpot(text, here) {
     const j = await json(
       `${WIKI}?action=query&generator=search&gsrsearch=${encodeURIComponent(text)}&gsrlimit=15&prop=description%7Ccoordinates%7Cinfo&colimit=50&format=json&formatversion=2&origin=*`,
     );
+    // Wikipedia also returns people and lists that only mention the name, so the title has to match.
     return (j.query?.pages || [])
+      .filter((p) => named(p.title, text))
       .map((p) => toPlace(p, here, true))
       .filter((p) => p && miles(here.lat, here.lon, p.lat, p.lon) < 250)
       .sort((a, b) => miles(here.lat, here.lon, a.lat, a.lon) - miles(here.lat, here.lon, b.lat, b.lon))
@@ -329,6 +343,19 @@ const Places = (() => {
       .filter((t) => !seen.has(t.label) && seen.add(t.label))
       .slice(0, 5);
   }
-  return { BANDS, miles, toPlace, choose, isGone, sayHours, details, findSpot, narrow, near, findTown };
+  return {
+    BANDS,
+    miles,
+    toPlace,
+    choose,
+    isGone,
+    sayHours,
+    details,
+    findSpot,
+    named,
+    narrow,
+    near,
+    findTown,
+  };
 })();
 if (typeof module !== 'undefined') module.exports = Places;
