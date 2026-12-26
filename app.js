@@ -45,12 +45,29 @@
     'Olney',
     'College Park',
     'Wolf Trap',
+    'Washington, DC',
+    'Northern Virginia',
+    'Baltimore',
+    'Annapolis',
+    'Frederick',
   ];
+  // Farther areas show up on their own when someone searches a town near them.
+  const AT = {
+    Baltimore: [39.29, -76.61],
+    Annapolis: [38.98, -76.49],
+    Frederick: [39.41, -77.41],
+    'Northern Virginia': [38.85, -77.2],
+  };
+  const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+  const MINE = 'Places you added',
+    ADDED = 'weekout:added';
   let S = { fb: {}, prefs: {}, pt: 0, reset: 0 },
     evs = [],
     wk = 0,
     filter = '',
     only = '', // the kind chosen on Picks, or '' for a mix
+    spot = '', // the area chosen on Picks, or '' for everywhere
+    one = null, // days from today when looking at a single day, or null for a week
     shown = 12,
     tab = 'home',
     asking = null,
@@ -77,6 +94,10 @@
         (time(w) ? `, ${time(w)}` : ', see site for time')
       : '';
   const week = () => {
+    if (one !== null) {
+      const d = E.key(E.add(today(), one));
+      return [d, d];
+    }
     const m = E.add(E.monday(today()), wk * 7),
       a = E.key(m),
       b = E.key(E.add(m, 6));
@@ -159,19 +180,42 @@
     'Glenview Mansion': 'Glenview Mansion, 603 Edmonston Dr, Rockville, MD 20851',
     'Rockville Town Square': 'Rockville Town Square, 131 Gibbs St, Rockville, MD 20850',
     'Xfinity Center': 'Xfinity Center, 8500 Paint Branch Dr, College Park, MD 20742',
+    'The National Theatre': 'The National Theatre, 1321 Pennsylvania Ave NW, Washington, DC 20004',
+    'Harman Hall': 'Harman Hall, 610 F St NW, Washington, DC 20004',
+    "Ford's Theatre": "Ford's Theatre, 511 10th St NW, Washington, DC 20004",
+    'Studio Theatre': 'Studio Theatre, 1501 14th St NW, Washington, DC 20005',
+    'Warner Theatre': 'Warner Theatre, 513 13th St NW, Washington, DC 20004',
+    'Keegan Theatre': 'Keegan Theatre, 1742 Church St NW, Washington, DC 20036',
+    'Arena Stage': 'Arena Stage, 1101 6th St SW, Washington, DC 20024',
+    'Capital One Arena': 'Capital One Arena, 601 F St NW, Washington, DC 20004',
+    'Blues Alley': 'Blues Alley, 1073 Wisconsin Ave NW, Washington, DC 20007',
+    '9:30 Club': '9:30 Club, 815 V St NW, Washington, DC 20001',
+    'Lincoln Theatre': 'Lincoln Theatre, 1215 U St NW, Washington, DC 20009',
+    'The Anthem': 'The Anthem, 901 Wharf St SW, Washington, DC 20024',
+    'Signature Theatre': 'Signature Theatre, 4200 Campbell Ave, Arlington, VA 22206',
+    'Capital One Hall': 'Capital One Hall, 7750 Capital One Tower Rd, Tysons, VA 22102',
+    'Center for the Arts at George Mason University':
+      'Center for the Arts, 4400 University Dr, Fairfax, VA 22030',
+    'The Birchmere': 'The Birchmere, 3701 Mount Vernon Ave, Alexandria, VA 22305',
+    'Hippodrome Theatre': 'Hippodrome Theatre, 12 N Eutaw St, Baltimore, MD 21201',
+    'The Lyric Baltimore': 'The Lyric Baltimore, 140 W Mount Royal Ave, Baltimore, MD 21201',
+    'Rams Head On Stage': 'Rams Head On Stage, 33 West St, Annapolis, MD 21401',
+    'Weinberg Center for the Arts': 'Weinberg Center for the Arts, 20 W Patrick St, Frederick, MD 21701',
     'Pike & Rose': 'Pike & Rose, 11580 Old Georgetown Rd, North Bethesda, MD 20852',
   };
   const TOWN = {
     'Downtown Bethesda': 'Bethesda, MD',
     'Pike & Rose': 'North Bethesda, MD',
     'Wolf Trap': 'Vienna, VA',
+    'Washington, DC': 'Washington, DC',
+    'Northern Virginia': 'VA',
   };
   const dir = (e) =>
-    e.place
+    e.place && !e.custom
       ? `<a href="https://www.google.com/maps/dir/?api=1&destination=${e.lat},${e.lon}">Directions</a>`
       : /see listing|tba/i.test(e.venue)
         ? ''
-        : `<a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(PLACE[e.venue] || e.venue + ', ' + (TOWN[e.area] || e.area + ', MD'))}">Directions</a>`;
+        : `<a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(e.custom ? e.title : PLACE[e.venue] || e.venue + ', ' + (TOWN[e.area] || e.area + ', MD'))}">Directions</a>`;
   const buy = (e) => {
     const site = e.place && DETAILS[e.id]?.site;
     if (site) return `<a class="btn" href="${link(site)}">Official site</a>`;
@@ -186,7 +230,7 @@
   } catch {}
   function info(e) {
     const d = (e.place && DETAILS[e.id]) || {},
-      waiting = e.place && !d.t,
+      waiting = e.place && !e.custom && !d.t,
       fact = (k, v) => (v ? `<dt>${k}</dt><dd>${v}</dd>` : ''),
       coming = (e.dates || []).filter((x) => x.slice(0, 10) >= tk()),
       when = coming.length
@@ -198,11 +242,13 @@
       hours = esc(e.hours || d.hours || ''),
       where = e.place ? '' : esc(PLACE[e.venue] || e.venue || '');
     return `${d.photo ? `<img src="${link(d.photo)}" alt="${esc(e.title)}" loading="lazy">` : ''}<p>${esc(d.about || e.about || e.blurb)}</p><dl>${
-      e.place
-        ? fact('Hours', waiting ? 'Looking them up' : hours || 'Not listed. Check the site or call first.')
-        : fact('When', [when, hours].filter(Boolean).join('<br>') || 'See the ticket page for times.')
+      e.custom
+        ? ''
+        : e.place
+          ? fact('Hours', waiting ? 'Looking them up' : hours || 'Not listed. Check the site or call first.')
+          : fact('When', [when, hours].filter(Boolean).join('<br>') || 'See the ticket page for times.')
     }${fact('Cost', esc(e.cost || d.cost || (e.price != null ? `From $${e.price}` : '')) || (e.place ? '' : e.buy ? 'Not listed. See the ticket page.' : ''))}${fact('Where', where)}${fact('Phone', esc(d.phone || ''))}${fact('Tips', esc(e.tips || ''))}</dl>${
-      e.place && !waiting
+      e.place && !e.custom && !waiting
         ? `<p class="src">${d.photo ? 'Text and photo' : 'Text'}: <a href="${link(e.url)}">Wikipedia</a>.${d.hours || d.phone ? ' Hours and phone: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, and may be out of date.' : ''}</p>`
         : ''
     }`;
@@ -213,7 +259,7 @@
   const looking = new Set();
   async function lookUp(id) {
     const e = evs.find((x) => x.id === id) || S.fb[id]?.s?.e;
-    if (!e?.place || looking.has(id) || Date.now() - (DETAILS[id]?.t || 0) < 14 * 864e5) return;
+    if (!e?.place || e.custom || looking.has(id) || Date.now() - (DETAILS[id]?.t || 0) < 14 * 864e5) return;
     looking.add(id);
     let d;
     try {
@@ -247,7 +293,7 @@
   let past = [],
     ahead = [],
     moving = false;
-  const now = () => ({ S: { ...S, fb: { ...S.fb } }, tab, wk, filter, only });
+  const now = () => ({ S: { ...S, fb: { ...S.fb } }, tab, wk, filter, only, spot, one });
   const bar = () => {
     $('back').disabled = !past.length;
     $('fwd').disabled = !ahead.length;
@@ -277,6 +323,8 @@
     wk = v.wk;
     filter = v.filter;
     only = v.only;
+    spot = v.spot;
+    one = v.one;
     asking = null;
     if (answers || prefs) persist();
     bar();
@@ -372,6 +420,18 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       body: `${e ? `<div data-info="${esc(id)}">${info(e)}${links(e)}</div>` : ''}<div class="lk">${cal(s, id)}</div><div class="row">${s.when ? '' : `<button data-r="loved" data-id="${esc(id)}">Went, loved it</button><button data-r="bad" data-id="${esc(id)}">Went, didn't like it</button>`}<button data-r="" data-id="${esc(id)}">Remove</button></div>`,
     });
   };
+  // Areas with something in them, in a fixed order, then any the person added.
+  const areas = () => {
+    const has = new Set(evs.map((e) => e.area)),
+      known = [...AREAS, ...Places.BANDS];
+    return [...known.filter((x) => has.has(x)), ...[...has].filter((x) => !known.includes(x)).sort()];
+  };
+  const options = (list, on) =>
+    ['', ...list]
+      .map(
+        (x) => `<option value="${esc(x)}"${x === on ? ' selected' : ''}>${esc(x || 'Everywhere')}</option>`,
+      )
+      .join('');
   function draw() {
     const n = today();
     E.now =
@@ -379,12 +439,16 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     const [a, b] = week(),
       h = n.getHours();
     $('greet').textContent =
-      `Good ${h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening'}! Here's ${eventsOnly ? "what's on" : 'what to do'} around ${here.name}.`;
+      `Good ${h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening'}! Here's ${eventsOnly ? "what's on" : 'what to do'} around ${eventsOnly ? 'Bethesda, DC and nearby' : here.name}.`;
     $('where-now').textContent = here.label;
     $('wkname').textContent = wk === 0 ? 'This week' : wk === 1 ? 'Next week' : 'Week of';
-    $('wkdates').textContent = range(a, b);
-    $('prev').disabled = wk === 0;
-    $('next').disabled = wk >= 8;
+    $('wkdates').textContent =
+      one === null ? range(a, b) : fmt(E.day(a), { weekday: 'short', month: 'short', day: 'numeric' });
+    if (one !== null) $('wkname').textContent = one === 0 ? 'Today' : one === 1 ? 'Tomorrow' : 'One day';
+    $('prev').disabled = !(one ?? wk);
+    $('next').disabled = one === null ? wk >= 8 : one >= 60;
+    $('prev').setAttribute('aria-label', one === null ? 'Previous week' : 'Previous day');
+    $('next').setAttribute('aria-label', one === null ? 'Next week' : 'Next day');
     const isNew = !S.pt && !Object.values(S.fb).some((f) => f.v);
     $('hello').hidden = !isNew;
     const rated = Object.entries(S.fb).filter(([, f]) => f.v === 'yes' && f.s);
@@ -417,44 +481,68 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       );
     tastes();
     if (!loaded) return;
-    if (only && !kinds().some(([c]) => c === only)) only = '';
-    const P = only ? E.list(evs, S, a, b, only) : E.picks(evs, S, a, b),
-      m = E.monday(n),
-      W = wk === 0 && !only ? P : E.picks(evs, S, tk(), E.key(E.add(m, 6))),
+    const spots = areas();
+    if (spot && !spots.includes(spot)) spot = '';
+    const mine = added.topics
+        .filter((x) => !spot || match(evs, x.name).some((e) => e.area === spot))
+        .map((x) => ['t:' + x.name, cap(x.name)]),
+      topics = [
+        ...mine,
+        ...kinds().filter(([c]) => !spot || evs.some((e) => e.area === spot && cc(e.cat) === c)),
+      ];
+    if (only && !topics.some(([c]) => c === only)) only = '';
+    const listing = only || spot,
+      own = only.startsWith('t:') && only.slice(2),
+      pool = own ? match(evs, own) : evs,
+      cat = own ? '' : only,
+      // Lean toward topics and places that were added on purpose.
+      boost = new Set([...added.spots, ...added.topics.flatMap((x) => match(evs, x.name))].map((x) => x.id)),
+      St = { ...S, boost };
+    let P = listing ? E.list(pool, S, a, b, cat, spot) : E.picks(evs, St, a, b, one === null ? 5 : 10);
+    // Never a dead end: when nothing fits, show what is coming up next.
+    const later = !P.length;
+    if (later)
+      P = E.list(pool, S, E.key(E.add(E.day(b), 1)), '9999', cat, spot)
+        .filter((p) => !p.e.place)
+        .slice(0, 6);
+    const m = E.monday(n),
+      W = wk === 0 && one === null && !listing && !later ? P : E.picks(evs, St, tk(), E.key(E.add(m, 6))),
       end = E.key(E.add(m, 6));
     $('mq1').textContent = range(tk(), end);
     $('mq2').textContent = W.length
       ? `${W.length} pick${W.length > 1 ? 's' : ''} for you`
       : 'Look at next week';
-    $('wkcount').textContent = only
-      ? `${CATS[only]}: ${P.length}`
-      : P.length
-        ? `${P.length} pick${P.length > 1 ? 's' : ''} for you`
-        : 'No picks left this week';
-    // Say so when nothing fits a favorite, rather than quietly filling in with other things.
-    const loved = kinds().filter(([c]) => (S.prefs?.cats || {})[c] === 'love');
-    $('few').hidden =
-      only || !loved.length || !P.length || P.some((p) => loved.some(([c]) => c === cc(p.e.cat)));
+    const what = [only && (own ? cap(own) : CATS[only]), spot].filter(Boolean).join(' in ');
+    $('wkcount').textContent = !P.length
+      ? 'No picks left'
+      : later
+        ? 'Coming up next'
+        : listing
+          ? `${what}: ${P.length}`
+          : `${P.length} pick${P.length > 1 ? 's' : ''} for you`;
+    $('few').hidden = !later || !P.length;
     $('few').textContent =
-      `Nothing is listed for ${loved.map(([, n]) => n.toLowerCase()).join(' or ')} this week, so these are other ideas.`;
-    $('kind').innerHTML = [['', 'Mix'], ...kinds()]
+      `${listing ? `No ${[only ? own || CATS[only].toLowerCase() : 'events', spot].filter(Boolean).join(' in ')}` : 'Nothing left'} ${one === null ? 'this week' : 'that day'}. Here is what's coming up next.`;
+    $('byday').setAttribute('aria-pressed', one !== null);
+    $('spot').innerHTML = options(spots, spot);
+    $('kind').innerHTML = [['', 'Mix'], ...topics]
       .map(([k, t]) => `<button data-k="${k}" aria-pressed="${only === k}">${t}</button>`)
       .join('');
-    $('picks-tip').textContent = only
-      ? 'Everything of this kind for the week. Tap Mix for a variety.'
-      : 'A mix for the week. Tap a kind above to see everything there is.';
+    $('picks-tip').textContent = listing
+      ? 'Everything that matches. Tap Mix or choose Everywhere to see more.'
+      : one === null
+        ? 'A mix for the week. Choose a topic, an area or just today to narrow it down.'
+        : 'A mix of what you can do that day.';
     $('picks-list').innerHTML =
       days(
         P.map((p) => [p.when?.slice(0, 10) || (p.e.run[0] > a ? p.e.run[0] : ''), item(p, 'p')]).sort(
           (x, y) => ((x[0] || '9') < (y[0] || '9') ? -1 : (x[0] || '9') > (y[0] || '9') ? 1 : 0),
         ),
-        'Any day this week',
+        one === null ? 'Any day this week' : 'Open that day',
       ) ||
       empty(
-        only ? `No ${CATS[only].toLowerCase()} listed` : 'Nothing left that fits',
-        only
-          ? 'Try the next week with the arrow above, or tap Mix.'
-          : 'Try the next week with the arrow above, or allow more in your tastes.',
+        'Nothing left that fits',
+        'Try the next week with the arrow above, or allow more in your tastes.',
         'tastes',
         'Open my tastes',
       );
@@ -494,6 +582,11 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     theater: 'theatre play plays show shows stage broadway',
     movies: 'movie film films cinema theater theatre',
     sports: 'sport game games ball',
+    'Washington, DC': 'dc washington district of columbia downtown georgetown wharf',
+    'Northern Virginia': 'va virginia nova arlington alexandria fairfax tysons mclean',
+    Baltimore: 'maryland md',
+    Annapolis: 'maryland md',
+    Frederick: 'maryland md',
     music: 'concert concerts band show shows live',
     local: 'activity activities things to do shops shopping market',
     museums: 'museum gallery art history science',
@@ -549,11 +642,14 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     if (!loaded) return;
     const q = $('q').value.trim(),
       w = $('when').value,
+      near = areas().includes($('inarea').value) ? $('inarea').value : '',
       n = today(),
       m = E.monday(n);
     let from = tk(),
       to = '9999';
-    if (w === 'wkend') {
+    $('inarea').innerHTML = options(areas(), near);
+    if (w === 'day') to = from;
+    else if (w === 'wkend') {
       const f = E.key(E.add(m, 4));
       from = f > from ? f : from;
       to = E.key(E.add(m, 6));
@@ -561,7 +657,9 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     const A = match(
       evs.filter(
         (e) =>
-          (!filter || cc(e.cat) === filter) && (q || (S.fb[e.id]?.v !== 'no' && S.fb[e.id]?.v !== 'bad')),
+          (!filter || cc(e.cat) === filter) &&
+          (!near || e.area === near) &&
+          (q || (S.fb[e.id]?.v !== 'no' && S.fb[e.id]?.v !== 'bad')),
       ),
       q,
     )
@@ -636,8 +734,7 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       .join('');
     $('max').value = pr.max || '';
     $('early').setAttribute('aria-pressed', !!pr.early);
-    $('areas').innerHTML = [...AREAS, ...Places.BANDS]
-      .filter((x) => evs.some((e) => e.area === x))
+    $('areas').innerHTML = areas()
       .map(
         (x) =>
           `<button data-area="${esc(x)}" aria-pressed="${!(pr.off || []).includes(x)}">${esc(x)}</button>`,
@@ -700,6 +797,7 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       shown = 12;
       $('q').value = '';
       $('when').value = '';
+      $('inarea').value = '';
       draw();
       location.hash = 'browse';
       route();
@@ -757,13 +855,26 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
   };
   $('prev').onclick = () => {
     mark();
-    wk--;
+    one === null ? wk-- : one--;
     asking = null;
     draw();
   };
   $('next').onclick = () => {
     mark();
-    wk++;
+    one === null ? wk++ : one++;
+    asking = null;
+    draw();
+  };
+  $('byday').onclick = () => {
+    mark();
+    one = one === null ? 0 : null;
+    if (one === null) wk = 0;
+    asking = null;
+    draw();
+  };
+  $('spot').onchange = () => {
+    mark();
+    spot = $('spot').value;
     asking = null;
     draw();
   };
@@ -782,7 +893,7 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       draw();
     } else browse();
   };
-  $('when').onchange = () => {
+  $('when').onchange = $('inarea').onchange = () => {
     shown = 12;
     browse();
   };
@@ -895,7 +1006,10 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
 
   // Events come from this site; places come from Places. Either one can fail without losing the other.
   async function getEvents() {
-    if (!eventsOnly && Places.miles(here.lat, here.lon, HOME.lat, HOME.lon) > 12) {
+    const from = (at) => Places.miles(here.lat, here.lon, at[0], at[1]),
+      all = eventsOnly || from([HOME.lat, HOME.lon]) < 12,
+      some = Object.keys(AT).filter((x) => from(AT[x]) < 15);
+    if (!all && !some.length) {
       checked = '';
       return [];
     }
@@ -903,29 +1017,63 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const j = await r.json();
     checked = j.checked;
-    return (j.events || []).filter((e) => e && e.id && Array.isArray(e.tags) && (e.run || e.dates?.length));
+    return (j.events || []).filter(
+      (e) =>
+        e && e.id && Array.isArray(e.tags) && (e.run || e.dates?.length) && (all || some.includes(e.area)),
+    );
   }
-  async function getPlaces(fresh) {
-    if (eventsOnly) return [];
-    const key = `${here.lat.toFixed(2)},${here.lon.toFixed(2)}`;
+  // Places near one town, remembered on this device for two weeks.
+  async function around(town, fresh) {
+    const key = `${town.lat.toFixed(2)},${town.lon.toFixed(2)}`;
+    let kept = {};
     try {
       const c = JSON.parse(localStorage.getItem(FOUND));
-      if (!fresh && c?.v === 3 && c.key === key && Date.now() - c.t < 14 * 864e5) return c.list;
+      if (c?.v === 4) kept = c.sets;
+      if (!fresh && kept[key] && Date.now() - kept[key].t < 14 * 864e5) return kept[key].list;
     } catch {}
-    const list = await Places.near(here);
+    const list = await Places.near(town);
     try {
-      localStorage.setItem(FOUND, JSON.stringify({ v: 3, key, t: Date.now(), list }));
+      // Read again, since another town may have been saved in the meantime.
+      const c = JSON.parse(localStorage.getItem(FOUND));
+      if (c?.v === 4) kept = c.sets;
+      kept[key] = { t: Date.now(), list };
+      const sets = Object.fromEntries(
+        Object.entries(kept)
+          .sort((a, b) => b[1].t - a[1].t)
+          .slice(0, 8),
+      );
+      localStorage.setItem(FOUND, JSON.stringify({ v: 4, sets }));
     } catch {}
     return list;
   }
+  // Towns and single places the person added on top of the usual area.
+  let added = { towns: [], spots: [], topics: [] };
+  try {
+    const a = JSON.parse(localStorage.getItem(ADDED));
+    if (Array.isArray(a?.towns) && Array.isArray(a?.spots)) added = { topics: [], ...a };
+  } catch {}
+  const townPlaces = async (t, fresh) =>
+    (await around(t, fresh)).map((p) => ({
+      ...p,
+      area: t.label,
+      near: t.name,
+      venue: p.venue === 'Right in town' ? `In ${t.name}` : p.venue.replace('away', `from ${t.name}`),
+    }));
   let turn = 0;
   async function load(fresh) {
     const mine = ++turn,
-      jobs = [getEvents(), getPlaces(fresh)],
-      parts = [[], []];
+      jobs = [
+        getEvents(),
+        eventsOnly ? [] : around(here, fresh),
+        added.spots,
+        ...added.towns.map((t) => townPlaces(t, fresh)),
+      ].map((x) => Promise.resolve(x)),
+      parts = jobs.map(() => []);
     const show = () => {
       if (mine !== turn) return;
-      evs = parts.flat();
+      // A place can come from two towns, so keep the first.
+      const ids = new Set();
+      evs = parts.flat().filter((e) => !ids.has(e.id) && ids.add(e.id));
       loaded = true;
       document.querySelectorAll('.checked').forEach((x) => {
         x.textContent = checked
@@ -991,7 +1139,8 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     } catch {}
     $('towns').innerHTML = '';
     $('town').value = '';
-    filter = only = '';
+    filter = only = spot = '';
+    one = null;
     wk = 0;
     past = [];
     ahead = [];
@@ -1028,6 +1177,141 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       say('The town search did not answer. Try again in a minute.');
     }
   }
+  // Adding a town, one place or a topic. "Just look" keeps it only until the app is closed.
+  function saveAdded() {
+    const keep = (list) => list.filter((x) => !x.brief);
+    try {
+      localStorage.setItem(
+        ADDED,
+        JSON.stringify({ towns: keep(added.towns), spots: keep(added.spots), topics: keep(added.topics) }),
+      );
+    } catch {}
+    $('found-add').innerHTML = '';
+    $('addtext').value = '';
+    drawAdded();
+  }
+  const KINDS = {
+    towns: (x) => x.label,
+    spots: (x) => x.title,
+    topics: (x) => cap(x.name),
+  };
+  function drawAdded() {
+    const all = Object.keys(KINDS).flatMap((k) => added[k].map((x) => [k, x]));
+    $('added').hidden = !all.length;
+    $('added').innerHTML = '<p><b>Added</b></p>';
+    for (const [k, x] of all) {
+      const name = KINDS[k](x),
+        row = document.createElement('div');
+      row.className = 'addrow';
+      row.innerHTML = `<span>${esc(name)}${x.brief ? '<small>Just for now</small>' : ''}</span>${x.brief ? '<button>Keep</button>' : ''}<button aria-label="Remove ${esc(name)}">Remove</button>`;
+      if (x.brief)
+        row.children[1].onclick = () => {
+          delete x.brief;
+          saveAdded();
+          toast(`${name} added`, null);
+        };
+      row.lastChild.onclick = () => {
+        added[k] = added[k].filter((y) => y !== x);
+        saveAdded();
+        toast(`${name} removed`, null);
+        k === 'topics' ? draw() : load();
+      };
+      $('added').append(row);
+    }
+  }
+  async function add(k, x, brief) {
+    const same = added[k].find((y) => KINDS[k](y) === KINDS[k](x));
+    if (same && !brief) delete same.brief;
+    if (!same) added[k].push(brief ? { ...x, brief: true } : x);
+    saveAdded();
+    const name = KINDS[k](x);
+    toast(k === 'towns' ? `Loading ${name}` : brief ? `Showing ${name} for now` : `${name} added`, null);
+    if (k !== 'topics') await load();
+    if (brief) {
+      // Go straight to it, for the week.
+      mark();
+      moving = true;
+      only = k === 'topics' ? 't:' + x.name : '';
+      spot = k === 'topics' ? '' : k === 'towns' ? x.label : MINE;
+      one = null;
+      wk = 0;
+      location.hash = 'picks';
+      route();
+    } else draw();
+    if (k === 'towns')
+      toast(
+        evs.some((e) => e.area === name)
+          ? brief
+            ? `Showing ${name} for now`
+            : `${name} added`
+          : `Nothing loaded for ${name}. Tap Reload to try again.`,
+        null,
+      );
+  }
+  async function findToAdd(text) {
+    const box = $('found-add'),
+      say = (t) => (box.innerHTML = `<p class="soft">${esc(t)}</p>`);
+    if (!text) return say('Type a town, a place or a topic first.');
+    say('Searching');
+    const [towns, spots] = (
+      await Promise.allSettled([Places.findTown(text), Places.findSpot(text, here)])
+    ).map((x) => x.value || []);
+    box.innerHTML = '';
+    const group = (title, k, list) => {
+      if (!list.length) return;
+      box.insertAdjacentHTML('beforeend', `<p><b>${title}</b></p>`);
+      for (const [label, note, x] of list) {
+        const row = document.createElement('div');
+        row.className = 'addrow';
+        row.innerHTML = `<span>${esc(label)}<small>${esc(note)}</small></span><button aria-label="Just look at ${esc(label)}">Just look</button><button class="go" aria-label="Add ${esc(label)}">Add</button>`;
+        row.children[1].onclick = () => add(k, x, true);
+        row.lastChild.onclick = () => add(k, x, false);
+        box.append(row);
+      }
+    };
+    const n = match(evs, text).length,
+      name = text.toLowerCase();
+    group('Topic', 'topics', n ? [[cap(name), `${n} thing${n === 1 ? '' : 's'} to do`, { name }]] : []);
+    group(
+      'Whole town',
+      'towns',
+      towns.slice(0, 4).map((t) => [t.label, 'Museums, parks, theaters and more', t]),
+    );
+    group(
+      'One place',
+      'spots',
+      spots.map((p) => [p.title, p.venue, { ...p, area: MINE }]),
+    );
+    // For anything too small to be found, such as a favorite cafe.
+    group('Not there?', 'spots', [
+      [
+        text,
+        'Save it by name',
+        {
+          id: 'c' + name.replace(/[^a-z0-9]+/g, '-'),
+          place: true,
+          custom: true,
+          title: text,
+          cat: 'local',
+          tags: ['your places'],
+          area: MINE,
+          venue: 'Added by you',
+          blurb: 'A place you added.',
+          price: null,
+          run: ['2000-01-01', '9999-12-31'],
+          fame: 0.5,
+          url: '',
+          buy: 'https://www.google.com/search?q=' + encodeURIComponent(text + ' hours'),
+          buyLabel: 'Look it up',
+        },
+      ],
+    ]);
+  }
+  $('addform').onsubmit = (ev) => {
+    ev.preventDefault();
+    findToAdd($('addtext').value.trim().slice(0, 60));
+  };
+  drawAdded();
   $('where').hidden = $('sources').hidden = eventsOnly;
   $('whereform').onsubmit = (ev) => {
     ev.preventDefault();

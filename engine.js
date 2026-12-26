@@ -17,7 +17,19 @@ const Engine = (() => {
   }
   // Dates of an event between two day keys, from now on.
   function occurs(e, from, to) {
-    if (e.run) return e.run[0] <= to && e.run[1] >= from ? [null] : [];
+    if (e.run) {
+      const a = e.run[0] > from ? e.run[0] : from,
+        b = e.run[1] < to ? e.run[1] : to;
+      if (a > b) return [];
+      if (!e.closed) return [null];
+      // Shows that skip some weekdays, such as Mondays, need at least one open day in the range.
+      for (let i = 0; i < 7; i++) {
+        const d = add(day(a), i);
+        if (key(d) > b) break;
+        if (!e.closed.includes(d.getDay())) return [null];
+      }
+      return [];
+    }
     // Leave out showings that have already started today.
     return (e.dates || []).filter(
       (x) => x.slice(0, 10) >= from && x.slice(0, 10) <= to && !(x.length > 10 && api.now && x < api.now),
@@ -83,6 +95,8 @@ const Engine = (() => {
     }
     return w;
   }
+  // Longer drives start slightly behind, until someone shows they like going there.
+  const DRIVE = { Baltimore: 0.5, Annapolis: 0.5, Frederick: 0.4, 'Northern Virginia': 0.1 };
   const soft = (x, m) => m * Math.tanh((x || 0) / m);
 
   function score(e, when, state, w) {
@@ -93,6 +107,8 @@ const Engine = (() => {
     s += e.tags.reduce((t, x) => t + soft(w.tag[x], 2.5), 0) / Math.sqrt(e.tags.length || 1);
     if (e.price >= 40) s -= soft(w.cost, 2);
     if (!e.run) s += 0.4;
+    s -= DRIVE[e.area] || 0;
+    if (state.boost?.has(e.id)) s += 1.2;
     if (e.venue === 'AMC Montgomery 16') s += 0.3; // the closest big theater, so a small head start
     return s;
   }
@@ -173,12 +189,15 @@ const Engine = (() => {
     }
     return out.sort((a, b) => ((a.when || '9') < (b.when || '9') ? -1 : 1));
   }
-  // Everything of one kind in the chosen days, soonest first. Saved events stay in, turned-down ones don't.
+  // Everything of one kind, in one area, or both, in the chosen days, soonest first. Saved events stay in, turned-down ones don't.
   // Asking for a kind by name beats having it set to "Skip".
-  function list(events, state, from, to, cat) {
-    const ask = { ...state, prefs: { ...state.prefs, cats: {} } };
+  function list(events, state, from, to, cat, area) {
+    const ask = { ...state, prefs: { ...state.prefs } };
+    if (cat) ask.prefs.cats = {};
+    if (area) ask.prefs.off = [];
     return events
-      .filter((e) => e.cat === cat && [undefined, null, 'yes'].includes((state.fb || {})[e.id]?.v))
+      .filter((e) => (!cat || e.cat === cat) && (!area || e.area === area))
+      .filter((e) => [undefined, null, 'yes'].includes((state.fb || {})[e.id]?.v))
       .map((e) => {
         const o = occurs(e, from, to).filter((x) => allowed(e, x, ask));
         return { e, when: o[0] || null, others: o.length - 1 };

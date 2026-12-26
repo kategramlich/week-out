@@ -1,6 +1,6 @@
 # Week Out
 
-A web app that picks five things to do near you each week and learns from what you like. Search any town to get museums, parks, landmarks, theaters, music venues and more. Around Bethesda, MD, it also lists dated events such as concerts, plays and college basketball.
+A web app that picks five things to do near you each week and learns from what you like. Search any town to get museums, parks, landmarks, theaters, music venues and more. Around Bethesda, MD, it also lists dated events such as concerts, plays and college basketball, reaching to Washington, DC, Northern Virginia, Baltimore, Annapolis and Frederick.
 
 **Live site:** https://kategramlich.github.io/week-out/
 
@@ -13,9 +13,10 @@ A web app that picks five things to do near you each week and learns from what y
 ## What it does
 
 - **Any town:** it asks where you want to go out first. Search by city or zip code, or use your location.
-- **Picks:** five ideas a week, grouped by day, with links to tickets and directions
+- **Picks:** five ideas a week, grouped by day, with links to tickets and directions. Filter by topic or area, or switch to a single day
 - **My list:** everything you said yes to, with a calendar link for events that have a set time
 - **Browse:** search and filters. Nicknames like "umd" and "les mis" work, and so do some small typos.
+- **Add or explore:** search a town, a place or a topic such as jazz, then keep it or just look for now
 - **Tastes:** favorite kinds of events, price limit, places to include and late shows
 - **Back and Redo:** undo or repeat any tap, including ratings and settings
 - **Works like an app:** can be added to a phone's home screen, in maize and blue, pink and red, or periwinkle
@@ -28,7 +29,7 @@ A web app that picks five things to do near you each week and learns from what y
 | [Open-Meteo](https://open-meteo.com/en/docs/geocoding-api) | Turning a town name or zip code into a location |
 | [Wikidata](https://www.wikidata.org/wiki/Wikidata:Data_access) | A place's official website, looked up when you open it |
 | [OpenStreetMap](https://nominatim.org/release-docs/latest/api/Search/) | A place's hours and phone, looked up when you open it |
-| `events.json` | Dated events around Bethesda and Washington, DC |
+| `events.json` | Dated events around Bethesda, DC, Northern Virginia, Baltimore, Annapolis and Frederick |
 
 Wikipedia lists everything with a location, including schools, train stations and towns. `places.js` reads each short description to keep only places you would visit, sort them by kind and drop ones that have closed. For example, "Art museum in Ohio" is kept and "Former movie theater" is not. It also reads the first sentence of each article, since "was an arena" usually means it is gone.
 
@@ -112,6 +113,7 @@ Add an entry to `events.json`, then run `npm run check`.
 - `cat` is `theater`, `movies`, `sports`, `music` or `local`.
 - Use `"run": ["2027-01-10", "2027-02-01"]` in place of `dates` for something open many days.
 - `price` can be `null`. `buy`, `hours`, `cost` and `tips` can be left out. `about` is required.
+- A `run` can have `closed`, a list of weekdays with no shows, from 0 for Sunday to 6 for Saturday.
 
 ## Personal links
 

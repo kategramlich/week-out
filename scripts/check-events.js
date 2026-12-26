@@ -12,6 +12,11 @@ const AREAS = [
   'Olney',
   'College Park',
   'Wolf Trap',
+  'Washington, DC',
+  'Northern Virginia',
+  'Baltimore',
+  'Annapolis',
+  'Frederick',
 ];
 const DATE = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/;
 
@@ -40,6 +45,8 @@ function check(data) {
     if (!e.about) bad('missing about');
     for (const k of ['about', 'hours', 'cost', 'tips'])
       if (k in e && (typeof e[k] !== 'string' || !e[k])) bad(`${k} must be text`);
+    if ('closed' in e && !(e.run && Array.isArray(e.closed) && e.closed.every((x) => x >= 0 && x <= 6)))
+      bad('closed needs a run and a list of weekdays, 0 for Sunday to 6 for Saturday');
     if (e.run) {
       if (e.run.length !== 2 || !e.run.every(realDate) || e.run[0] > e.run[1]) bad('run needs [start, end]');
     } else if (!e.dates?.length || !e.dates.every(realDate)) bad('needs valid dates or a run');

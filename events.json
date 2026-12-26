@@ -23,7 +23,11 @@
 "about": "Jean Valjean, a freed convict, builds a new life and raises the orphan Cosette while Inspector Javert hunts him. It ends with the 1832 uprising in Paris. Based on Victor Hugo's novel.",
 "hours": "From Jan 6: Wed to Sat at 7:30 pm, plus 1:30 pm on Wed, Sat and Sun. Before then: 1 pm and 7 pm on show days.",
 "cost": "$55 to $140, fees included",
-"tips": "Shows through Jan 3 are nearly sold out. The theater suggests it as PG-13, with violence and simulated gunfire."
+"tips": "Shows through Jan 3 are nearly sold out. The theater suggests it as PG-13, with violence and simulated gunfire.",
+"closed": [
+1,
+2
+]
 },
 {
 "id": "carol26",
@@ -1930,6 +1934,1620 @@
 ],
 "about": "The 16-screen theater at Montgomery Mall. January releases include Children of Blood and Bone on Jan 15.",
 "hours": "Showtimes change daily."
+},
+{
+"id": "hamilton",
+"title": "Hamilton",
+"cat": "theater",
+"area": "Washington, DC",
+"venue": "The National Theatre",
+"url": "https://www.broadwayatthenational.com/show/hamilton/",
+"tags": [
+"musical",
+"big production",
+"history"
+],
+"blurb": "The hit musical about founding father Alexander Hamilton.",
+"price": null,
+"run": [
+"2026-12-16",
+"2027-02-07"
+],
+"buy": "https://hamiltonmusical.com/us-tour/tickets/",
+"about": "Alexander Hamilton rises from a poor orphan to a founding father, told through hip-hop, jazz and R&B. Lin-Manuel Miranda's musical won 11 Tony Awards.",
+"hours": "Evening shows are mostly at 7 pm, with 1 pm matinees on some days.",
+"tips": "Forty $10 seats for every show are given out by online lottery. Suggested for ages 10 and up."
+},
+{
+"id": "midsummer",
+"title": "A Midsummer Night's Dream",
+"cat": "theater",
+"area": "Washington, DC",
+"venue": "Harman Hall",
+"url": "https://www.shakespearetheatre.org/events/a-midsummer-nights-dream-26-27",
+"tags": [
+"play",
+"classic",
+"big production"
+],
+"blurb": "Shakespeare's fairy comedy, with puppets from Jim Henson's Creature Shop.",
+"price": null,
+"run": [
+"2026-12-04",
+"2027-01-17"
+],
+"buy": "https://www.shakespearetheatre.org/events/a-midsummer-nights-dream-26-27",
+"about": "Four young lovers run into the woods and get caught up in a fight between fairies. Simon Godwin directs, with puppets by Jim Henson's Creature Shop.",
+"closed": [
+1
+]
+},
+{
+"id": "dc-carol",
+"title": "A Christmas Carol",
+"cat": "theater",
+"area": "Washington, DC",
+"venue": "Ford's Theatre",
+"url": "https://fords.org/",
+"tags": [
+"play",
+"holiday",
+"family"
+],
+"blurb": "The yearly holiday show at the theater where Lincoln was shot.",
+"price": null,
+"run": [
+"2026-11-20",
+"2026-12-31"
+],
+"buy": "https://fords.org/",
+"about": "Scrooge meets three spirits on Christmas Eve and changes his ways. Ford's Theatre puts it on every winter."
+},
+{
+"id": "firstlook",
+"title": "A First Look: new plays",
+"cat": "theater",
+"area": "Washington, DC",
+"venue": "Ford's Theatre",
+"url": "https://fords.org/performance/the-fords-theatre-legacy-commissions-a-first-look-2027/",
+"tags": [
+"play",
+"new work",
+"history"
+],
+"blurb": "Two days of new plays that are still being written.",
+"price": null,
+"dates": [
+"2027-01-08",
+"2027-01-09"
+],
+"buy": "https://my.fords.org/overview/14940",
+"about": "See new plays before they are finished. Several tell the stories of lesser-known people who fought for civil rights."
+},
+{
+"id": "primafacie",
+"title": "Prima Facie",
+"cat": "theater",
+"area": "Washington, DC",
+"venue": "Arena Stage",
+"url": "https://www.arenastage.org/",
+"tags": [
+"play",
+"drama"
+],
+"blurb": "A one-woman play about a lawyer whose beliefs are put to the test.",
+"price": null,
+"run": [
+"2027-01-08",
+"2027-03-07"
+],
+"buy": "https://www.arenastage.org/",
+"about": "A star defense lawyer trusts the legal system completely until she needs it herself. One actor plays the whole story.",
+"closed": [
+1
+],
+"tips": "The story deals with sexual assault."
+},
+{
+"id": "wehadaworld",
+"title": "We Had a World",
+"cat": "theater",
+"area": "Washington, DC",
+"venue": "Studio Theatre",
+"url": "https://www.studiotheatre.org/plays/play-detail/2026-2027/we-had-a-world",
+"tags": [
+"play",
+"drama"
+],
+"blurb": "Joshua Harmon looks back at his mother and grandmother.",
+"price": null,
+"run": [
+"2027-01-13",
+"2027-02-21"
+],
+"buy": "https://www.studiotheatre.org/buy/tickets/we-had-a-world",
+"about": "A dying grandmother asks her grandson to write a play about their family. It's a funny and honest look at family, legacy and addiction.",
+"closed": [
+1
+]
+},
+{
+"id": "raisin",
+"title": "A Raisin in the Sun",
+"cat": "theater",
+"area": "Washington, DC",
+"venue": "Shakespeare Theatre Company",
+"url": "https://www.shakespearetheatre.org/",
+"tags": [
+"play",
+"classic",
+"drama"
+],
+"blurb": "Lorraine Hansberry's classic about a family in 1950s Chicago.",
+"price": null,
+"run": [
+"2027-01-23",
+"2027-03-07"
+],
+"buy": "https://www.shakespearetheatre.org/",
+"about": "The Youngers, a Black family in a small Chicago apartment, disagree about how to use an insurance check. One dream is a house in a white neighborhood.",
+"closed": [
+1
+]
+},
+{
+"id": "avaaz",
+"title": "Avaaz",
+"cat": "theater",
+"area": "Washington, DC",
+"venue": "Theater J",
+"url": "https://theatrewashington.org/upcoming-shows",
+"tags": [
+"play",
+"comedy"
+],
+"blurb": "Michael Shayan plays his own mother in a one-person show.",
+"price": null,
+"run": [
+"2027-01-27",
+"2027-02-14"
+],
+"buy": "https://theatrewashington.org/upcoming-shows",
+"buyLabel": "Find tickets",
+"about": "Writer and actor Michael Shayan plays his larger-than-life mother. It's a warm, funny show about joy and getting through hard times.",
+"closed": [
+1
+]
+},
+{
+"id": "mexodus",
+"title": "Mexodus",
+"cat": "theater",
+"area": "Washington, DC",
+"venue": "Arena Stage",
+"url": "https://www.arenastage.org/",
+"tags": [
+"musical",
+"new work",
+"history"
+],
+"blurb": "A hip-hop musical about escaping slavery by going south to Mexico.",
+"price": null,
+"run": [
+"2027-01-29",
+"2027-03-07"
+],
+"buy": "https://www.arenastage.org/",
+"about": "A man escaping slavery heads south to Mexico and is helped by an unlikely friend. Two performers build the music live on stage.",
+"closed": [
+1
+]
+},
+{
+"id": "ailey",
+"title": "Alvin Ailey American Dance Theater",
+"cat": "theater",
+"area": "Washington, DC",
+"venue": "Warner Theatre",
+"url": "https://ailey.org/series/washington-dc",
+"tags": [
+"dance",
+"big production"
+],
+"blurb": "The famous modern dance company makes its yearly visit.",
+"price": null,
+"run": [
+"2027-01-29",
+"2027-02-07"
+],
+"buy": "https://www.ticketmaster.com/alvin-ailey-american-dance-theater-washington-district-of-columbia-01-29-2027/event/15006532B340B503",
+"about": "One of the best-known modern dance companies in the world. Its signature piece, Revelations, is set to spirituals and gospel music.",
+"tips": "The program changes by show, so check which dances are on."
+},
+{
+"id": "completeworks",
+"title": "The Complete Works of William Shakespeare (Abridged)",
+"cat": "theater",
+"area": "Washington, DC",
+"venue": "Keegan Theatre",
+"url": "https://keegantheatre.com/portfolio/the-complete-works-of-william-shakespeare-abridged-revised-again/",
+"tags": [
+"play",
+"comedy"
+],
+"blurb": "All 37 plays, squeezed into one fast comedy.",
+"price": null,
+"run": [
+"2027-01-30",
+"2027-02-28"
+],
+"buy": "https://keegantheatre.com/portfolio/the-complete-works-of-william-shakespeare-abridged-revised-again/",
+"about": "Three actors race through all 37 Shakespeare plays in one evening. It's silly, and you don't need to know the plays.",
+"closed": [
+1,
+2
+]
+},
+{
+"id": "ohmary",
+"title": "Oh, Mary!",
+"cat": "theater",
+"area": "Washington, DC",
+"venue": "The National Theatre",
+"url": "https://www.thenationaldc.com/",
+"tags": [
+"play",
+"comedy"
+],
+"blurb": "The Broadway comedy about Mary Todd Lincoln as a would-be cabaret star.",
+"price": null,
+"run": [
+"2027-02-09",
+"2027-02-21"
+],
+"buy": "https://www.thenationaldc.com/",
+"about": "A wild, made-up take on Mary Todd Lincoln, who is bored at the White House and wants to be a cabaret star. The humor is for adults.",
+"closed": [
+1
+]
+},
+{
+"id": "dwts",
+"title": "Dancing With the Stars Live",
+"cat": "theater",
+"area": "Washington, DC",
+"venue": "Capital One Arena",
+"url": "https://www.capitalonearena.com/events/detail/dancing-with-the-stars-live",
+"tags": [
+"dance",
+"big production"
+],
+"blurb": "The TV show on tour.",
+"price": null,
+"dates": [
+"2027-02-07T19:30"
+],
+"buy": "https://www.ticketmaster.com/event/15006531BD84D18B",
+"about": "Professional dancers from the TV show perform ballroom, Latin and modern numbers on tour."
+},
+{
+"id": "tso",
+"title": "Trans-Siberian Orchestra",
+"cat": "music",
+"area": "Washington, DC",
+"venue": "Capital One Arena",
+"url": "https://www.capitalonearena.com/events/detail/trans-siberian-orchestra-1",
+"tags": [
+"rock & pop",
+"holiday",
+"big production"
+],
+"blurb": "Christmas music played as a rock show, with lasers and lights.",
+"price": null,
+"dates": [
+"2026-12-27T15:00",
+"2026-12-27T19:30"
+],
+"buy": "https://www.ticketmaster.com/artist/780815?venueId=172453",
+"about": "Electric guitars, a choir and a huge light show play rock versions of Christmas music. This year's show is The Ghosts of Christmas Eve."
+},
+{
+"id": "monty",
+"title": "Monty Alexander: A Jamarican in Paris",
+"cat": "music",
+"area": "Washington, DC",
+"venue": "Blues Alley",
+"url": "https://www.bluesalley.com/events",
+"tags": [
+"jazz",
+"intimate venue",
+"dinner & a show"
+],
+"blurb": "A Jamaican jazz piano great, in a small Georgetown club.",
+"price": null,
+"dates": [
+"2026-12-26T19:00",
+"2026-12-26T21:30",
+"2026-12-27T17:30",
+"2026-12-27T20:00",
+"2026-12-28",
+"2026-12-29",
+"2026-12-30"
+],
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.venue&venueid=3",
+"about": "Jamaican-born pianist Monty Alexander mixes swing with reggae and island rhythms.",
+"hours": "Two sets each night.",
+"tips": "A small supper club, open since 1965, where you can eat during the show. Buy only from InstantSeats, the official seller."
+},
+{
+"id": "nye-alley",
+"title": "New Year's Eve with Monty Alexander",
+"cat": "music",
+"area": "Washington, DC",
+"venue": "Blues Alley",
+"url": "https://www.bluesalley.com/events",
+"tags": [
+"jazz",
+"intimate venue",
+"dinner & a show",
+"holiday"
+],
+"blurb": "Ring in 2027 at a jazz supper club.",
+"price": null,
+"dates": [
+"2026-12-31T18:30"
+],
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.venue&venueid=3",
+"about": "Pianist Monty Alexander closes his week of shows, with singer Caterina Zapponi.",
+"hours": "There is a second, later set that night.",
+"tips": "A small supper club, open since 1965, where you can eat during the show. Buy only from InstantSeats, the official seller."
+},
+{
+"id": "hawley",
+"title": "Adam Hawley",
+"cat": "music",
+"area": "Washington, DC",
+"venue": "Blues Alley",
+"url": "https://www.bluesalley.com/events",
+"tags": [
+"jazz",
+"intimate venue",
+"dinner & a show"
+],
+"blurb": "Smooth jazz guitar in a small club.",
+"price": null,
+"dates": [
+"2027-01-02",
+"2027-01-03"
+],
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.venue&venueid=3",
+"about": "Guitarist Adam Hawley plays upbeat smooth jazz.",
+"hours": "There are usually two sets a night.",
+"tips": "A small supper club, open since 1965, where you can eat during the show. Buy only from InstantSeats, the official seller."
+},
+{
+"id": "alterman",
+"title": "Joe Alterman",
+"cat": "music",
+"area": "Washington, DC",
+"venue": "Blues Alley",
+"url": "https://www.bluesalley.com/events",
+"tags": [
+"jazz",
+"intimate venue",
+"dinner & a show"
+],
+"blurb": "A swinging jazz pianist.",
+"price": null,
+"dates": [
+"2027-01-05T19:00"
+],
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.venue&venueid=3",
+"about": "Atlanta pianist Joe Alterman plays bluesy, easygoing swing.",
+"hours": "There are usually two sets a night.",
+"tips": "A small supper club, open since 1965, where you can eat during the show. Buy only from InstantSeats, the official seller."
+},
+{
+"id": "waters",
+"title": "Kayla Waters",
+"cat": "music",
+"area": "Washington, DC",
+"venue": "Blues Alley",
+"url": "https://www.bluesalley.com/events",
+"tags": [
+"jazz",
+"intimate venue",
+"dinner & a show"
+],
+"blurb": "Smooth jazz piano.",
+"price": null,
+"dates": [
+"2027-01-09T21:30",
+"2027-01-10T17:30"
+],
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.venue&venueid=3",
+"about": "Pianist Kayla Waters plays gentle, melodic smooth jazz.",
+"hours": "There are usually two sets a night.",
+"tips": "A small supper club, open since 1965, where you can eat during the show. Buy only from InstantSeats, the official seller."
+},
+{
+"id": "darius",
+"title": "Eric Darius",
+"cat": "music",
+"area": "Washington, DC",
+"venue": "Blues Alley",
+"url": "https://www.bluesalley.com/events",
+"tags": [
+"jazz",
+"intimate venue",
+"dinner & a show"
+],
+"blurb": "A lively smooth jazz saxophone player.",
+"price": null,
+"dates": [
+"2027-01-14T19:00",
+"2027-01-15T19:00"
+],
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.venue&venueid=3",
+"about": "Saxophone player Eric Darius is known for high-energy shows.",
+"hours": "There are usually two sets a night.",
+"tips": "A small supper club, open since 1965, where you can eat during the show. Buy only from InstantSeats, the official seller."
+},
+{
+"id": "simpson",
+"title": "Brian Simpson and Jackiem Joyner",
+"cat": "music",
+"area": "Washington, DC",
+"venue": "Blues Alley",
+"url": "https://www.bluesalley.com/events",
+"tags": [
+"jazz",
+"intimate venue",
+"dinner & a show"
+],
+"blurb": "Smooth jazz piano and saxophone.",
+"price": null,
+"dates": [
+"2027-01-16",
+"2027-01-17"
+],
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.venue&venueid=3",
+"about": "Keyboard player Brian Simpson and saxophone player Jackiem Joyner share the stage.",
+"hours": "There are usually two sets a night.",
+"tips": "A small supper club, open since 1965, where you can eat during the show. Buy only from InstantSeats, the official seller."
+},
+{
+"id": "miwa",
+"title": "Yoko Miwa",
+"cat": "music",
+"area": "Washington, DC",
+"venue": "Blues Alley",
+"url": "https://www.bluesalley.com/events",
+"tags": [
+"jazz",
+"intimate venue",
+"dinner & a show"
+],
+"blurb": "A jazz pianist from Japan by way of Boston.",
+"price": null,
+"dates": [
+"2027-01-19"
+],
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.venue&venueid=3",
+"about": "Pianist Yoko Miwa plays warm, lyrical jazz.",
+"hours": "There are usually two sets a night.",
+"tips": "A small supper club, open since 1965, where you can eat during the show. Buy only from InstantSeats, the official seller."
+},
+{
+"id": "fulton",
+"title": "Champian Fulton",
+"cat": "music",
+"area": "Washington, DC",
+"venue": "Blues Alley",
+"url": "https://www.bluesalley.com/events",
+"tags": [
+"jazz",
+"intimate venue",
+"dinner & a show"
+],
+"blurb": "Swing piano and singing by the same person.",
+"price": null,
+"dates": [
+"2027-01-26T21:30"
+],
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.venue&venueid=3",
+"about": "Champian Fulton plays piano and sings classic swing songs, solo.",
+"hours": "There are usually two sets a night.",
+"tips": "A small supper club, open since 1965, where you can eat during the show. Buy only from InstantSeats, the official seller."
+},
+{
+"id": "muncy",
+"title": "The Music of Wayne Shorter",
+"cat": "music",
+"area": "Washington, DC",
+"venue": "Blues Alley",
+"url": "https://www.bluesalley.com/events",
+"tags": [
+"jazz",
+"intimate venue",
+"dinner & a show"
+],
+"blurb": "A tribute to a jazz saxophone great.",
+"price": null,
+"dates": [
+"2027-01-27T19:00",
+"2027-01-27T21:30"
+],
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.venue&venueid=3",
+"about": "Saxophone player Bobby Muncy performs music by Wayne Shorter.",
+"tips": "A small supper club, open since 1965, where you can eat during the show. Buy only from InstantSeats, the official seller."
+},
+{
+"id": "sysmith",
+"title": "Sy Smith",
+"cat": "music",
+"area": "Washington, DC",
+"venue": "Blues Alley",
+"url": "https://www.bluesalley.com/events",
+"tags": [
+"gospel & soul",
+"intimate venue",
+"dinner & a show"
+],
+"blurb": "Soul and R&B singer.",
+"price": null,
+"dates": [
+"2027-01-29T21:30"
+],
+"buy": "https://www.instantseats.com/index.cfm?fuseaction=home.venue&venueid=3",
+"about": "Singer Sy Smith mixes soul, jazz and R&B.",
+"hours": "There are usually two sets a night.",
+"tips": "A small supper club, open since 1965, where you can eat during the show. Buy only from InstantSeats, the official seller."
+},
+{
+"id": "pietasters",
+"title": "The Pietasters holiday show",
+"cat": "music",
+"area": "Washington, DC",
+"venue": "9:30 Club",
+"url": "https://www.930.com/",
+"tags": [
+"rock & pop"
+],
+"blurb": "A DC ska band plays its yearly holiday show.",
+"price": null,
+"dates": [
+"2026-12-26T19:00"
+],
+"buy": "https://www.930.com/",
+"buyLabel": "Find tickets",
+"about": "A long-running DC band that plays ska and soul, with horns and lots of dancing. Several other bands open.",
+"tips": "Mostly a standing-room club."
+},
+{
+"id": "richardthompson",
+"title": "Richard Thompson and Band",
+"cat": "music",
+"area": "Washington, DC",
+"venue": "Lincoln Theatre",
+"url": "https://www.thelincolndc.com/e/richard-thompson-band/",
+"tags": [
+"folk & bluegrass",
+"rock & pop"
+],
+"blurb": "A British folk-rock legend with his band.",
+"price": null,
+"dates": [
+"2027-01-19"
+],
+"buy": "https://www.ticketmaster.com/richard-thompson-band-washington-district-of-columbia-01-19-2027/event/15006549D615C667",
+"about": "One of the great folk-rock songwriters and guitar players, from the band Fairport Convention. He plays in a historic U Street theater."
+},
+{
+"id": "gracepotter",
+"title": "Grace Potter and the Trespassers",
+"cat": "music",
+"area": "Washington, DC",
+"venue": "The Anthem",
+"url": "https://theanthemdc.com/event/grace-potter-the-trespassers",
+"tags": [
+"rock & pop"
+],
+"blurb": "Big-voiced rock and soul on the Wharf.",
+"price": null,
+"dates": [
+"2027-01-30"
+],
+"buy": "https://theanthemdc.com/event/grace-potter-the-trespassers",
+"about": "Singer Grace Potter plays bluesy rock with a powerful voice.",
+"hours": "Doors open at 6:30 pm."
+},
+{
+"id": "fantasia",
+"title": "Fantasia: Love of Soul Tour",
+"cat": "music",
+"area": "Washington, DC",
+"venue": "Capital One Arena",
+"url": "https://www.capitalonearena.com/events/detail/fantasia-020527",
+"tags": [
+"gospel & soul",
+"big production"
+],
+"blurb": "Fantasia, Anthony Hamilton and October London in one night.",
+"price": null,
+"dates": [
+"2027-02-05T20:00"
+],
+"buy": "https://www.ticketmaster.com/event/150065360DEA4BAF",
+"about": "The American Idol winner and star of The Color Purple sings with Anthony Hamilton and October London."
+},
+{
+"id": "greensky",
+"title": "Greensky Bluegrass",
+"cat": "music",
+"area": "Washington, DC",
+"venue": "The Anthem",
+"url": "https://theanthemdc.com/event/greensky-bluegrass-with-clay-street-unit",
+"tags": [
+"folk & bluegrass"
+],
+"blurb": "A bluegrass band that jams like a rock band.",
+"price": null,
+"dates": [
+"2027-02-13"
+],
+"buy": "https://theanthemdc.com/event/greensky-bluegrass-with-clay-street-unit",
+"about": "Five players on traditional bluegrass instruments, with long jams. Clay Street Unit opens.",
+"hours": "Doors open at 6 pm."
+},
+{
+"id": "giddens",
+"title": "Rhiannon Giddens",
+"cat": "music",
+"area": "Washington, DC",
+"venue": "The Anthem",
+"url": "https://theanthemdc.com/event/rhiannon-giddens",
+"tags": [
+"folk & bluegrass",
+"history"
+],
+"blurb": "A folk singer and banjo player, in a seated show.",
+"price": null,
+"dates": [
+"2027-02-28"
+],
+"buy": "https://theanthemdc.com/event/rhiannon-giddens",
+"about": "A Grammy and Pulitzer winner who brings old American folk music back to life with banjo, fiddle and a big voice.",
+"hours": "Doors open at 5:30 pm.",
+"tips": "This is a seated show."
+},
+{
+"id": "lakestreet",
+"title": "Lake Street Dive",
+"cat": "music",
+"area": "Washington, DC",
+"venue": "The Anthem",
+"url": "https://theanthemdc.com/event/lake-street-dive",
+"tags": [
+"rock & pop",
+"gospel & soul"
+],
+"blurb": "A band that mixes retro soul, jazz and pop.",
+"price": null,
+"dates": [
+"2027-03-07"
+],
+"buy": "https://theanthemdc.com/event/lake-street-dive",
+"about": "Friends from music school who play catchy songs with a 1960s soul sound.",
+"hours": "Doors open at 5:30 pm."
+},
+{
+"id": "secretgarden",
+"title": "The Secret Garden",
+"cat": "theater",
+"area": "Northern Virginia",
+"venue": "Signature Theatre",
+"url": "https://www.sigtheatre.org/shows-and-events",
+"tags": [
+"musical",
+"classic",
+"family"
+],
+"blurb": "The musical of the classic novel, in a small theater.",
+"price": 47,
+"run": [
+"2026-12-08",
+"2027-02-21"
+],
+"buy": "https://www.sigtheatre.org/shows-and-events",
+"about": "Orphaned Mary Lennox goes to live with her sad uncle. She finds a locked garden, and bringing it back to life heals the whole house.",
+"hours": "Evening shows are at 7:30 or 8 pm, with 2 pm matinees on weekends.",
+"cost": "From about $47",
+"tips": "About 2 hours 30 minutes with one intermission. Best for ages 8 and up.",
+"closed": [
+1
+]
+},
+{
+"id": "monsters",
+"title": "The Monsters",
+"cat": "theater",
+"area": "Northern Virginia",
+"venue": "Signature Theatre",
+"url": "https://www.sigtheatre.org/shows-and-events",
+"tags": [
+"play",
+"drama",
+"new work"
+],
+"blurb": "A brother trains his sister to fight.",
+"price": 47,
+"run": [
+"2027-02-02",
+"2027-03-21"
+],
+"buy": "https://www.sigtheatre.org/shows-and-events",
+"about": "A mixed martial arts fighter trains his younger sister. It is a tender play about siblings growing close again.",
+"cost": "From about $47",
+"tips": "Best for older teens and adults.",
+"closed": [
+1
+]
+},
+{
+"id": "ledout",
+"title": "Get the Led Out",
+"cat": "music",
+"area": "Northern Virginia",
+"venue": "Capital One Hall",
+"url": "https://www.capitalonehall.com/",
+"tags": [
+"rock & pop"
+],
+"blurb": "A Led Zeppelin tribute band.",
+"price": null,
+"dates": [
+"2027-01-08T20:00"
+],
+"buy": "https://www.capitalonehall.com/",
+"buyLabel": "Find tickets",
+"about": "A tribute band plays Led Zeppelin songs the way they sound on the albums."
+},
+{
+"id": "rumours",
+"title": "Rumours ATL: Fleetwood Mac tribute",
+"cat": "music",
+"area": "Northern Virginia",
+"venue": "Capital One Hall",
+"url": "https://www.capitalonehall.com/",
+"tags": [
+"rock & pop"
+],
+"blurb": "The songs of Fleetwood Mac, live.",
+"price": null,
+"dates": [
+"2027-02-04T20:00"
+],
+"buy": "https://www.capitalonehall.com/",
+"buyLabel": "Find tickets",
+"about": "A tribute band plays the hits of Fleetwood Mac, from Dreams to Go Your Own Way."
+},
+{
+"id": "twilight",
+"title": "Twilight in Concert",
+"cat": "music",
+"area": "Northern Virginia",
+"venue": "Capital One Hall",
+"url": "https://www.capitalonehall.com/",
+"tags": [
+"classical",
+"based on a book"
+],
+"blurb": "The movie on a big screen with live music.",
+"price": null,
+"dates": [
+"2027-02-05T19:30"
+],
+"buy": "https://www.capitalonehall.com/",
+"buyLabel": "Find tickets",
+"about": "Watch Twilight while musicians play the score live."
+},
+{
+"id": "cirquealice",
+"title": "Cirque Alice",
+"cat": "theater",
+"area": "Northern Virginia",
+"venue": "Capital One Hall",
+"url": "https://www.capitalonehall.com/",
+"tags": [
+"family",
+"big production"
+],
+"blurb": "Alice in Wonderland told by circus performers.",
+"price": null,
+"dates": [
+"2027-02-17T19:30"
+],
+"buy": "https://www.capitalonehall.com/",
+"buyLabel": "Find tickets",
+"about": "Acrobats and circus acts tell the story of Alice in Wonderland."
+},
+{
+"id": "garyallan",
+"title": "Gary Allan",
+"cat": "music",
+"area": "Northern Virginia",
+"venue": "Capital One Hall",
+"url": "https://www.capitalonehall.com/",
+"tags": [
+"country"
+],
+"blurb": "A country singer with a rough-edged voice.",
+"price": null,
+"dates": [
+"2027-02-18T19:30"
+],
+"buy": "https://www.capitalonehall.com/",
+"buyLabel": "Find tickets",
+"about": "The country singer behind Watching Airplanes and Every Storm."
+},
+{
+"id": "marx",
+"title": "Richard Marx",
+"cat": "music",
+"area": "Northern Virginia",
+"venue": "Capital One Hall",
+"url": "https://www.capitalonehall.com/",
+"tags": [
+"rock & pop"
+],
+"blurb": "The voice behind Right Here Waiting.",
+"price": null,
+"dates": [
+"2027-02-21T19:00"
+],
+"buy": "https://www.capitalonehall.com/",
+"buyLabel": "Find tickets",
+"about": "The 1980s and 90s pop star who sang Right Here Waiting and Hold On to the Nights."
+},
+{
+"id": "mormon",
+"title": "The Book of Mormon",
+"cat": "theater",
+"area": "Northern Virginia",
+"venue": "Capital One Hall",
+"url": "https://www.capitalonehall.com/",
+"tags": [
+"musical",
+"comedy",
+"big production"
+],
+"blurb": "The rude, hugely popular Broadway musical.",
+"price": null,
+"dates": [
+"2027-02-26T20:00",
+"2027-02-27T14:00",
+"2027-02-28T13:00",
+"2027-02-28T19:00"
+],
+"buy": "https://www.capitalonehall.com/",
+"buyLabel": "Find tickets",
+"about": "Two young missionaries are sent to Uganda and are in over their heads. It comes from the creators of South Park.",
+"tips": "The jokes are crude and meant for adults."
+},
+{
+"id": "gmu-rach",
+"title": "Rachmaninoff's Piano Concerto No. 2 (Fairfax)",
+"cat": "music",
+"area": "Northern Virginia",
+"venue": "Center for the Arts at George Mason University",
+"url": "https://cfa.gmu.edu/nso-center-arts",
+"tags": [
+"classical"
+],
+"blurb": "The National Symphony plays the famous piano concerto.",
+"price": null,
+"dates": [
+"2027-01-15T20:00",
+"2027-01-16T20:00"
+],
+"buy": "https://cfa.gmu.edu/nso-center-arts",
+"about": "Nikolai Lugansky plays the sweeping, romantic concerto with the National Symphony Orchestra. Stanislav Kochanovsky conducts."
+},
+{
+"id": "jekyll",
+"title": "Dr. Jekyll and Mr. Hyde",
+"cat": "theater",
+"area": "Northern Virginia",
+"venue": "Center for the Arts at George Mason University",
+"url": "https://cfa.calendar.gmu.edu/great-performances-at-mason/",
+"tags": [
+"play",
+"classic",
+"daytime outing"
+],
+"blurb": "The classic horror story on stage, at a matinee.",
+"price": null,
+"dates": [
+"2027-01-23T14:00"
+],
+"buy": "https://cfa.calendar.gmu.edu/great-performances-at-mason/",
+"about": "A doctor finds a way to let out his dark side and loses control of it. Performed by the touring company Aquila Theatre."
+},
+{
+"id": "siegel",
+"title": "Keyboard Conversations: The Brahms I Love",
+"cat": "music",
+"area": "Northern Virginia",
+"venue": "Center for the Arts at George Mason University",
+"url": "https://cfa.calendar.gmu.edu/great-performances-at-mason/",
+"tags": [
+"classical",
+"talk"
+],
+"blurb": "A piano concert where the pianist explains the music.",
+"price": null,
+"dates": [
+"2027-01-24T19:00"
+],
+"buy": "https://cfa.calendar.gmu.edu/great-performances-at-mason/",
+"about": "Pianist Jeffrey Siegel plays Brahms and talks about each piece before he plays it."
+},
+{
+"id": "blackgrace",
+"title": "Black Grace",
+"cat": "theater",
+"area": "Northern Virginia",
+"venue": "Center for the Arts at George Mason University",
+"url": "https://cfa.calendar.gmu.edu/great-performances-at-mason/",
+"tags": [
+"dance"
+],
+"blurb": "A powerful dance company from New Zealand.",
+"price": null,
+"dates": [
+"2027-01-30T19:30"
+],
+"buy": "https://cfa.calendar.gmu.edu/great-performances-at-mason/",
+"about": "A modern dance company from New Zealand with roots in Pacific Island traditions."
+},
+{
+"id": "ukraine",
+"title": "National Symphony Orchestra of Ukraine",
+"cat": "music",
+"area": "Northern Virginia",
+"venue": "Center for the Arts at George Mason University",
+"url": "https://cfa.calendar.gmu.edu/great-performances-at-mason/",
+"tags": [
+"classical",
+"daytime outing"
+],
+"blurb": "Ukraine's leading orchestra on tour.",
+"price": null,
+"dates": [
+"2027-01-31T15:00"
+],
+"buy": "https://cfa.calendar.gmu.edu/great-performances-at-mason/",
+"about": "The leading orchestra of Ukraine plays an afternoon concert."
+},
+{
+"id": "orpheus",
+"title": "Orpheus Chamber Orchestra with Isata Kanneh-Mason",
+"cat": "music",
+"area": "Northern Virginia",
+"venue": "Center for the Arts at George Mason University",
+"url": "https://cfa.calendar.gmu.edu/great-performances-at-mason/",
+"tags": [
+"classical",
+"daytime outing"
+],
+"blurb": "A chamber orchestra that plays without a conductor.",
+"price": null,
+"dates": [
+"2027-02-21T14:00"
+],
+"buy": "https://cfa.calendar.gmu.edu/great-performances-at-mason/",
+"about": "This orchestra is known for playing without a conductor. Pianist Isata Kanneh-Mason joins them."
+},
+{
+"id": "beladona",
+"title": "Be'la Dona",
+"cat": "music",
+"area": "Northern Virginia",
+"venue": "The Birchmere",
+"url": "https://www.birchmere.com/calendar/",
+"tags": [
+"gospel & soul",
+"dinner & a show"
+],
+"blurb": "DC's all-women go-go and R&B band.",
+"price": null,
+"dates": [
+"2026-12-27T19:30"
+],
+"buy": "https://www.birchmere.com/calendar/",
+"buyLabel": "Find tickets",
+"about": "An all-women band from DC that plays go-go, R&B and dance hits.",
+"tips": "You can order dinner at your table."
+},
+{
+"id": "seldom-nye",
+"title": "New Year's Eve with The Seldom Scene",
+"cat": "music",
+"area": "Northern Virginia",
+"venue": "The Birchmere",
+"url": "https://www.birchmere.com/calendar/",
+"tags": [
+"folk & bluegrass",
+"holiday",
+"dinner & a show"
+],
+"blurb": "Ring in the new year with a famous DC bluegrass band.",
+"price": null,
+"dates": [
+"2026-12-31T19:30"
+],
+"buy": "https://www.birchmere.com/calendar/",
+"buyLabel": "Find tickets",
+"about": "The Seldom Scene started in the DC area in 1971 and is one of bluegrass music's best-loved bands. Two more acts join them.",
+"tips": "You can order dinner at your table."
+},
+{
+"id": "lasttrain",
+"title": "Last Train Home",
+"cat": "music",
+"area": "Northern Virginia",
+"venue": "The Birchmere",
+"url": "https://www.birchmere.com/calendar/",
+"tags": [
+"country",
+"dinner & a show"
+],
+"blurb": "Easygoing country rock.",
+"price": null,
+"dates": [
+"2027-01-02T19:30"
+],
+"buy": "https://www.birchmere.com/calendar/",
+"buyLabel": "Find tickets",
+"about": "A country and roots rock band that got its start in the DC area.",
+"tips": "You can order dinner at your table."
+},
+{
+"id": "skaggs",
+"title": "Ricky Skaggs and Kentucky Thunder",
+"cat": "music",
+"area": "Northern Virginia",
+"venue": "The Birchmere",
+"url": "https://www.birchmere.com/calendar/",
+"tags": [
+"folk & bluegrass",
+"country",
+"dinner & a show"
+],
+"blurb": "A bluegrass and country great, two nights.",
+"price": null,
+"dates": [
+"2027-01-08T19:30",
+"2027-01-09T19:30"
+],
+"buy": "https://www.birchmere.com/calendar/",
+"buyLabel": "Find tickets",
+"about": "Ricky Skaggs has won 15 Grammys for bluegrass and country. Kentucky Thunder is his band.",
+"tips": "You can order dinner at your table."
+},
+{
+"id": "cassidy",
+"title": "Eva Cassidy Tribute Concert",
+"cat": "music",
+"area": "Northern Virginia",
+"venue": "The Birchmere",
+"url": "https://www.birchmere.com/calendar/",
+"tags": [
+"folk & bluegrass",
+"gospel & soul",
+"dinner & a show"
+],
+"blurb": "Local musicians honor a much-loved Maryland singer.",
+"price": null,
+"dates": [
+"2027-01-10T19:30",
+"2027-01-11T19:30"
+],
+"buy": "https://www.birchmere.com/calendar/",
+"buyLabel": "Find tickets",
+"about": "Musicians honor Eva Cassidy, the Maryland singer known for Over the Rainbow and Fields of Gold.",
+"tips": "You can order dinner at your table."
+},
+{
+"id": "kalani",
+"title": "Kalani Pe'a and Taimane",
+"cat": "music",
+"area": "Northern Virginia",
+"venue": "The Birchmere",
+"url": "https://www.birchmere.com/calendar/",
+"tags": [
+"world music",
+"dinner & a show"
+],
+"blurb": "Hawaiian singing and ukulele.",
+"price": null,
+"dates": [
+"2027-01-14T19:30"
+],
+"buy": "https://www.birchmere.com/calendar/",
+"buyLabel": "Find tickets",
+"about": "Kalani Pe'a sings Hawaiian music, and Taimane plays dazzling ukulele.",
+"tips": "You can order dinner at your table."
+},
+{
+"id": "piecesofadream",
+"title": "Pieces of a Dream",
+"cat": "music",
+"area": "Northern Virginia",
+"venue": "The Birchmere",
+"url": "https://www.birchmere.com/calendar/",
+"tags": [
+"jazz",
+"dinner & a show"
+],
+"blurb": "Smooth jazz from Philadelphia.",
+"price": null,
+"dates": [
+"2027-01-16T19:30"
+],
+"buy": "https://www.birchmere.com/calendar/",
+"buyLabel": "Find tickets",
+"about": "A Philadelphia group that has mixed jazz and R&B since the 1970s.",
+"tips": "You can order dinner at your table."
+},
+{
+"id": "averysunshine",
+"title": "Avery Sunshine",
+"cat": "music",
+"area": "Northern Virginia",
+"venue": "The Birchmere",
+"url": "https://www.birchmere.com/calendar/",
+"tags": [
+"gospel & soul",
+"dinner & a show"
+],
+"blurb": "Joyful soul singer and pianist.",
+"price": null,
+"dates": [
+"2027-01-29T19:30"
+],
+"buy": "https://www.birchmere.com/calendar/",
+"buyLabel": "Find tickets",
+"about": "A soul singer and piano player with a gospel feel and a lot of humor.",
+"tips": "You can order dinner at your table."
+},
+{
+"id": "bebel",
+"title": "Bebel Gilberto",
+"cat": "music",
+"area": "Northern Virginia",
+"venue": "The Birchmere",
+"url": "https://www.birchmere.com/calendar/",
+"tags": [
+"world music",
+"dinner & a show"
+],
+"blurb": "Smooth Brazilian bossa nova.",
+"price": null,
+"dates": [
+"2027-01-31T19:30"
+],
+"buy": "https://www.birchmere.com/calendar/",
+"buyLabel": "Find tickets",
+"about": "The daughter of bossa nova star Joao Gilberto sings gentle Brazilian music.",
+"tips": "You can order dinner at your table."
+},
+{
+"id": "keillor",
+"title": "Garrison Keillor Tonight",
+"cat": "music",
+"area": "Northern Virginia",
+"venue": "The Birchmere",
+"url": "https://www.birchmere.com/calendar/",
+"tags": [
+"talk",
+"comedy",
+"dinner & a show"
+],
+"blurb": "Stories, songs and poems from the Prairie Home Companion host.",
+"price": null,
+"dates": [
+"2027-02-07T19:30"
+],
+"buy": "https://www.birchmere.com/calendar/",
+"buyLabel": "Find tickets",
+"about": "The longtime radio host tells stories and leads the crowd in songs.",
+"tips": "You can order dinner at your table."
+},
+{
+"id": "nathanson",
+"title": "Matt Nathanson",
+"cat": "music",
+"area": "Northern Virginia",
+"venue": "The Birchmere",
+"url": "https://www.birchmere.com/calendar/",
+"tags": [
+"rock & pop",
+"dinner & a show"
+],
+"blurb": "Acoustic pop with funny stories.",
+"price": null,
+"dates": [
+"2027-02-27T19:30"
+],
+"buy": "https://www.birchmere.com/calendar/",
+"buyLabel": "Find tickets",
+"about": "The singer behind Come On Get Higher plays acoustic pop songs.",
+"tips": "You can order dinner at your table."
+},
+{
+"id": "solas",
+"title": "Solas",
+"cat": "music",
+"area": "Northern Virginia",
+"venue": "The Birchmere",
+"url": "https://www.birchmere.com/calendar/",
+"tags": [
+"folk & bluegrass",
+"world music",
+"dinner & a show"
+],
+"blurb": "An Irish-American folk band.",
+"price": null,
+"dates": [
+"2027-02-28T19:30"
+],
+"buy": "https://www.birchmere.com/calendar/",
+"buyLabel": "Find tickets",
+"about": "A well-known Irish-American band that plays fast fiddle tunes and ballads.",
+"tips": "You can order dinner at your table."
+},
+{
+"id": "soundofmusic",
+"title": "The Sound of Music",
+"cat": "theater",
+"area": "Baltimore",
+"venue": "Hippodrome Theatre",
+"url": "https://www.france-merrickpac.com/",
+"tags": [
+"musical",
+"classic",
+"family"
+],
+"blurb": "The classic musical on a new tour.",
+"price": null,
+"run": [
+"2027-01-05",
+"2027-01-10"
+],
+"buy": "https://www.france-merrickpac.com/",
+"buyLabel": "Find tickets",
+"about": "Maria leaves the convent to care for seven children and brings music back to their home, as war nears in Austria.",
+"hours": "Weeknight shows are at 7:30 pm."
+},
+{
+"id": "balt-swan",
+"title": "Swan Lake (United European Ballet)",
+"cat": "theater",
+"area": "Baltimore",
+"venue": "Hippodrome Theatre",
+"url": "https://www.france-merrickpac.com/",
+"tags": [
+"dance",
+"classic"
+],
+"blurb": "The famous ballet, for one night.",
+"price": null,
+"dates": [
+"2027-01-14"
+],
+"buy": "https://www.france-merrickpac.com/",
+"buyLabel": "Find tickets",
+"about": "A princess turned into a swan falls in love with a prince. A company of dancers from across Europe performs it."
+},
+{
+"id": "clue",
+"title": "Clue",
+"cat": "theater",
+"area": "Baltimore",
+"venue": "Hippodrome Theatre",
+"url": "https://www.france-merrickpac.com/",
+"tags": [
+"play",
+"comedy"
+],
+"blurb": "The board game as a fast stage comedy.",
+"price": null,
+"run": [
+"2027-01-23",
+"2027-01-24"
+],
+"buy": "https://www.france-merrickpac.com/",
+"buyLabel": "Find tickets",
+"about": "Six guests come to dinner at a mansion, and one turns out to be a killer. Based on the board game and the 1985 movie."
+},
+{
+"id": "deathbecomes",
+"title": "Death Becomes Her",
+"cat": "theater",
+"area": "Baltimore",
+"venue": "Hippodrome Theatre",
+"url": "https://www.france-merrickpac.com/",
+"tags": [
+"musical",
+"comedy",
+"big production"
+],
+"blurb": "The Broadway musical based on the Meryl Streep movie.",
+"price": null,
+"run": [
+"2027-02-02",
+"2027-02-07"
+],
+"buy": "https://www.france-merrickpac.com/",
+"buyLabel": "Find tickets",
+"about": "Two rivals drink a potion that keeps them young forever, and it goes badly wrong. Based on the 1992 movie."
+},
+{
+"id": "shatner",
+"title": "Star Trek II with William Shatner",
+"cat": "theater",
+"area": "Baltimore",
+"venue": "The Lyric Baltimore",
+"url": "https://www.lyricbaltimore.com/",
+"tags": [
+"talk",
+"sci-fi"
+],
+"blurb": "See the movie, then hear from Captain Kirk.",
+"price": null,
+"dates": [
+"2027-01-31T19:30"
+],
+"buy": "https://www.lyricbaltimore.com/",
+"buyLabel": "Find tickets",
+"about": "Watch Star Trek II: The Wrath of Khan on a big screen, with William Shatner there in person."
+},
+{
+"id": "jokoy",
+"title": "Jo Koy",
+"cat": "theater",
+"area": "Baltimore",
+"venue": "The Lyric Baltimore",
+"url": "https://www.lyricbaltimore.com/",
+"tags": [
+"comedy"
+],
+"blurb": "Stand-up comedy about family.",
+"price": null,
+"dates": [
+"2027-02-19T20:00"
+],
+"buy": "https://www.lyricbaltimore.com/",
+"buyLabel": "Find tickets",
+"about": "The comedian is known for stories about his Filipino mother and his son."
+},
+{
+"id": "magicmotown",
+"title": "The Magic of Motown",
+"cat": "music",
+"area": "Baltimore",
+"venue": "The Lyric Baltimore",
+"url": "https://www.lyricbaltimore.com/",
+"tags": [
+"gospel & soul"
+],
+"blurb": "A night of Motown hits.",
+"price": null,
+"dates": [
+"2027-02-20T19:30"
+],
+"buy": "https://www.lyricbaltimore.com/",
+"buyLabel": "Find tickets",
+"about": "Singers and dancers perform hits by the Supremes, the Temptations and other Motown stars."
+},
+{
+"id": "seldom-ann",
+"title": "The Seldom Scene in Annapolis",
+"cat": "music",
+"area": "Annapolis",
+"venue": "Rams Head On Stage",
+"url": "https://www.ramsheadonstage.com/events/all",
+"tags": [
+"folk & bluegrass",
+"intimate venue"
+],
+"blurb": "A famous DC-area bluegrass band.",
+"price": null,
+"dates": [
+"2026-12-30T20:00"
+],
+"buy": "https://www.ramsheadonstage.com/events/all",
+"buyLabel": "Find tickets",
+"about": "The band started in the DC area in 1971 and is one of bluegrass music's best-loved groups."
+},
+{
+"id": "satisfaction",
+"title": "Satisfaction: Rolling Stones tribute",
+"cat": "music",
+"area": "Annapolis",
+"venue": "Rams Head On Stage",
+"url": "https://www.ramsheadonstage.com/events/all",
+"tags": [
+"rock & pop",
+"intimate venue"
+],
+"blurb": "Rolling Stones songs in a small club.",
+"price": null,
+"dates": [
+"2027-01-07T20:00"
+],
+"buy": "https://www.ramsheadonstage.com/events/all",
+"buyLabel": "Find tickets",
+"about": "A tribute band plays the hits of the Rolling Stones."
+},
+{
+"id": "tellmelies",
+"title": "Tell Me Lies: Fleetwood Mac tribute",
+"cat": "music",
+"area": "Annapolis",
+"venue": "Rams Head On Stage",
+"url": "https://www.ramsheadonstage.com/events/all",
+"tags": [
+"rock & pop",
+"intimate venue"
+],
+"blurb": "Fleetwood Mac songs in a small club.",
+"price": null,
+"dates": [
+"2027-01-14T20:00"
+],
+"buy": "https://www.ramsheadonstage.com/events/all",
+"buyLabel": "Find tickets",
+"about": "A tribute band plays the hits of Fleetwood Mac."
+},
+{
+"id": "trevorhall",
+"title": "Trevor Hall",
+"cat": "music",
+"area": "Annapolis",
+"venue": "Rams Head On Stage",
+"url": "https://www.ramsheadonstage.com/events/all",
+"tags": [
+"folk & bluegrass",
+"intimate venue"
+],
+"blurb": "Calm, thoughtful acoustic songs.",
+"price": null,
+"dates": [
+"2027-01-19T20:00"
+],
+"buy": "https://www.ramsheadonstage.com/events/all",
+"buyLabel": "Find tickets",
+"about": "A singer and songwriter who mixes folk with reggae."
+},
+{
+"id": "freefallin",
+"title": "Free Fallin: Tom Petty tribute",
+"cat": "music",
+"area": "Annapolis",
+"venue": "Rams Head On Stage",
+"url": "https://www.ramsheadonstage.com/events/all",
+"tags": [
+"rock & pop",
+"intimate venue"
+],
+"blurb": "Tom Petty songs in a small club.",
+"price": null,
+"dates": [
+"2027-01-22T20:00"
+],
+"buy": "https://www.ramsheadonstage.com/events/all",
+"buyLabel": "Find tickets",
+"about": "A tribute band plays the hits of Tom Petty and the Heartbreakers."
+},
+{
+"id": "kiah",
+"title": "Amythyst Kiah",
+"cat": "music",
+"area": "Annapolis",
+"venue": "Rams Head On Stage",
+"url": "https://www.ramsheadonstage.com/events/all",
+"tags": [
+"folk & bluegrass",
+"intimate venue"
+],
+"blurb": "Bluesy folk with a deep voice.",
+"price": null,
+"dates": [
+"2027-01-25T20:00"
+],
+"buy": "https://www.ramsheadonstage.com/events/all",
+"buyLabel": "Find tickets",
+"about": "A Tennessee singer who plays folk, blues and old-time music."
+},
+{
+"id": "denver",
+"title": "30 Years Gone: John Denver tribute",
+"cat": "music",
+"area": "Frederick",
+"venue": "Weinberg Center for the Arts",
+"url": "https://weinbergcenter.org/performances/",
+"tags": [
+"folk & bluegrass"
+],
+"blurb": "The songs of John Denver in a 1920s theater.",
+"price": null,
+"dates": [
+"2027-01-15T20:00"
+],
+"buy": "https://weinbergcenter.org/performances/",
+"buyLabel": "Find tickets",
+"about": "Musicians play John Denver favorites like Take Me Home, Country Roads."
+},
+{
+"id": "jamestaylor",
+"title": "A Musical Tribute to James Taylor",
+"cat": "music",
+"area": "Frederick",
+"venue": "Weinberg Center for the Arts",
+"url": "https://weinbergcenter.org/performances/",
+"tags": [
+"folk & bluegrass",
+"rock & pop"
+],
+"blurb": "James Taylor songs, live.",
+"price": null,
+"dates": [
+"2027-01-23T19:30"
+],
+"buy": "https://weinbergcenter.org/performances/",
+"buyLabel": "Find tickets",
+"about": "An evening of James Taylor songs, such as Fire and Rain and Carolina in My Mind."
+},
+{
+"id": "fred1964",
+"title": "1964: The Tribute (Frederick)",
+"cat": "music",
+"area": "Frederick",
+"venue": "Weinberg Center for the Arts",
+"url": "https://weinbergcenter.org/performances/",
+"tags": [
+"rock & pop"
+],
+"blurb": "A Beatles concert, recreated.",
+"price": null,
+"dates": [
+"2027-01-29T20:00"
+],
+"buy": "https://weinbergcenter.org/performances/",
+"buyLabel": "Find tickets",
+"about": "Four musicians recreate an early Beatles concert, with matching suits and instruments."
+},
+{
+"id": "naturally7",
+"title": "Naturally 7",
+"cat": "music",
+"area": "Frederick",
+"venue": "Weinberg Center for the Arts",
+"url": "https://weinbergcenter.org/performances/",
+"tags": [
+"gospel & soul"
+],
+"blurb": "Seven singers who sound like a full band.",
+"price": null,
+"dates": [
+"2027-02-27T20:00"
+],
+"buy": "https://weinbergcenter.org/performances/",
+"buyLabel": "Find tickets",
+"about": "Seven singers make every sound with their voices, even the drums and guitars."
 }
 ]
 }

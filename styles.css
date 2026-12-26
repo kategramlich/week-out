@@ -589,7 +589,10 @@ footer.w {
   display: grid;
   gap: 8px;
   margin-top: 14px;
-  grid-template-columns: 1fr 140px;
+  grid-template-columns: 1fr 1fr;
+}
+.find input[type='search'] {
+  grid-column: 1 / -1;
 }
 .find input,
 .find select {
@@ -679,7 +682,8 @@ footer.w {
 .fun {
   --c: var(--dark);
 }
-#whereform {
+#whereform,
+#addform {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 8px;
@@ -754,4 +758,43 @@ footer.w {
   font-size: 13px;
   color: var(--soft);
   margin-top: 8px;
+}
+
+.pickbar {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+  margin-top: 13px;
+}
+.pickbar select {
+  min-width: 0;
+  padding-inline: 11px;
+}
+.pickbar button[aria-pressed='true'] {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+#found-add p,
+#added p {
+  margin: 14px 0 4px;
+}
+.addrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.addrow span {
+  flex: 1;
+  min-width: 0;
+}
+.addrow small {
+  display: block;
+  color: var(--soft);
+}
+.addrow button {
+  flex: none;
+  padding: 8px 12px;
 }

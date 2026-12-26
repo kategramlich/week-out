@@ -87,25 +87,34 @@ const Places = (() => {
   ];
 
   // Turns one Wikipedia page into something the picks can use, or null if it isn't a place to go.
-  function toPlace(page, here) {
+  // With `any`, someone asked for this place by name, so keep it even if it is small or hard to sort.
+  function toPlace(page, here, any) {
     const c = page.coordinates?.[0],
       full = page.description || '',
       desc = full.toLowerCase(),
       name = page.title.replace(/ \([^)]*\)$/, ''),
       size = page.length || 0;
-    if (!c || size < 2500 || GONE.test(desc)) return null;
+    if (!c || (!any && size < 2500) || GONE.test(desc)) return null;
     // Only the words before "in", "at" or "of" say what it is: "Art museum | in Ohio".
     const head = desc.startsWith('museum of') ? desc : desc.split(/,| (?:in|at|on|of|by|near|for) /)[0],
       vague = !head || /historic place|^(commercial )?building$/.test(head),
       text = vague ? page.title.toLowerCase() : head;
-    if (NOT.test(text) || /\b(residence|chapter house|high school)\b/i.test(page.title)) return null;
+    if (any && /\b(city|town|village|county|township|state|country|census)\b/.test(text)) return null;
+    if (!any && (NOT.test(text) || /\b(residence|chapter house|high school)\b/i.test(page.title)))
+      return null;
     let kind = KINDS.find(([, re]) => re.test(text));
     // Some concert halls are only described as a theater, so go by the name.
     if (kind?.[0] === 'theater' && /\b(music|concert|symphony) (hall|center)\b|\bballroom\b/i.test(name))
       kind = ['music', null, ['live music']];
+    if (!kind && any) kind = ['local', null, ['your places']];
     if (!kind) return null;
     // Many historic houses are private homes, so keep only the well-documented ones.
-    if (/historic (house|home)/.test(text) && size < 8000 && !/museum|mansion|farm|estate|hall/i.test(name))
+    if (
+      !any &&
+      /historic (house|home)/.test(text) &&
+      size < 8000 &&
+      !/museum|mansion|farm|estate|hall/i.test(name)
+    )
       return null;
     const mi = miles(here.lat, here.lon, c.lat, c.lon);
     return {
@@ -237,6 +246,17 @@ const Places = (() => {
       .join('; ');
     return out.charAt(0).toUpperCase() + out.slice(1);
   }
+  // One place by name, such as "Longwood Gardens", nearest first and within a day's drive.
+  async function findSpot(text, here) {
+    const j = await json(
+      `${WIKI}?action=query&generator=search&gsrsearch=${encodeURIComponent(text)}&gsrlimit=15&prop=description%7Ccoordinates%7Cinfo&colimit=50&format=json&formatversion=2&origin=*`,
+    );
+    return (j.query?.pages || [])
+      .map((p) => toPlace(p, here, true))
+      .filter((p) => p && miles(here.lat, here.lon, p.lat, p.lon) < 250)
+      .sort((a, b) => miles(here.lat, here.lon, a.lat, a.lon) - miles(here.lat, here.lon, b.lat, b.lon))
+      .slice(0, 5);
+  }
   const web = (u) => (/^https?:\/\//.test(u || '') ? u.replace(/^http:/, 'https:') : '');
 
   // Everything shown under a place when it is opened: a photo and summary from Wikipedia, the official
@@ -309,6 +329,6 @@ const Places = (() => {
       .filter((t) => !seen.has(t.label) && seen.add(t.label))
       .slice(0, 5);
   }
-  return { BANDS, miles, toPlace, choose, isGone, sayHours, details, narrow, near, findTown };
+  return { BANDS, miles, toPlace, choose, isGone, sayHours, details, findSpot, narrow, near, findTown };
 })();
 if (typeof module !== 'undefined') module.exports = Places;

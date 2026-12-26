@@ -88,3 +88,16 @@ test('one kind lists everything that week except what was turned down', () => {
   const got = Engine.list(many, s, ...WEEK, 'music').map((x) => x.e.id);
   assert.deepEqual(got, ['a', 'c', 'd', 'e']);
 });
+
+test('lists by area, and "today" skips weekdays a show is closed', () => {
+  const show = ev('show', 'theater', ['play'], {
+    dates: undefined,
+    run: ['2027-01-01', '2027-02-01'],
+    closed: [1],
+    area: 'Baltimore',
+  });
+  const on = (a, b) => Engine.list([show, ...many], state(), a, b, '', 'Baltimore').length;
+  assert.equal(on('2027-01-18', '2027-01-18'), 0); // a Monday
+  assert.equal(on('2027-01-19', '2027-01-19'), 1);
+  assert.equal(on('2027-01-18', '2027-01-24'), 1);
+});

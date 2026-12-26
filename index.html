@@ -62,7 +62,7 @@
       href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@600;700&family=Figtree:wght@400;600;700&display=swap"
     />
     <!-- Raise v when a file changes, so phones do not mix old and new files. -->
-    <link rel="stylesheet" href="styles.css?v=10" />
+    <link rel="stylesheet" href="styles.css?v=11" />
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -350,6 +350,23 @@
           <h2 id="nexth">Top pick this week</h2>
           <div id="nextup"></div>
         </section>
+        <section id="add">
+          <h2>Add or explore</h2>
+          <p class="soft">
+            Search a town, a place or a topic like jazz. Add it to keep it, or just look for now.
+          </p>
+          <form id="addform">
+            <input
+              id="addtext"
+              type="search"
+              placeholder="Town, place or topic"
+              aria-label="Town, place or topic"
+            />
+            <button class="go">Find</button>
+          </form>
+          <div id="found-add" aria-live="polite"></div>
+          <div id="added" hidden></div>
+        </section>
         <section>
           <h2>How it works</h2>
           <ol class="steps">
@@ -421,8 +438,9 @@
                 likely it is to be picked.
               </p>
               <p>
-                Dated events, such as concerts and games, are listed only around Bethesda and Washington, DC
-                for now. Everywhere else, tap See what's on to check a venue's schedule.
+                Dated events, such as concerts and games, are listed only around Bethesda, Washington, DC,
+                Northern Virginia, Baltimore, Annapolis and Frederick for now. Everywhere else, tap See what's
+                on to check a venue's schedule.
               </p>
             </div>
           </details>
@@ -464,6 +482,10 @@
         <button id="next" aria-label="Next week">&#8250;</button>
       </div>
       <div class="scroll" id="kind" role="group" aria-label="Kind of outing"></div>
+      <div class="pickbar">
+        <button id="byday" aria-pressed="false">Just today</button>
+        <select id="spot" aria-label="Area"></select>
+      </div>
       <p class="soft" id="picks-tip" style="padding: 13px 0"></p>
       <p id="few" style="padding: 0 0 13px" hidden></p>
       <div id="picks-list"></div>
@@ -486,10 +508,12 @@
             aria-label="Search events"
           /><select id="when" aria-label="When">
             <option value="">Any time</option>
+            <option value="day">Today</option>
             <option value="wkend">This weekend</option>
             <option value="7">Next 7 days</option>
             <option value="30">Next 30 days</option>
           </select>
+          <select id="inarea" aria-label="Area"></select>
         </div>
         <div class="scroll" id="filters"></div>
         <p class="soft" id="found" style="margin-top: 12px" aria-live="polite"></p>
@@ -551,8 +575,8 @@
       <p class="checked"></p>
     </footer>
     <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
-    <script src="engine.js?v=10"></script>
-    <script src="places.js?v=10"></script>
-    <script src="app.js?v=10"></script>
+    <script src="engine.js?v=11"></script>
+    <script src="places.js?v=11"></script>
+    <script src="app.js?v=11"></script>
   </body>
 </html>
