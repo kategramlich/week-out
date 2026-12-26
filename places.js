@@ -258,6 +258,13 @@ const Places = (() => {
       want = words(text.split(',')[0]);
     return !/^list of/i.test(title) && want.length > 0 && want.every((w) => has.some((h) => h.startsWith(w)));
   };
+  // Wikipedia's guess at the right spelling, or '' if it has none.
+  async function suggest(text) {
+    const j = await json(
+      `${WIKI}?action=query&list=search&srsearch=${encodeURIComponent(text)}&srinfo=suggestion&srlimit=1&srprop=&format=json&formatversion=2&origin=*`,
+    );
+    return j.query?.searchinfo?.suggestion || '';
+  }
   // One place by name, such as "Longwood Gardens", nearest first and within a day's drive.
   async function findSpot(text, here) {
     const j = await json(
@@ -352,6 +359,7 @@ const Places = (() => {
     sayHours,
     details,
     findSpot,
+    suggest,
     named,
     narrow,
     near,

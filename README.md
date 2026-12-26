@@ -17,6 +17,8 @@ A web app that picks five things to do near you each week and learns from what y
 - **My list:** everything you said yes to, with a calendar link for events that have a set time
 - **Browse:** search and filters. Nicknames like "umd" and "les mis" work, and so do some small typos.
 - **Add or explore:** search a town, a place or a topic such as jazz, then keep it or just look for now
+- **Typos:** searches with a spelling mistake are corrected
+- **Feedback:** a form on Home, and Report a mistake under every event, open a GitHub issue
 - **Tastes:** favorite kinds of events, price limit, places to include and late shows
 - **Back and Redo:** undo or repeat any tap, including ratings and settings
 - **Works like an app:** can be added to a phone's home screen, in maize and blue, pink and red, or periwinkle
@@ -67,6 +69,7 @@ Each event gets a score from those points. The app then picks one event at a tim
 | `styles.css` | Styles and the three color themes |
 | `app.js` | Tabs, lists, search, undo and saving |
 | `engine.js` | Scoring and picking, with no page code |
+| `spelling.js` | Typo correction, with no page code |
 | `places.js` | Town search and finding places nearby |
 | `events.json` | The event listings for the Bethesda area |
 | `manifest.json`, `icon.png` | Home screen name and icon |

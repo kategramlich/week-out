@@ -259,7 +259,7 @@
   }
   const short = (x) => long(x).replace(/^(\w{3})\w*, (\w{3})\w*/, (_, day, month) => `${day}, ${month}`);
   const links = (e) =>
-    `<div class="lk">${buy(e)}${dir(e)}${!e.place && e.url && e.url !== e.buy ? `<a href="${link(e.url)}">Website</a>` : ''}</div>`;
+    `<div class="lk">${buy(e)}${dir(e)}${!e.place && e.url && e.url !== e.buy ? `<a href="${link(e.url)}">Website</a>` : ''}</div>${e.custom ? '' : `<button class="report" data-wrong="${esc(e.title)}">Report a mistake</button>`}`;
   const looking = new Set();
   async function lookUp(id) {
     const e = evs.find((x) => x.id === id) || S.fb[id]?.s?.e;
@@ -624,17 +624,6 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       ].join(' '),
     ) +
     ' ';
-  const near = (a, b) => {
-    if (Math.abs(a.length - b.length) > 1) return false;
-    let i = 0;
-    while (i < a.length && a[i] === b[i]) i++;
-    return (
-      a.slice(i + 1) === b.slice(i + 1) ||
-      a.slice(i) === b.slice(i + 1) ||
-      a.slice(i + 1) === b.slice(i) ||
-      (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2))
-    );
-  };
   const SKIP = ['the', 'a', 'an', 'at', 'in', 'of', 'and', 'vs', 'to', 'for'];
   // Asking for comedy means comedians on a stage, not funny plays or movies.
   const COMEDY = /^(comedy|comedies|comedian|comedians|comic|comics|standup|stand|up|improv)$/;
@@ -653,14 +642,40 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       core = w.filter((x) => !FILLER.test(x)),
       ws = core.length ? core : w.length ? w : all;
     if (!ws.length) return list;
-    const H = list.map((e) => [e, hay(e)]),
-      hit = H.filter(([, s]) => ws.every((x) => s.includes(' ' + x)));
-    if (hit.length) return hit.map((x) => x[0]);
-    // Nothing exact: allow one wrong letter in longer words.
-    return H.filter(([, s]) => {
-      const t = s.split(' ');
-      return ws.every((x) => s.includes(' ' + x) || (x.length > 3 && t.some((y) => near(x, y))));
-    }).map((x) => x[0]);
+    return list.filter((e) => {
+      const h = hay(e);
+      return ws.every((x) => h.includes(' ' + x));
+    });
+  }
+  // Every word in the listings, plus common ones people search for.
+  let vocab = null,
+    vocabFor = null;
+  function lexicon() {
+    if (vocabFor === evs) return vocab;
+    vocab = new Map();
+    vocabFor = evs;
+    const learn = (text, n) => {
+      for (const w of plain(text).split(' ')) if (w.length > 3) vocab.set(w, (vocab.get(w) || 0) + n);
+    };
+    learn('comedy comedian improv standup concert concerts jazz opera ballet symphony musical theater', 20);
+    learn([...AREAS, ...Object.keys(COVERED)].join(' '), 20);
+    learn([...Object.values(CATS), ...Object.values(ALSO)].join(' '), 5);
+    for (const e of evs) learn([e.title, e.venue, ...e.tags].join(' '), 2);
+    for (const e of evs) learn(e.blurb, 1);
+    return vocab;
+  }
+  const fixed = (q) => {
+    const w = plain(q).split(' ').filter(Boolean);
+    return Spelling.fix(w, lexicon()).join(' ');
+  };
+  // Results for what was typed or, when there are none, for the corrected spelling.
+  function find(list, q) {
+    const hit = match(list, q);
+    if (hit.length || !q) return { hit, as: '' };
+    const as = fixed(q);
+    // Correct it only if that finds something somewhere, so filters can still come up empty.
+    if (as === plain(q).trim() || !match(evs, as).length) return { hit, as: '' };
+    return { hit: match(list, as), as };
   }
   function browse() {
     if (!loaded) return;
@@ -678,7 +693,7 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       from = f > from ? f : from;
       to = E.key(E.add(m, 6));
     } else if (w) to = E.key(E.add(n, +w));
-    const A = match(
+    const { hit, as } = find(
       evs.filter(
         (e) =>
           (!filter || cc(e.cat) === filter) &&
@@ -686,7 +701,8 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
           (q || (S.fb[e.id]?.v !== 'no' && S.fb[e.id]?.v !== 'bad')),
       ),
       q,
-    )
+    );
+    const A = hit
       .map((e) => {
         const o = E.occurs(e, from, to);
         return (
@@ -698,9 +714,8 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
         const f = (p) => (p.e.place ? '~' : p.e.run && p.e.run[0] <= from ? '' : p.k);
         return f(x) < f(y) ? -1 : f(x) > f(y) ? 1 : 0;
       });
-    $('found').textContent = eventsOnly
-      ? `${A.length} event${A.length === 1 ? '' : 's'}`
-      : `${A.length} thing${A.length === 1 ? '' : 's'} to do`;
+    const n1 = `${A.length} ${eventsOnly ? 'event' : 'thing'}${A.length === 1 ? '' : 's'}${eventsOnly ? '' : ' to do'}`;
+    $('found').innerHTML = as ? `Showing results for <b>${esc(as)}</b>. ${n1}` : n1;
     $('all').innerHTML =
       days(
         A.slice(0, shown).map((p) => [
@@ -1158,7 +1173,7 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       loaded = true;
       document.querySelectorAll('.checked').forEach((x) => {
         x.textContent = checked
-          ? `Events last checked ${fmt(E.day(checked), { month: 'long', day: 'numeric', year: 'numeric' })}.`
+          ? `Events last updated ${fmt(E.day(checked), { month: 'long', day: 'numeric', year: 'numeric' })}.`
           : '';
       });
       starter();
@@ -1244,11 +1259,18 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     if (!text) return say('Type a town or zip code first.');
     say('Searching');
     try {
-      const found = await Places.findTown(text);
+      let found = await Places.findTown(text);
+      if (!found.length) {
+        const as = await Places.suggest(text).catch(() => '');
+        if (as) found = await Places.findTown(as);
+        // Always ask before using a corrected town.
+        if (found.length === 1) found = [found[0], null];
+      }
       if (!found.length) return say('No town by that name. Check the spelling, or try a bigger town nearby.');
-      if (found.length === 1 || text.includes(',')) return await goTo(found[0]);
-      $('towns').innerHTML = '<p><b>Which one?</b></p><div class="row"></div>';
-      for (const t of found) {
+      if (found.length === 1 || (text.includes(',') && found[1] !== null)) return await goTo(found[0]);
+      $('towns').innerHTML =
+        `<p><b>${found[1] === null ? 'Did you mean this one?' : 'Which one?'}</b></p><div class="row"></div>`;
+      for (const t of found.filter(Boolean)) {
         const b = document.createElement('button');
         b.textContent = t.label;
         b.onclick = () => goTo(t);
@@ -1329,7 +1351,7 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
         null,
       );
   }
-  async function findToAdd(text) {
+  async function findToAdd(text, typed = '') {
     const box = $('found-add'),
       say = (t) => (box.innerHTML = `<p class="soft">${esc(t)}</p>`);
     if (!text) return say('Type a town, a place or a topic first.');
@@ -1337,7 +1359,30 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     const [towns, spots] = (
       await Promise.allSettled([Places.findTown(text), Places.findSpot(text, here)])
     ).map((x) => x.value || []);
-    box.innerHTML = '';
+    // A wrong spelling: switch to the right one if nothing matched, or offer it if something did.
+    if (!typed) {
+      const near = fixed(text),
+        better = near !== plain(text).trim() && (covered(near) || match(evs, near).length) ? near : '',
+        nothing = !towns.length && !spots.length && !covered(text) && !match(evs, text).length;
+      if (nothing) {
+        const as = better || (await Places.suggest(text).catch(() => ''));
+        if (as && plain(as) !== plain(text)) return findToAdd(as, text);
+      }
+      box.innerHTML = '';
+      if (
+        !nothing &&
+        better &&
+        !match(evs, text).length &&
+        !covered(text) &&
+        (covered(better) || isComedy(better))
+      ) {
+        box.innerHTML = `<p>Did you mean <button class="mean">${esc(cap(better))}</button>?</p>`;
+        box.querySelector('.mean').onclick = () => {
+          $('addtext').value = cap(better);
+          findToAdd(better, text);
+        };
+      }
+    } else box.innerHTML = `<p class="soft">Showing results for <b>${esc(text)}</b>.</p>`;
     const group = (title, k, list) => {
       if (!list.length) return;
       box.insertAdjacentHTML('beforeend', `<p><b>${title}</b></p>`);
@@ -1386,13 +1431,13 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     // For anything too small to be found, such as a favorite cafe.
     group('Not there?', 'spots', [
       [
-        text,
+        typed || text,
         'Save it by name',
         {
-          id: 'c' + name.replace(/[^a-z0-9]+/g, '-'),
+          id: 'c' + (typed || text).toLowerCase().replace(/[^a-z0-9]+/g, '-'),
           place: true,
           custom: true,
-          title: text,
+          title: typed || text,
           cat: 'local',
           tags: ['your places'],
           area: MINE,
@@ -1402,12 +1447,88 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
           run: ['2000-01-01', '9999-12-31'],
           fame: 0.5,
           url: '',
-          buy: 'https://www.google.com/search?q=' + encodeURIComponent(text + ' hours'),
+          buy: 'https://www.google.com/search?q=' + encodeURIComponent((typed || text) + ' hours'),
           buyLabel: 'Look it up',
         },
       ],
     ]);
   }
+  // Feedback. A personal page opens a text message to the person who sent it, and the public page opens a
+  // GitHub issue. Either way it is written here first, and nothing is sent until the person sends it.
+  const REPO = 'https://github.com/kategramlich/week-out';
+  const owner = (eventsOnly && (params.get('from') || '').trim().slice(0, 30)) || '';
+  const KIND = {
+    bug: ['Problem', 'What happened, and what did you expect?', 'bug'],
+    change: ['Change', 'What would you change, and why?', 'enhancement'],
+    idea: ['New idea', 'What would you like it to do?', 'enhancement'],
+  };
+  let kindOf = 'bug';
+  function feedback() {
+    $('fbkinds').innerHTML = Object.entries(KIND)
+      .map(([k, [t]]) => `<button type="button" data-fb="${k}" aria-pressed="${k === kindOf}">${t}</button>`)
+      .join('');
+    $('fbtext').placeholder = KIND[kindOf][1];
+  }
+  const note = () => `${KIND[kindOf][0]}: ${$('fbtext').value.trim()}`;
+  $('fbkinds').onclick = (ev) => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    kindOf = b.dataset.fb;
+    feedback();
+  };
+  $('fbsend').textContent = eventsOnly ? `Text it${owner ? ' to ' + owner : ''}` : 'Send on GitHub';
+  $('fbhow').textContent = eventsOnly
+    ? `This opens a text message with your note in it. Choose ${owner || 'who to send it to'} and tap send.`
+    : 'This opens GitHub, where you need a free account and anyone can read it. Leave out private details.';
+  const written = () => {
+    if ($('fbtext').value.trim()) return true;
+    $('fbtext').focus();
+    toast('Write a few words first', null);
+    return false;
+  };
+  $('fbform').onsubmit = (ev) => {
+    ev.preventDefault();
+    if (!written()) return;
+    if (eventsOnly) {
+      location.href = 'sms:?&body=' + encodeURIComponent(`Week Out. ${note()}`);
+      return;
+    }
+    const text = $('fbtext').value.trim(),
+      q = new URLSearchParams({
+        title: `${KIND[kindOf][0]}: ${text.split('\n')[0].slice(0, 60)}`,
+        body: text + (kindOf === 'bug' ? `\n\nBrowser: ${navigator.userAgent}` : ''),
+        labels: KIND[kindOf][2],
+      });
+    window.open(`${REPO}/issues/new?${q}`, '_blank', 'noopener');
+  };
+  $('fbcopy').onclick = async () => {
+    if (!written()) return;
+    try {
+      await navigator.clipboard.writeText(note());
+      toast('Copied. Paste it into any message.', null);
+    } catch {
+      $('fbtext').select();
+      toast('Press and hold the text to copy it', null);
+    }
+  };
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-wrong], [data-tofb]');
+    if (!b) return;
+    if (b.dataset.wrong) {
+      kindOf = 'bug';
+      $('fbtext').value = `${b.dataset.wrong}: `;
+    }
+    feedback();
+    if (tab !== 'home') {
+      location.hash = 'home';
+      route();
+    }
+    setTimeout(() => {
+      $('feedback').scrollIntoView({ block: 'start' });
+      $('fbtext').focus({ preventScroll: true });
+    }, 60);
+  });
+  feedback();
   $('addform').onsubmit = (ev) => {
     ev.preventDefault();
     findToAdd($('addtext').value.trim().slice(0, 60));

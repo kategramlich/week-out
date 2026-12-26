@@ -833,3 +833,39 @@ footer.w {
   opacity: 0;
   cursor: pointer;
 }
+
+#feedback {
+  scroll-margin-top: 64px;
+}
+#fbtext {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  padding: 12px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  resize: vertical;
+}
+#fbhow {
+  margin-top: 10px;
+}
+.report {
+  margin-top: 10px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  font-size: 14px;
+  font-weight: 400;
+  text-decoration: underline;
+}
+.mean {
+  padding: 6px 12px;
+}
+
+#fbkinds {
+  margin-top: 12px;
+}
