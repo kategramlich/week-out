@@ -265,7 +265,8 @@ nav em {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 10px;
+  padding: 6px 8px;
+  white-space: nowrap;
   color: var(--link);
 }
 #bar button:disabled {
@@ -868,4 +869,36 @@ footer.w {
 
 #fbkinds {
   margin-top: 12px;
+}
+
+#guide {
+  width: min(520px, calc(100vw - 28px));
+  max-height: calc(100dvh - 40px);
+  margin: auto;
+  padding: 22px 20px;
+  border: 0;
+  border-radius: 18px;
+  color: var(--ink);
+  background: #fff;
+  overflow: auto;
+}
+#guide::backdrop {
+  background: rgb(0 0 0 / 45%);
+}
+#guide ol {
+  margin: 12px 0 18px;
+  padding-left: 22px;
+}
+#guide li {
+  margin-bottom: 11px;
+}
+#guide li b {
+  color: var(--link);
+}
+
+@media (max-width: 370px) {
+  #bar button {
+    gap: 4px;
+    padding-inline: 5px;
+  }
 }

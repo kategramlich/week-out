@@ -942,6 +942,7 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       .join(''));
   $('q').oninput = () => {
     shown = 12;
+    recheck(800);
     if (filter && $('q').value.trim()) {
       filter = '';
       draw();
@@ -949,6 +950,7 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
   };
   $('when').onchange = $('inarea').onchange = () => {
     shown = 12;
+    recheck(0);
     browse();
   };
   let loadedOnce = false;
@@ -985,6 +987,13 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
   });
   addEventListener('hashchange', route);
   $('back').onclick = () => step(past, ahead);
+  $('howto').onclick = () => {
+    $('guide').showModal();
+    $('guide').scrollTop = 0;
+  };
+  $('guide-close').onclick = () => $('guide').close();
+  // A tap outside the box closes it too.
+  $('guide').onclick = (ev) => ev.target === $('guide') && $('guide').close();
   $('fwd').onclick = () => step(ahead, past);
   $('load').onclick = async () => {
     const b = $('load');
@@ -992,7 +1001,7 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     b.setAttribute('aria-busy', 'true');
     const ok = await load(true);
     b.removeAttribute('aria-busy');
-    toast(ok ? 'Everything is up to date' : 'Could not reload. Check your connection.', null);
+    toast(ok ? 'Updated just now' : 'Could not reload. Check your connection.', null);
   };
 
   // A personal link such as ?for=Sam&from=Alex adds a short note to the home page.
@@ -1059,17 +1068,57 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
   paint();
 
   // Events come from this site; places come from Places. Either one can fail without losing the other.
+  // When this device last got the newest list, shown at the bottom of every tab and under Browse.
+  let freshAt = 0,
+    lastList = '';
+  const updated = () => {
+    if (!freshAt) return '';
+    if (Date.now() - freshAt < 9e4) return 'Updated just now';
+    const t = new Date(freshAt),
+      day = E.key(t) === tk() ? '' : `${fmt(t, { month: 'short', day: 'numeric' })}, `;
+    return `Updated ${day}${t.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).toLowerCase()}`;
+  };
+  function stamp() {
+    const added = checked
+      ? ` Newest events added ${fmt(E.day(checked), { month: 'long', day: 'numeric' })}.`
+      : '';
+    document
+      .querySelectorAll('.checked')
+      .forEach((x) => (x.textContent = freshAt ? `${updated()}.${added}` : ''));
+    $('fresh').textContent = updated();
+  }
+  setInterval(stamp, 3e4);
+  // Searching also looks for a newer list. It only redraws if something changed.
+  let soon;
+  function recheck(wait) {
+    clearTimeout(soon);
+    soon = setTimeout(async () => {
+      try {
+        const res = await fetch('events.json', { cache: 'no-cache' });
+        if (!res.ok) return;
+        const text = await res.text();
+        freshAt = Date.now();
+        if (lastList && text !== lastList) await load();
+        else stamp();
+      } catch {
+        // Offline: keep the old time, since nothing was updated.
+      }
+    }, wait);
+  }
   async function getEvents() {
     const from = (at) => Places.miles(here.lat, here.lon, at[0], at[1]),
       all = eventsOnly || from([HOME.lat, HOME.lon]) < 12,
       some = Object.keys(AT).filter((x) => from(AT[x]) < 15);
     if (!all && !some.length) {
       checked = '';
+      freshAt = Date.now();
       return [];
     }
     const r = await fetch('events.json', { cache: 'no-cache' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
-    const j = await r.json();
+    lastList = await r.text();
+    const j = JSON.parse(lastList);
+    freshAt = Date.now();
     checked = j.checked;
     return (j.events || []).filter(
       (e) =>
@@ -1171,11 +1220,7 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       const ids = new Set();
       evs = parts.flat().filter((e) => !ids.has(e.id) && ids.add(e.id));
       loaded = true;
-      document.querySelectorAll('.checked').forEach((x) => {
-        x.textContent = checked
-          ? `Events last updated ${fmt(E.day(checked), { month: 'long', day: 'numeric', year: 'numeric' })}.`
-          : '';
-      });
+      stamp();
       starter();
       tiles();
       draw();
@@ -1514,6 +1559,7 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
   document.addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-wrong], [data-tofb]');
     if (!b) return;
+    if ($('guide').open) $('guide').close();
     if (b.dataset.wrong) {
       kindOf = 'bug';
       $('fbtext').value = `${b.dataset.wrong}: `;
@@ -1531,6 +1577,7 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
   feedback();
   $('addform').onsubmit = (ev) => {
     ev.preventDefault();
+    recheck(0);
     findToAdd($('addtext').value.trim().slice(0, 60));
   };
   drawAdded();
