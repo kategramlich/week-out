@@ -58,6 +58,7 @@
     Frederick: [39.41, -77.41],
     'Northern Virginia': [38.85, -77.2],
   };
+  const LAST = 90; // how many days ahead a single day can be
   const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
   const MINE = 'Places you added',
     ADDED = 'weekout:added';
@@ -183,6 +184,9 @@
     'The National Theatre': 'The National Theatre, 1321 Pennsylvania Ave NW, Washington, DC 20004',
     'Harman Hall': 'Harman Hall, 610 F St NW, Washington, DC 20004',
     "Ford's Theatre": "Ford's Theatre, 511 10th St NW, Washington, DC 20004",
+    'DC Improv': 'DC Improv, 1140 Connecticut Ave NW, Washington, DC 20036',
+    'DAR Constitution Hall': 'DAR Constitution Hall, 1776 D St NW, Washington, DC 20006',
+    'Maryland Hall': 'Maryland Hall, 801 Chase St, Annapolis, MD 21401',
     'Studio Theatre': 'Studio Theatre, 1501 14th St NW, Washington, DC 20005',
     'Warner Theatre': 'Warner Theatre, 513 13th St NW, Washington, DC 20004',
     'Keegan Theatre': 'Keegan Theatre, 1742 Church St NW, Washington, DC 20036',
@@ -370,7 +374,8 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       when: p.when,
       sc,
       title: e.title,
-      why: p.why,
+      why:
+        p.why || (e.since && e.since <= tk() && e.since > E.key(E.add(today(), -8)) ? 'New this week' : ''),
       meta: `${t} · ${at(e)}`,
       body: `<div data-info="${esc(e.id)}">${info(e)}${links(e)}</div>`,
     });
@@ -442,11 +447,12 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       `Good ${h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening'}! Here's ${eventsOnly ? "what's on" : 'what to do'} around ${eventsOnly ? 'Bethesda, DC and nearby' : here.name}.`;
     $('where-now').textContent = here.label;
     $('wkname').textContent = wk === 0 ? 'This week' : wk === 1 ? 'Next week' : 'Week of';
-    $('wkdates').textContent =
-      one === null ? range(a, b) : fmt(E.day(a), { weekday: 'short', month: 'short', day: 'numeric' });
-    if (one !== null) $('wkname').textContent = one === 0 ? 'Today' : one === 1 ? 'Tomorrow' : 'One day';
+    $('wkdates').textContent = one === null ? range(a, b) : fmt(E.day(a), { month: 'long', day: 'numeric' });
+    if (one !== null)
+      $('wkname').textContent =
+        one === 0 ? 'Today' : one === 1 ? 'Tomorrow' : fmt(E.day(a), { weekday: 'long' });
     $('prev').disabled = !(one ?? wk);
-    $('next').disabled = one === null ? wk >= 8 : one >= 60;
+    $('next').disabled = one === null ? wk >= 8 : one >= LAST;
     $('prev').setAttribute('aria-label', one === null ? 'Previous week' : 'Previous day');
     $('next').setAttribute('aria-label', one === null ? 'Next week' : 'Next day');
     const isNew = !S.pt && !Object.values(S.fb).some((f) => f.v);
@@ -523,7 +529,13 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     $('few').hidden = !later || !P.length;
     $('few').textContent =
       `${listing ? `No ${[only ? own || CATS[only].toLowerCase() : 'events', spot].filter(Boolean).join(' in ')}` : 'Nothing left'} ${one === null ? 'this week' : 'that day'}. Here is what's coming up next.`;
-    $('byday').setAttribute('aria-pressed', one !== null);
+    $('whole').setAttribute('aria-pressed', one === null);
+    $('byday').setAttribute('aria-pressed', one === 0);
+    $('dayname').textContent = one ? fmt(E.day(a), { month: 'short', day: 'numeric' }) : 'Pick a day';
+    $('day').parentNode.classList.toggle('on', !!one);
+    $('day').min = tk();
+    $('day').max = E.key(E.add(today(), LAST));
+    $('day').value = one ? a : '';
     $('spot').innerHTML = options(spots, spot);
     $('kind').innerHTML = [['', 'Mix'], ...topics]
       .map(([k, t]) => `<button data-k="${k}" aria-pressed="${only === k}">${t}</button>`)
@@ -531,7 +543,7 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     $('picks-tip').textContent = listing
       ? 'Everything that matches. Tap Mix or choose Everywhere to see more.'
       : one === null
-        ? 'A mix for the week. Choose a topic, an area or just today to narrow it down.'
+        ? 'A mix for the week. Choose a topic, an area or a day to narrow it down.'
         : 'A mix of what you can do that day.';
     $('picks-list').innerHTML =
       days(
@@ -624,10 +636,22 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     );
   };
   const SKIP = ['the', 'a', 'an', 'at', 'in', 'of', 'and', 'vs', 'to', 'for'];
+  // Asking for comedy means comedians on a stage, not funny plays or movies.
+  const COMEDY = /^(comedy|comedies|comedian|comedians|comic|comics|standup|stand|up|improv)$/;
+  const FILLER = /^(live|show|shows|event|events|night|nights|ticket|tickets|club|clubs)$/;
+  const isComedy = (q) => {
+    const w = plain(q)
+      .split(' ')
+      .filter((x) => x && !SKIP.includes(x) && !FILLER.test(x));
+    return w.length > 0 && w.every((x) => COMEDY.test(x)) && w.join(' ') !== 'up' && w.join(' ') !== 'stand';
+  };
   function match(list, q) {
+    if (isComedy(q)) return list.filter((e) => e.tags.includes('live comedy'));
     const all = plain(q).split(' ').filter(Boolean),
       w = all.filter((x) => !SKIP.includes(x)),
-      ws = w.length ? w : all;
+      // "Jazz shows" should find jazz, but a search for only "live" still works.
+      core = w.filter((x) => !FILLER.test(x)),
+      ws = core.length ? core : w.length ? w : all;
     if (!ws.length) return list;
     const H = list.map((e) => [e, hay(e)]),
       hit = H.filter(([, s]) => ws.every((x) => s.includes(' ' + x)));
@@ -865,12 +889,27 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     asking = null;
     draw();
   };
-  $('byday').onclick = () => {
+  const setDay = (n) => {
+    if (n === one) return;
     mark();
-    one = one === null ? 0 : null;
-    if (one === null) wk = 0;
+    one = n;
+    if (n === null) wk = 0;
     asking = null;
     draw();
+  };
+  $('whole').onclick = () => setDay(null);
+  $('byday').onclick = () => setDay(0);
+  // The real date box sits on top of the button, so a tap opens the phone's own calendar.
+  $('day').onclick = () => {
+    try {
+      $('day').showPicker();
+    } catch {}
+  };
+  $('day').onchange = () => {
+    if (!$('day').value) return draw();
+    const n = Math.round((E.day($('day').value) - E.day(tk())) / 864e5);
+    if (n >= 0 && n <= LAST) setDay(n);
+    else draw();
   };
   $('spot').onchange = () => {
     mark();
@@ -1052,10 +1091,52 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     const a = JSON.parse(localStorage.getItem(ADDED));
     if (Array.isArray(a?.towns) && Array.isArray(a?.spots)) added = { topics: [], ...a };
   } catch {}
+  // Words that name somewhere already covered, so they are a place and not a topic.
+  const COVERED = {
+    bethesda: 'Downtown Bethesda',
+    dc: 'Washington, DC',
+    washington: 'Washington, DC',
+    'washington dc': 'Washington, DC',
+    georgetown: 'Washington, DC',
+    virginia: 'Northern Virginia',
+    va: 'Northern Virginia',
+    nova: 'Northern Virginia',
+    arlington: 'Northern Virginia',
+    alexandria: 'Northern Virginia',
+    fairfax: 'Northern Virginia',
+    tysons: 'Northern Virginia',
+    vienna: 'Wolf Trap',
+    ...Object.fromEntries(AREAS.map((a) => [plain(a).trim(), a])),
+  };
+  const covered = (text) => {
+    const full = plain(text).trim();
+    return COVERED[full] || COVERED[plain(text.split(',')[0]).trim()] || '';
+  };
+  // An added town joins its area when there is one, so Annapolis is not listed twice.
+  const areaOf = (t) =>
+    AREAS.includes(t.name) ? t.name : t.name === 'Washington' ? 'Washington, DC' : t.label;
+  // Earlier versions could save a place as a topic, or comedy under several names.
+  const topicName = (x) => {
+    if (isComedy(x)) return 'live comedy';
+    const w = x.toLowerCase().split(/\s+/),
+      core = w.filter((y) => !FILLER.test(y));
+    return (core.length && core[0] !== 'music' ? core : w).join(' ');
+  };
+  added.topics = added.topics
+    .map((x) => ({ ...x, name: topicName(x.name) }))
+    .filter(
+      (x, i, all) =>
+        !covered(x.name) &&
+        !added.towns.some((t) => plain(t.name) === plain(x.name) || plain(t.label) === plain(x.name)) &&
+        all.findIndex((y) => y.name === x.name) === i,
+    );
+  // On an events-only page, museums and parks go under Local fun, so adding a place never adds a tab.
+  const fold = (p) =>
+    eventsOnly && ['museums', 'outdoors', 'landmarks'].includes(p.cat) ? { ...p, cat: 'local' } : p;
   const townPlaces = async (t, fresh) =>
-    (await around(t, fresh)).map((p) => ({
+    (await around(t, fresh)).map(fold).map((p) => ({
       ...p,
-      area: t.label,
+      area: areaOf(t),
       near: t.name,
       venue: p.venue === 'Right in town' ? `In ${t.name}` : p.venue.replace('away', `from ${t.name}`),
     }));
@@ -1065,7 +1146,7 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       jobs = [
         getEvents(),
         eventsOnly ? [] : around(here, fresh),
-        added.spots,
+        added.spots.map(fold),
         ...added.towns.map((t) => townPlaces(t, fresh)),
       ].map((x) => Promise.resolve(x)),
       parts = jobs.map(() => []);
@@ -1232,7 +1313,7 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
       mark();
       moving = true;
       only = k === 'topics' ? 't:' + x.name : '';
-      spot = k === 'topics' ? '' : k === 'towns' ? x.label : MINE;
+      spot = k === 'topics' ? '' : k === 'towns' ? areaOf(x) : MINE;
       one = null;
       wk = 0;
       location.hash = 'picks';
@@ -1240,7 +1321,7 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
     } else draw();
     if (k === 'towns')
       toast(
-        evs.some((e) => e.area === name)
+        evs.some((e) => e.place && e.area === areaOf(x))
           ? brief
             ? `Showing ${name} for now`
             : `${name} added`
@@ -1269,9 +1350,29 @@ ${asking === k ? `<div class="ask"><b>What put you off?</b><div class="row">${WH
         box.append(row);
       }
     };
-    const n = match(evs, text).length,
-      name = text.toLowerCase();
+    const name = topicName(text),
+      here1 = covered(text),
+      isTown = towns.some((t) => plain(t.name) === plain(text.split(',')[0])),
+      // If it is also the name of a town, only call it a topic when events are tagged with it.
+      about = isTown ? evs.filter((e) => e.tags.some((t) => plain(t) === plain(name))) : match(evs, name),
+      n = here1 ? 0 : about.length;
     group('Topic', 'topics', n ? [[cap(name), `${n} thing${n === 1 ? '' : 's'} to do`, { name }]] : []);
+    if (here1) {
+      box.insertAdjacentHTML(
+        'beforeend',
+        `<p><b>Already included</b></p><div class="addrow"><span>${esc(here1)}<small>Its events are in your picks</small></span><button>See it</button></div>`,
+      );
+      box.lastChild.lastChild.onclick = () => {
+        mark();
+        moving = true;
+        only = '';
+        spot = here1;
+        one = null;
+        wk = 0;
+        location.hash = 'picks';
+        route();
+      };
+    }
     group(
       'Whole town',
       'towns',

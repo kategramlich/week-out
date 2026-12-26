@@ -13,7 +13,7 @@ A web app that picks five things to do near you each week and learns from what y
 ## What it does
 
 - **Any town:** it asks where you want to go out first. Search by city or zip code, or use your location.
-- **Picks:** five ideas a week, grouped by day, with links to tickets and directions. Filter by topic or area, or switch to a single day
+- **Picks:** five ideas a week, grouped by day, with links to tickets and directions. Filter by topic or area, or pick any single day
 - **My list:** everything you said yes to, with a calendar link for events that have a set time
 - **Browse:** search and filters. Nicknames like "umd" and "les mis" work, and so do some small typos.
 - **Add or explore:** search a town, a place or a topic such as jazz, then keep it or just look for now
@@ -113,6 +113,8 @@ Add an entry to `events.json`, then run `npm run check`.
 - `cat` is `theater`, `movies`, `sports`, `music` or `local`.
 - Use `"run": ["2027-01-10", "2027-02-01"]` in place of `dates` for something open many days.
 - `price` can be `null`. `buy`, `hours`, `cost` and `tips` can be left out. `about` is required.
+- `since` is the date an event was added. It shows "New this week" for about a week.
+- Tag stand-up, improv and sketch shows `live comedy`, so a search for comedy finds them and not plays or movies.
 - A `run` can have `closed`, a list of weekdays with no shows, from 0 for Sunday to 6 for Saturday.
 
 ## Personal links

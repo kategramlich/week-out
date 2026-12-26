@@ -235,12 +235,12 @@
 {
 "id": "secondcity",
 "title": "The Second City",
-"cat": "theater",
+"cat": "local",
 "area": "Wolf Trap",
 "venue": "The Barns at Wolf Trap",
 "url": "https://www.wolftrap.org/show/2627barns/021727/",
 "tags": [
-"comedy",
+"live comedy",
 "intimate venue"
 ],
 "blurb": "Sketch and improv from the famous Chicago comedy company.",
@@ -3317,12 +3317,12 @@
 {
 "id": "jokoy",
 "title": "Jo Koy",
-"cat": "theater",
+"cat": "local",
 "area": "Baltimore",
 "venue": "The Lyric Baltimore",
 "url": "https://www.lyricbaltimore.com/",
 "tags": [
-"comedy"
+"live comedy"
 ],
 "blurb": "Stand-up comedy about family.",
 "price": null,
@@ -3548,6 +3548,521 @@
 "buy": "https://weinbergcenter.org/performances/",
 "buyLabel": "Find tickets",
 "about": "Seven singers make every sound with their voices, even the drums and guitars."
+},
+{
+"id": "ci-grant",
+"title": "Red Grant",
+"cat": "local",
+"area": "Washington, DC",
+"venue": "DC Improv",
+"url": "https://www.dcimprov.com/shows/main-showroom/red-grant",
+"tags": [
+"live comedy",
+"intimate venue"
+],
+"blurb": "Stand-up from a DC favorite.",
+"price": null,
+"dates": [
+"2026-12-26",
+"2026-12-27"
+],
+"buy": "https://www.dcimprov.com/shows/main-showroom/red-grant",
+"about": "A DC-born comedian does stand-up at the city's best-known comedy club.",
+"since": "2026-12-26"
+},
+{
+"id": "ci-davis",
+"title": "Ryan Davis",
+"cat": "local",
+"area": "Washington, DC",
+"venue": "DC Improv",
+"url": "https://www.dcimprov.com/shows/main-showroom/ryan-davis",
+"tags": [
+"live comedy",
+"intimate venue"
+],
+"blurb": "High-energy stand-up to start the year.",
+"price": null,
+"dates": [
+"2027-01-01T19:00",
+"2027-01-01T21:30",
+"2027-01-02T19:00",
+"2027-01-03"
+],
+"buy": "https://www.dcimprov.com/shows/main-showroom/ryan-davis",
+"about": "Comedian Ryan Davis plays the main room for New Year's weekend.",
+"since": "2026-12-26"
+},
+{
+"id": "ci-showcase",
+"title": "Stand-Up Showcase",
+"cat": "local",
+"area": "Washington, DC",
+"venue": "DC Improv",
+"url": "https://www.dcimprov.com/shows/lounge-showroom/showcase-0101",
+"tags": [
+"live comedy",
+"intimate venue"
+],
+"blurb": "Four comedians in one night.",
+"price": null,
+"dates": [
+"2027-01-01",
+"2027-01-02",
+"2027-01-03",
+"2027-01-15",
+"2027-01-16",
+"2027-01-22",
+"2027-01-23",
+"2027-01-24",
+"2027-01-29",
+"2027-01-30",
+"2027-01-31"
+],
+"buy": "https://www.dcimprov.com/shows/lounge-showroom/showcase-0101",
+"about": "Four comics each do a set in the smaller lounge. The lineup changes each weekend.",
+"since": "2026-12-26"
+},
+{
+"id": "ci-openmic",
+"title": "Open Mic Night",
+"cat": "local",
+"area": "Washington, DC",
+"venue": "DC Improv",
+"url": "https://www.dcimprov.com/shows/main-showroom/open-mic-night",
+"tags": [
+"live comedy",
+"intimate venue"
+],
+"blurb": "Local comics try out new jokes, for free.",
+"price": 0,
+"dates": [
+"2027-01-06T19:30"
+],
+"buy": "https://www.dcimprov.com/shows/main-showroom/open-mic-night",
+"about": "Local comedians take turns trying new material on the main stage.",
+"cost": "Free",
+"since": "2026-12-26"
+},
+{
+"id": "ci-rowland",
+"title": "Michael Rowland",
+"cat": "local",
+"area": "Washington, DC",
+"venue": "DC Improv",
+"url": "https://www.dcimprov.com/shows/lounge-showroom/michael-rowland",
+"tags": [
+"live comedy",
+"intimate venue"
+],
+"blurb": "A comedian making his DC Improv debut.",
+"price": null,
+"dates": [
+"2027-01-07",
+"2027-01-08",
+"2027-01-09"
+],
+"buy": "https://www.dcimprov.com/shows/lounge-showroom/michael-rowland",
+"about": "Comedian and actor Michael Rowland plays the small lounge.",
+"since": "2026-12-26"
+},
+{
+"id": "ci-yo",
+"title": "Michael Yo",
+"cat": "local",
+"area": "Washington, DC",
+"venue": "DC Improv",
+"url": "https://www.dcimprov.com/shows/main-showroom/michael-yo",
+"tags": [
+"live comedy",
+"intimate venue"
+],
+"blurb": "Stories about marriage and kids.",
+"price": null,
+"dates": [
+"2027-01-14"
+],
+"buy": "https://www.dcimprov.com/shows/main-showroom/michael-yo",
+"about": "A high-energy comedian who tells stories about marriage, parenting and growing up Black and Korean.",
+"since": "2026-12-26"
+},
+{
+"id": "ci-jam",
+"title": "Can I Get a Yes And: Improv Jam",
+"cat": "local",
+"area": "Washington, DC",
+"venue": "DC Improv",
+"url": "https://www.dcimprov.com/shows/lounge-showroom/yes-and-jam-2",
+"tags": [
+"live comedy",
+"intimate venue"
+],
+"blurb": "Made-up-on-the-spot comedy.",
+"price": null,
+"dates": [
+"2027-01-14"
+],
+"buy": "https://www.dcimprov.com/shows/lounge-showroom/yes-and-jam-2",
+"about": "Improv players make up scenes on the spot, so no two nights are the same.",
+"since": "2026-12-26"
+},
+{
+"id": "ci-roywood",
+"title": "Roy Wood Jr.",
+"cat": "local",
+"area": "Washington, DC",
+"venue": "DC Improv",
+"url": "https://www.dcimprov.com/shows/main-showroom/roy-wood-jr",
+"tags": [
+"live comedy",
+"intimate venue"
+],
+"blurb": "The former Daily Show correspondent does stand-up.",
+"price": null,
+"dates": [
+"2027-01-15",
+"2027-01-16",
+"2027-01-17"
+],
+"buy": "https://www.dcimprov.com/shows/main-showroom/roy-wood-jr",
+"about": "Smart, funny stand-up about news and everyday life from the former Daily Show correspondent.",
+"since": "2026-12-26"
+},
+{
+"id": "ci-warburton",
+"title": "Patrick Warburton",
+"cat": "local",
+"area": "Washington, DC",
+"venue": "DC Improv",
+"url": "https://www.dcimprov.com/shows/main-showroom/patrick-warburton",
+"tags": [
+"live comedy",
+"intimate venue"
+],
+"blurb": "Puddy from Seinfeld does stand-up.",
+"price": null,
+"dates": [
+"2027-01-18"
+],
+"buy": "https://www.dcimprov.com/shows/main-showroom/patrick-warburton",
+"about": "The deep-voiced actor who played Puddy on Seinfeld and Joe on Family Guy does stand-up.",
+"since": "2026-12-26"
+},
+{
+"id": "ci-damon",
+"title": "Damon Williams",
+"cat": "local",
+"area": "Washington, DC",
+"venue": "DC Improv",
+"url": "https://www.dcimprov.com/shows/main-showroom/damon-williams",
+"tags": [
+"live comedy",
+"intimate venue"
+],
+"blurb": "One night of stand-up.",
+"price": null,
+"dates": [
+"2027-01-21"
+],
+"buy": "https://www.dcimprov.com/shows/main-showroom/damon-williams",
+"about": "Comedian Damon Williams headlines the main room for one night.",
+"since": "2026-12-26"
+},
+{
+"id": "ci-treyger",
+"title": "Liza Treyger",
+"cat": "local",
+"area": "Washington, DC",
+"venue": "DC Improv",
+"url": "https://www.dcimprov.com/shows/main-showroom/liza-treyger",
+"tags": [
+"live comedy",
+"intimate venue"
+],
+"blurb": "Blunt, fast stand-up.",
+"price": null,
+"dates": [
+"2027-01-22",
+"2027-01-23"
+],
+"buy": "https://www.dcimprov.com/shows/main-showroom/liza-treyger",
+"about": "New York comedian Liza Treyger does honest stand-up aimed at adults.",
+"since": "2026-12-26"
+},
+{
+"id": "ci-robinson",
+"title": "Craig Robinson",
+"cat": "local",
+"area": "Washington, DC",
+"venue": "DC Improv",
+"url": "https://www.dcimprov.com/shows/main-showroom/craig-robinson",
+"tags": [
+"live comedy",
+"intimate venue"
+],
+"blurb": "Darryl from The Office, with jokes and piano.",
+"price": null,
+"dates": [
+"2027-01-28",
+"2027-01-29",
+"2027-01-30",
+"2027-01-31"
+],
+"buy": "https://www.dcimprov.com/shows/main-showroom/craig-robinson",
+"about": "The actor who played Darryl on The Office mixes stand-up with songs at the piano.",
+"since": "2026-12-26"
+},
+{
+"id": "ci-kasher",
+"title": "Moshe Kasher",
+"cat": "local",
+"area": "Washington, DC",
+"venue": "DC Improv",
+"url": "https://www.dcimprov.com/shows/main-showroom/moshe-kasher",
+"tags": [
+"live comedy",
+"intimate venue"
+],
+"blurb": "Quick, clever stand-up.",
+"price": null,
+"dates": [
+"2027-02-04",
+"2027-02-05",
+"2027-02-06"
+],
+"buy": "https://www.dcimprov.com/shows/main-showroom/moshe-kasher",
+"about": "Comedian and writer Moshe Kasher is known for talking with the crowd.",
+"since": "2026-12-26"
+},
+{
+"id": "ci-redd",
+"title": "Chris Redd",
+"cat": "local",
+"area": "Washington, DC",
+"venue": "DC Improv",
+"url": "https://www.dcimprov.com/shows/main-showroom/chris-redd",
+"tags": [
+"live comedy",
+"intimate venue"
+],
+"blurb": "A former Saturday Night Live cast member.",
+"price": null,
+"dates": [
+"2027-02-11",
+"2027-02-12",
+"2027-02-13"
+],
+"buy": "https://www.dcimprov.com/shows/main-showroom/chris-redd",
+"about": "The former Saturday Night Live cast member does stand-up.",
+"since": "2026-12-26"
+},
+{
+"id": "ci-brunch",
+"title": "Valentine's Comedy Brunch",
+"cat": "local",
+"area": "Washington, DC",
+"venue": "DC Improv",
+"url": "https://www.dcimprov.com/shows/main-showroom/showcase-0214",
+"tags": [
+"live comedy",
+"intimate venue"
+],
+"blurb": "Six comics on a Sunday afternoon.",
+"price": null,
+"dates": [
+"2027-02-14T14:00"
+],
+"buy": "https://www.dcimprov.com/shows/main-showroom/showcase-0214",
+"about": "Six comedians perform in the afternoon on Valentine's Day.",
+"since": "2026-12-26"
+},
+{
+"id": "ci-byer",
+"title": "Nicole Byer",
+"cat": "local",
+"area": "Washington, DC",
+"venue": "DC Improv",
+"url": "https://www.dcimprov.com/shows/main-showroom/nicole-byer",
+"tags": [
+"live comedy",
+"intimate venue"
+],
+"blurb": "The host of Nailed It! does stand-up.",
+"price": null,
+"dates": [
+"2027-02-18",
+"2027-02-19",
+"2027-02-20",
+"2027-02-21"
+],
+"buy": "https://www.dcimprov.com/shows/main-showroom/nicole-byer",
+"about": "The cheerful host of the baking show Nailed It! does stand-up for adults.",
+"since": "2026-12-26"
+},
+{
+"id": "ci-roast",
+"title": "The Washington Roast",
+"cat": "local",
+"area": "Washington, DC",
+"venue": "DC Improv",
+"url": "https://www.dcimprov.com/shows/main-showroom/washington-roast-2",
+"tags": [
+"live comedy",
+"intimate venue"
+],
+"blurb": "Comics roast both political parties.",
+"price": null,
+"dates": [
+"2027-02-25"
+],
+"buy": "https://www.dcimprov.com/shows/main-showroom/washington-roast-2",
+"about": "Comedians play political figures and trade insults in a roast battle.",
+"since": "2026-12-26"
+},
+{
+"id": "ci-warren",
+"title": "Greg Warren",
+"cat": "local",
+"area": "Washington, DC",
+"venue": "DC Improv",
+"url": "https://www.dcimprov.com/shows/main-showroom/greg-warren",
+"tags": [
+"live comedy",
+"intimate venue"
+],
+"blurb": "Midwestern everyday humor.",
+"price": null,
+"dates": [
+"2027-02-26",
+"2027-02-27",
+"2027-02-28"
+],
+"buy": "https://www.dcimprov.com/shows/main-showroom/greg-warren",
+"about": "Comedian Greg Warren tells stories about everyday life.",
+"tips": "Ages 16 and up. An all-ages show is on Sunday, Feb 28 at 2:30 pm.",
+"since": "2026-12-26"
+},
+{
+"id": "ci-kinane",
+"title": "Kyle Kinane",
+"cat": "local",
+"area": "Washington, DC",
+"venue": "DC Improv",
+"url": "https://www.dcimprov.com/shows/main-showroom/kyle-kinane",
+"tags": [
+"live comedy",
+"intimate venue"
+],
+"blurb": "Gravel-voiced storytelling.",
+"price": null,
+"dates": [
+"2027-03-04",
+"2027-03-05",
+"2027-03-06"
+],
+"buy": "https://www.dcimprov.com/shows/main-showroom/kyle-kinane",
+"about": "A comedian with a gravelly voice who turns small moments into long, funny stories.",
+"since": "2026-12-26"
+},
+{
+"id": "dunham",
+"title": "Jeff Dunham",
+"cat": "local",
+"area": "Washington, DC",
+"venue": "DAR Constitution Hall",
+"url": "https://www.washington-theater.com/shows/comedy",
+"tags": [
+"live comedy"
+],
+"blurb": "The ventriloquist and his puppets.",
+"price": null,
+"dates": [
+"2027-01-23"
+],
+"buy": "https://www.washington-theater.com/shows/comedy",
+"about": "Jeff Dunham brings Achmed, Walter and his other puppets.",
+"buyLabel": "Find tickets",
+"since": "2026-12-26"
+},
+{
+"id": "garyowen",
+"title": "Gary Owen",
+"cat": "local",
+"area": "Northern Virginia",
+"venue": "Capital One Hall",
+"url": "https://www.capitalonehall.com/",
+"tags": [
+"live comedy"
+],
+"blurb": "Stand-up about family life.",
+"price": null,
+"dates": [
+"2027-02-06T18:00"
+],
+"buy": "https://www.capitalonehall.com/",
+"about": "Comedian Gary Owen does stand-up about marriage, kids and family.",
+"buyLabel": "Find tickets",
+"since": "2026-12-26"
+},
+{
+"id": "roast-ann",
+"title": "The Washington Roast in Annapolis",
+"cat": "local",
+"area": "Annapolis",
+"venue": "Rams Head On Stage",
+"url": "https://www.ramsheadonstage.com/events/all",
+"tags": [
+"live comedy"
+],
+"blurb": "Comics roast both political parties.",
+"price": null,
+"dates": [
+"2027-01-02T20:00"
+],
+"buy": "https://www.ramsheadonstage.com/events/all",
+"about": "Comedians play political figures and make fun of both sides.",
+"buyLabel": "Find tickets",
+"since": "2026-12-26"
+},
+{
+"id": "kirson",
+"title": "Jessica Kirson",
+"cat": "local",
+"area": "Annapolis",
+"venue": "Maryland Hall",
+"url": "https://www.ramsheadpresents.com/events/venue/maryland-hall",
+"tags": [
+"live comedy"
+],
+"blurb": "Loud, fearless stand-up.",
+"price": null,
+"dates": [
+"2027-01-28T20:00"
+],
+"buy": "https://www.ramsheadpresents.com/events/venue/maryland-hall",
+"about": "A New York comedian known for characters and for talking with the crowd.",
+"buyLabel": "Find tickets",
+"since": "2026-12-26"
+},
+{
+"id": "gulman",
+"title": "Gary Gulman",
+"cat": "local",
+"area": "Annapolis",
+"venue": "Rams Head On Stage",
+"url": "https://www.ramsheadonstage.com/events/all",
+"tags": [
+"live comedy"
+],
+"blurb": "Clever, wordy stand-up.",
+"price": null,
+"dates": [
+"2027-01-30"
+],
+"buy": "https://www.ramsheadonstage.com/events/all",
+"about": "A comedian known for clever, carefully built stories.",
+"buyLabel": "Find tickets",
+"since": "2026-12-26"
 }
 ]
 }

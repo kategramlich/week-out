@@ -43,6 +43,7 @@ function check(data) {
       if (e[k] && !e[k].startsWith('https://')) bad(`${k} must start with https://`);
     if (!e.url) bad('missing url');
     if (!e.about) bad('missing about');
+    if ('since' in e && !/^\d{4}-\d{2}-\d{2}$/.test(e.since)) bad('since must be a date like 2027-01-31');
     for (const k of ['about', 'hours', 'cost', 'tips'])
       if (k in e && (typeof e[k] !== 'string' || !e[k])) bad(`${k} must be text`);
     if ('closed' in e && !(e.run && Array.isArray(e.closed) && e.closed.every((x) => x >= 0 && x <= 6)))
